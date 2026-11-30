@@ -1,0 +1,38 @@
+---
+title: "Understand roles and resource access"
+sidebarTitle: "Roles and access"
+description: "Choose the right platform and workspace roles and diagnose access problems."
+---
+
+Use **Settings → Users** to check what someone can do in Datanila. Start with **Platform Role** for permissions that apply across the application, then check **Workspace Role** for the workspace you selected. To explain why one dashboard or data source is available, also check the grants on that resource.
+
+## Platform roles
+
+| Role | What to use it for |
+| --- | --- |
+| **Viewer** | Read resources the person has access to. |
+| **Editor** | Create or edit content when the workflow and resource permissions allow it. |
+| **Admin** | Change platform roles, configure model providers, and use other platform administration controls. |
+
+Use **Business Role** to describe a person's job, such as Sales Analyst. Set permissions through roles, workspace membership, and resource grants.
+
+## Workspace roles
+
+| Role in Settings | What to use it for |
+| --- | --- |
+| **Member** | Use workspace resources according to your platform role and grants. |
+| **Admin** | Manage workspace details and members. |
+| **Owner** | Manage the workspace and perform actions that require an owner. Keep at least one owner assigned. |
+
+Choose the least access the person needs. A sales analyst who builds dashboards, for example, may need platform **Editor**, workspace **Member**, and access to the sales data source.
+
+## Check a missing action or resource
+
+1. Check that the person is an active member of the workspace where they are trying to work.
+2. Confirm which platform and workspace roles the action requires. Check the action itself, since different controls on one settings page can require different roles.
+3. Check grants on the resource and underlying data sources. If you expect a group grant to apply, confirm the person's group membership.
+4. After changing access, reopen the resource using an account with the intended role and verify the action.
+
+If a direct link returns **Not found**, ask someone who can already open the resource to confirm its workspace and grants. Some endpoints use **Not found** when the requester lacks access.
+
+To change membership, see [manage workspace users](/administration/users). Use [groups](/administration/groups) to grant a team access or [individual resource grants](/administration/user-resource-access) to give one member a specific resource.

@@ -1,0 +1,25 @@
+---
+title: "Create the first administrator"
+sidebarTitle: "First administrator"
+description: "Authorize first-run setup and remove the setup token after the first administrator is active."
+---
+
+Use first-run setup to give the first account the platform **Admin** role. You need access to the instance, the setup token configured on its API, and an account that can sign in with a password. If sign-ups are enabled on a fresh local installation, the form can create that account.
+
+## Complete first-run setup
+
+1. Start Datanila with an operator-generated `BOOTSTRAP_SETUP_TOKEN` in the API configuration. For local Compose, follow [local installation](/self-hosting/install#start-the-services). Keep the token private.
+2. Open your instance's `/setup` page and enter the **Setup token**.
+3. Enter **Superadmin Name** and **Superadmin Email**, then enter and confirm the password. Add a **Username** if desired. Clear **Seed Northwind dummy data** to start with an empty workspace.
+4. Click **Complete setup**. If you see a sample-data warning, review it and select **Continue to dashboard**. The administrator account can be active even when sample data did not load.
+5. Open administrator settings to verify access. For local Compose, the following request should return `"setupRequired":false`.
+
+```bash
+curl -fsS http://localhost:3000/api/auth/bootstrap/status
+```
+
+If setup reports that it is already complete, sign in as an existing administrator. If setup is still required and sign-ups are disabled, have the operator arrange the first account's sign-in identity before retrying.
+
+## Remove the setup token
+
+After setup succeeds, remove `BOOTSTRAP_SETUP_TOKEN` from the API configuration and apply the change. For local Compose, run `unset BOOTSTRAP_SETUP_TOKEN` in your shell and remove the value from any environment file where you set it. Then rerun the [startup command](/self-hosting/install#start-the-services) beginning with `docker compose`. Confirm the API is healthy and you can still sign in.

@@ -1,0 +1,69 @@
+---
+title: "Review overdue support tickets by queue"
+description: "Build a support backlog dashboard from a fictional ticket snapshot, then verify which queue has the most overdue work."
+sidebarTitle: "Support backlog review"
+---
+
+Build a dashboard for a support handoff. It should show how many tickets are still unresolved, how many are overdue, and which queue needs attention first. In this sample, **Fulfillment** has **35 of the 84 overdue tickets**, the most of any queue.
+
+You need an Editor or Admin platform role, access to a shared source you can edit, and the desktop workspace to build the dashboard.
+
+## Prepare the ticket snapshot
+
+Download [northstar-support-tickets.csv](/examples/northstar-support-tickets.csv). It contains 480 fictional tickets, one per row, for the October 31, 2026 snapshot. Upload it as [a workspace file table](/guides/data/workspace-file-tables). This requires management access to the source. If you have edit access only, ask the source manager to upload the file. Then [create a single-table dataset](/guides/data/create-dataset#use-one-database-table) over `northstar_support_tickets` and name it **Northstar support tickets**.
+
+| Field | How to read it |
+| --- | --- |
+| `snapshot_on` | The date on which the team took the snapshot. Every row uses October 31, 2026. |
+| `backlog_flag` | `1` for **Open** or **Pending** tickets. **Resolved** tickets have `0`. |
+| `overdue_flag` | `1` for an unresolved ticket whose `sla_due_on` is earlier than `snapshot_on`. A ticket due on the snapshot date is still within target. |
+| `age_days` | The number of calendar days between `opened_on` and `snapshot_on`. |
+
+The resolution targets in this file are one calendar day for **Urgent**, three for **High**, seven for **Normal**, and 14 for **Low**. Use your own support targets and a consistent snapshot date when applying the workflow to another file.
+
+## Build the dashboard
+
+In [the chart editor](/guides/build/charts), select **Northstar support tickets** for each chart and save these four views. Use `SUM` on the flags so that only rows with `1` count toward the totals.
+
+| Chart name | Widget type | Data settings |
+| --- | --- | --- |
+| **Unresolved tickets** | **KPI Card** | Sum `backlog_flag`. |
+| **Overdue tickets** | **KPI Card** | Sum `overdue_flag`. |
+| **Overdue tickets by queue** | **Bar Chart** | Set **Category** to `queue`. Sum `overdue_flag` as **Overdue tickets** and sort by that measure in descending order. In **Customize**, set **Bars** to **Vertical**. |
+| **Backlog and overdue by queue** | **Table** | Use **Aggregate** mode. Under **Selected Columns**, add `queue`. Add sums of `backlog_flag` and `overdue_flag` as **Unresolved tickets** and **Overdue tickets**. Sort by **Overdue tickets** in descending order. |
+
+[Add the saved charts to a dashboard](/guides/build/build-dashboard) named **Northstar support backlog**. Add a **Queue** [dropdown filter](/guides/build/dashboard-filters) and map it to `queue` in the ticket dataset. Apply it to all four widgets.
+
+<Frame caption="The dashboard starts with 130 unresolved tickets, including 84 overdue. Fulfillment leads the overdue count.">
+  <img src="/images/northstar-support/backlog-overview.webp" alt="Northstar support dashboard showing 130 unresolved tickets, 84 overdue tickets, and overdue counts by queue led by Fulfillment at 35" />
+</Frame>
+
+## Check the totals and filter
+
+With **Queue** set to **All**, compare the cards and table with these results.
+
+| Queue | Unresolved tickets | Overdue tickets |
+| --- | ---: | ---: |
+| Fulfillment | 55 | 35 |
+| Returns | 29 | 20 |
+| Product support | 29 | 19 |
+| Billing | 17 | 10 |
+| **All queues** | **130** | **84** |
+
+<Frame caption="The table shows how the two headline counts break down across the four queues.">
+  <img src="/images/northstar-support/backlog-table.webp" alt="Datanila table showing Fulfillment 55 unresolved and 35 overdue, Returns 29 and 20, Product support 29 and 19, and Billing 17 and 10" />
+</Frame>
+
+Set **Queue** to **Fulfillment**. The cards should show **55 unresolved** and **35 overdue**, and each breakdown should contain only Fulfillment. Clear the filter and check that the overall counts return.
+
+<Frame caption="Selecting Fulfillment narrows both cards to the same queue.">
+  <img src="/images/northstar-support/backlog-fulfillment.webp" alt="Queue filter set to Fulfillment and KPI cards showing 55 unresolved tickets and 35 overdue tickets" />
+</Frame>
+
+If a widget doesn't change, check that the filter maps to `queue` in the ticket dataset and applies to that widget. If totals differ with the filter cleared, check the snapshot date and aggregation. The expected counts sum the flags across all 480 rows.
+
+## Hand off individual tickets
+
+Create a [raw-record table](/guides/build/chart-tables-and-views) on the same dataset. Include `ticket_id`, `priority`, `sla_due_on`, and `age_days`. In the chart itself, filter to `queue = Fulfillment` and `overdue_flag = 1`. Sort by `age_days` descending to see the longest-open tickets that are past target.
+
+For example, **NS-1129** and **NS-1221** have both been open for **30 days**. NS-1129 is **High** priority and was due October 4. NS-1221 is **Low** priority and was due October 15. With equal age, hand the high-priority ticket to the shift lead first and include its due date.

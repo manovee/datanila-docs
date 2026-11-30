@@ -1,72 +1,179 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Datanila",
+  "icons": {
+    "library": "lucide"
+  },
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#3158b0",
+    "light": "#9ab8ff",
+    "dark": "#29499a"
   },
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.svg",
+    "href": "/"
   },
-  "navbar": {
-    "links": [
+  "navigation": {
+    "tabs": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart",
+              "guides/start/features",
+              "guides/start/sign-in",
+              "guides/start/workspace-tour",
+              "guides/start/workspace-search",
+              "guides/start/personal-preferences",
+              "guides/start/mobile-install",
+              "guides/start/sample-data"
+            ]
+          },
+          {
+            "group": "Business use cases",
+            "pages": [
+              "guides/use-cases/regional-sales-review",
+              "guides/use-cases/refunds-by-channel",
+              "guides/use-cases/support-backlog"
+            ]
+          },
+          {
+            "group": "Connect and prepare data",
+            "pages": [
+              "guides/data/overview",
+              "guides/data/upload-csv",
+              "guides/data/workspace-file-tables",
+              "guides/data/connect-database",
+              "guides/data/connect-warehouse",
+              "guides/data/connector-catalog",
+              "guides/data/manage-schema",
+              "guides/data/create-dataset",
+              "guides/data/dataset-metadata",
+              "guides/data/sql-lab"
+            ]
+          },
+          {
+            "group": "Analyze with Chat",
+            "pages": [
+              "guides/chat/overview",
+              "guides/chat/choose-data",
+              "guides/chat/verify-results",
+              "guides/chat/approvals",
+              "guides/chat/history",
+              "guides/chat/share-conversation",
+              "guides/chat/memory-and-instructions"
+            ]
+          },
+          {
+            "group": "Agents and skills",
+            "pages": [
+              "guides/agents/create-agent",
+              "guides/agents/use-agent",
+              "guides/agents/agent-dock",
+              "guides/agents/use-skills",
+              "guides/agents/manage-skill-versions"
+            ]
+          },
+          {
+            "group": "Charts and dashboards",
+            "pages": [
+              "guides/build/charts",
+              "guides/build/chart-tables-and-views",
+              "guides/build/build-dashboard",
+              "guides/build/dashboard-tabs",
+              "guides/build/dashboard-filters",
+              "guides/build/dashboard-drill-down",
+              "guides/build/share-dashboard"
+            ]
+          },
+          {
+            "group": "Reports and artifacts",
+            "pages": [
+              "guides/build/generate-report",
+              "guides/build/verify-report",
+              "guides/build/edit-version-reports",
+              "guides/build/artifacts",
+              "guides/build/artifact-formats-and-versions"
+            ]
+          },
+          {
+            "group": "Metrics",
+            "pages": [
+              "guides/build/create-metric",
+              "guides/build/certify-metric",
+              "guides/build/metric-goals-freshness",
+              "guides/build/reuse-certified-metrics"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/troubleshooting",
+              "help/glossary"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Administration",
+        "groups": [
+          {
+            "group": "Workspaces and access",
+            "pages": [
+              "administration/workspace",
+              "administration/users",
+              "administration/roles-and-access",
+              "administration/user-resource-access",
+              "administration/groups",
+              "administration/departments",
+              "administration/sign-in"
+            ]
+          },
+          {
+            "group": "Models and integrations",
+            "pages": [
+              "administration/models-and-providers",
+              "administration/connections",
+              "administration/tools"
+            ]
+          },
+          {
+            "group": "Monitoring and audit",
+            "pages": [
+              "administration/conversation-monitoring",
+              "administration/audit-logs"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Self-hosting",
+        "groups": [
+          {
+            "group": "Run Datanila",
+            "pages": [
+              "self-hosting/install",
+              "self-hosting/first-administrator",
+              "self-hosting/production-configuration",
+              "self-hosting/storage-and-backups",
+              "self-hosting/upgrade-and-recover",
+              "self-hosting/troubleshooting"
+            ]
+          }
+        ]
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
+    ]
   },
   "contextual": {
     "options": [
       "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+      "view"
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }

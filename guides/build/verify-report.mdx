@@ -1,0 +1,47 @@
+---
+title: "Verify a report before sharing"
+description: "Check the scope and numbers in a generated Datanila report, then recover missing analyses or export a reviewed version."
+sidebarTitle: "Verify a report"
+---
+
+Open the report from Chat or **Data → Reports** and keep your original request nearby. **Ready** means the report is saved and available. Use the outline when it appears to check each section before relying on the analysis or sharing a copy.
+
+## Check the requested scope
+
+1. **Check the scope.** Compare the **Summary** and section headings with the dataset, date range, measures, and breakdowns you requested.
+2. **Check what each row represents.** For monthly totals, look for a month and the measure being summed in each result row. Use the SQL preview, when available, to check the actual grouping and filters.
+3. **Check figures across formats.** Compare each chart with its table. Verify the series labels, units, date order, and totals.
+4. **Check for omissions.** Confirm each requested analysis has a result. Recheck the exact dates and filters for empty results, and record coverage gaps beside the affected figures.
+
+Compare the report table and chart with these figures from the [12-order retail close example](/guides/build/generate-report#try-a-monthly-retail-close).
+
+| Period | Gross sales | Refunds | Net sales |
+| --- | ---: | ---: | ---: |
+| September 2026 | $760 | $110 | $650 |
+| October 2026 | $920 | $110 | $810 |
+| Total | $1,680 | $220 | $1,460 |
+
+Subtract refunds from gross sales to check net sales. The month-over-month increase is **$160 (24.62%)**, calculated against September's **$650**. The table describes the orders in the sample file. Use a complete business source to verify coverage beyond that sample.
+
+<Frame caption="The close report attributes the $160 increase in sample net sales to higher gross sales. Refunds held at $110 in both months.">
+  <img src="/images/northstar-retail/retail-report.webp" alt="Retail monthly close report with dataset scope, a rise from $650 to $810 in net sales, and a comparison table" />
+</Frame>
+
+## Review report status
+
+| Status | What to check |
+| --- | --- |
+| **Ready** | Compare the saved content with the request and the supporting data. |
+| **Ready with fallback summary** | Read the completed analyses below the summary and check that it includes each requested conclusion. |
+| **Needs review** | Read the warning and check the sections it identifies. |
+| **Partial** or **Needs recovery** | Identify missing analyses and use **Review recovery options** if available. |
+| **No matching data** | Check the dataset, filter values, and period before interpreting the empty result. |
+| **Stopped** | Review the completed sections that Datanila preserved. |
+
+With write access to the source conversation, open **Review recovery options** when available. Answer the questions about the failed analyses or supply instructions if the report offers no suggestions. If a result is missing from a report that otherwise appears complete, return to the source Chat and request that analysis with the intended grouping and filters.
+
+## Preserve and export a reviewed version
+
+Use **Version history** to inspect saved versions. With write access, use **Create new version** to generate a separate report you can review. When you're ready to share a copy, select **Report options → Export PowerPoint**. Open the download and check that figures, labels, and sections are readable.
+
+See [Edit, version, and export a report](/guides/build/edit-version-reports) for the differences between changing the current report, refreshing available data, and creating a separate version.

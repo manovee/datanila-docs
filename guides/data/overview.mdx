@@ -1,0 +1,29 @@
+---
+title: "Choose how to bring in your data"
+description: "Decide when to upload a file, connect a database, or save a dataset for reuse."
+sidebarTitle: "Data overview"
+---
+
+Start with **My Data** for a file you want to analyze yourself. For team data, connect the database and save a dataset when you need to reuse the same table or query. Use **SQL Lab** to try a query against a connected source.
+
+| You have | Start here | What you get |
+| --- | --- | --- |
+| A local CSV or Excel file | **Data → My Data** | A table scoped to your account in the active workspace. Choose it under **Personal Data** in Chat. |
+| A database or warehouse your team can query | **Data → Data Sources** | A workspace connection with access controls and a schema you can browse. |
+| A source table or query you want to reuse | **Data → Datasets** | A named definition over the source, such as one table or a query with selected fields and joins. |
+| A one-off question you want to express in SQL | **Data → SQL Lab** | A read-only query against the selected source. Where authorized, save the query as a reusable dataset. |
+
+## Example decision
+
+For a one-off sales check on a monthly retail export, upload the CSV to **My Data** and ask Chat about that table. For a weekly team report, connect the database and save a **Retail orders** dataset. Describe what one row means, which date to use, and how refunds affect net sales so analysts can repeat the calculation.
+
+## Keep track of data scope
+
+Before comparing two results, check the workspace, selected data, and date range. A file upload reflects the version you imported. A connection queries the source, and the dataset's joins or filters may change which rows you see. If the source team adds or changes a table or field, [refresh the source schema](/guides/data/manage-schema) and check any datasets or charts that use it.
+
+<Columns cols={2}>
+  <Card title="Upload a CSV" href="/guides/data/upload-csv">Check a file's columns and preview the imported rows.</Card>
+  <Card title="Connect a database" href="/guides/data/connect-database">Test and save a workspace connection.</Card>
+  <Card title="Create a dataset" href="/guides/data/create-dataset">Review a reusable table or query definition.</Card>
+  <Card title="Query in SQL Lab" href="/guides/data/sql-lab">Inspect fields, run SQL, and verify the result.</Card>
+</Columns>

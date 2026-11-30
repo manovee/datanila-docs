@@ -1,0 +1,13 @@
+order_id,ordered_on,region,channel,status,gross_usd,cost_usd,refund_usd,ship_days,net_sales_usd,contribution_usd
+O01,2026-09-01,North,Web,Delivered,120,70,0,2,120,50
+O02,2026-09-04,South,Store,Delivered,80,50,0,1,80,30
+O03,2026-09-08,North,Web,Returned,100,60,100,3,0,-60
+O04,2026-09-11,West,Store,Delivered,200,120,0,5,200,80
+O05,2026-09-16,South,Web,Delivered,150,90,0,,150,60
+O06,2026-09-30,West,Web,Delivered,110,75,10,2,100,25
+O07,2026-10-01,North,Store,Delivered,180,110,0,4,180,70
+O08,2026-10-06,South,Web,Returned,90,55,90,6,0,-55
+O09,2026-10-09,West,Web,Delivered,220,140,20,2,200,60
+O10,2026-10-12,North,Web,Delivered,140,85,0,1,140,55
+O11,2026-10-19,South,Store,Delivered,160,95,0,,160,65
+O12,2026-10-31,West,Store,Delivered,130,80,0,3,130,50

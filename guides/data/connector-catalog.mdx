@@ -1,0 +1,28 @@
+---
+title: Connector catalog
+description: Find database, warehouse, query engine, and file connectors and check which are available in your installation.
+---
+
+Find your source in the table below, then open **Data → Data Sources → Add Source** to check it in your workspace. The catalog lists connector definitions. To use one, your Datanila server needs the driver and network access, and the connection account must be able to read the intended data.
+
+## Connector families
+
+| Catalog group | Connector definitions |
+| --- | --- |
+| Relational | PostgreSQL, MySQL, MariaDB, Apache Doris, CockroachDB, TimescaleDB, Greenplum, YugabyteDB, Amazon Aurora MySQL, Amazon Aurora PostgreSQL, SingleStore, RisingWave, OceanBase |
+| Embedded | SQLite, DuckDB |
+| Enterprise | Microsoft SQL Server, Oracle, Teradata, Vertica, IBM Db2, IBM Netezza, SAP HANA |
+| Cloud Warehouses | Snowflake, Databricks, Google BigQuery, Amazon Redshift, Azure Synapse, ClickHouse, MotherDuck, Amazon Athena, Firebolt, StarRocks, Databend |
+| Query Engines | Trino, Presto, Apache Spark SQL, Apache Hive, Apache Impala, Apache Drill, Apache Druid, Apache Pinot, Dremio, Denodo, Exasol, CrateDB |
+| Search & NoSQL | Amazon DynamoDB, Elasticsearch, OpenSearch, MongoDB, Couchbase |
+| Files | Google Sheets, CSV, Microsoft Excel |
+
+Choose [personal files](/guides/data/upload-csv) or [shared DuckDB tables](/guides/data/workspace-file-tables) to import a copy of a CSV or Excel file. For **Google Sheets**, select its connector in **Add Source** and grant the service account access to the sheets you want to connect.
+
+## Check availability and permissions
+
+1. Select the connector. If its availability details show a missing driver or dependency, a self-hosted operator can check the requirements for the installed release, install the dependency, and restart the backend.
+2. Confirm that the connection account can discover and read the schema or tables you need. Enter the credential in the connection form.
+3. Select **Test Connection**. For a queryable source, look for a known table and [inspect it in SQL Lab](/guides/data/sql-lab). Use the SQL syntax and features supported by that connector.
+
+See [Connect a database](/guides/data/connect-database) for a PostgreSQL walkthrough, or [Connect a warehouse](/guides/data/connect-warehouse) for connector-specific inputs.

@@ -1,0 +1,25 @@
+---
+title: "Create a metric"
+description: "Turn a saved chart calculation into a metric with a definition, calendar period, and breakdowns."
+sidebarTitle: "Create a metric"
+---
+
+Turn one aggregate measure from a saved, dataset-backed chart into a workspace metric. Give it a business definition and calendar period, then add breakdowns or a goal if needed. You need an Editor or Admin platform role and access to the chart's data.
+
+## Define net sales
+
+1. Open **Data → Metrics → New metric**. For **Source chart**, choose the [saved regional sales chart](/guides/build/charts). You can also start from that chart with **More chart actions → Use as metric**.
+2. Name the metric **Net sales**. In **Definition**, explain the scope and calculation. For this example, net sales are gross sales less refunds, in USD.
+3. In **Source configuration**, select **Net sales** as the measure and `ordered_on` as the **Date field**. Add `region` under **Breakdowns**. Check any fields that Datanila selected for you.
+4. Set **Default period** to **Month**. In **Format & timezone**, set the format to currency with `USD` and choose the timezone used for monthly reporting. Choose a department or add a goal if needed.
+5. Select **Save draft**. In the [12-order retail sample](/quickstart), October 2026 should show **$810**. Switch to September and check for **$650**.
+
+## Review the calculation and period
+
+Open **Definition** and check the saved calculation and filters inherited from the source chart. The draft saves that calculation with the definition. Create a new proposal to change it.
+
+Manual goals apply to the calendar period you enter. Enter zero when zero is the target. An unset goal leaves the target unavailable. Filtering to a segment can hide the whole-metric goal. Check the displayed period, timezone, and filters before comparing the result with a target.
+
+If the value is missing or differs from the source, start with the measure, date field, and selected date range. Check for a source or goal outage and confirm there are matching rows. When the definition is ready for review, submit it for [certification](/guides/build/certify-metric).
+
+For more detail, see [goals, freshness, and coverage](/guides/build/metric-goals-freshness) and [reuse a certified metric](/guides/build/reuse-certified-metrics).

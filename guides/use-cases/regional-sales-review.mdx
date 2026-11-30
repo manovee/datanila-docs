@@ -1,0 +1,49 @@
+---
+title: Run a regional sales review
+sidebarTitle: Regional sales review
+description: Use the annual dashboard to compare West with company sales, then check whether it also led in October.
+---
+
+A sales director asks, “West was our largest region this year. Did it also lead in October?” Use the annual dashboard to establish West's contribution, then compare regions for the month before picking a team to hear from at the sales review.
+
+## Establish the annual baseline
+
+Use the [full Northstar Retail file](/examples/northstar-retail-orders.csv), which contains 2,468 fictional orders dated January through December 2026. If you're following along from scratch, [load it as a workspace table](/guides/data/workspace-file-tables), [save it as a dataset](/guides/data/create-dataset), then [build a dashboard](/guides/build/build-dashboard) with three cards and a regional bar chart. Count orders and sum `net_sales_usd` and `refund_usd`. Add two [dropdown filters](/guides/build/dashboard-filters). Map **Region** to `region` and **Channel** to `channel` on all four widgets. Ask a source manager to upload the file if you lack management access. You need content editing access and at least **Editor** access to the source to run the SQL check.
+
+Open the dashboard with **Region** and **Channel** set to **All**. Check the cards against the file. Across all regions, **2,468 orders** produced **$324,646** in net sales after **$31,981** in refunds.
+
+<Frame caption="Start with all regions and channels. The regional chart puts West first, ahead of North and South.">
+  <img src="/images/northstar-retail/retail-dashboard.webp" alt="Annual sales dashboard showing the company totals and a bar chart ranking West, North, and South by net sales" />
+</Frame>
+
+## Isolate West
+
+Select **West** in the **Region** filter. Leave **Channel** on **All**. The cards should now show **1,015 orders**, **$133,231** in net sales and **$13,536** in refunds. Divide West net sales by company net sales to get **41.0%**. This is West’s share of annual sales.
+
+<Frame caption="With West selected, net sales fall to $133,231. Compare this card with the all-region baseline to calculate West’s share.">
+  <img src="/images/northstar-retail/retail-dashboard-west.webp" alt="West is selected in the dashboard filter and the three cards show only that region’s sales, orders, and refunds" />
+</Frame>
+
+## Check whether October tells the same story
+
+In [SQL Lab](/guides/data/sql-lab), select the same DuckDB source and run the following query. Adjust the schema or table name if yours differs. The date range includes all of October, and grouping by region brings all three regions back into the comparison.
+
+```sql
+SELECT region, COUNT(*) AS orders, SUM(net_sales_usd) AS net_sales_usd
+FROM main.northstar_retail_orders
+WHERE ordered_on >= '2026-10-01' AND ordered_on < '2026-11-01'
+GROUP BY region
+ORDER BY net_sales_usd DESC
+```
+
+<Frame caption="North leads the October results with $13,787. West has the most orders for the month.">
+  <img src="/images/northstar-retail/october-regional-sales.webp" alt="SQL Lab returns three October rows sorted by net sales, with North above West and South" />
+</Frame>
+
+| October rank | Region | Orders | Net sales |
+| ---: | --- | ---: | ---: |
+| 1 | North | 88 | $13,787 |
+| 2 | West | 103 | $12,462 |
+| 3 | South | 67 | $9,467 |
+
+**North led October by $1,325 over West**, even though West processed more orders. For the monthly review, ask North about its sales mix and compare net sales per order. For the annual review, West remains the largest contributor.

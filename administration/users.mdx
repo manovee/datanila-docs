@@ -1,0 +1,40 @@
+---
+title: "Manage workspace users"
+sidebarTitle: "Users"
+description: "Add an existing organization user, prepare a new account, or remove workspace access."
+---
+
+Use **Settings → Users** to manage who belongs to a workspace. Check the workspace name first so you add, remove, or update the person in the right place.
+
+## Add an existing organization user
+
+You need to be an **Owner** or workspace **Admin** in the current workspace. You can add people who already have an active organization membership.
+
+1. Open the page menu and click **Add to Workspace**.
+2. In **Add People to Workspace**, find and select the person.
+3. Choose a workspace role. Give regular collaborators **Member** access. Choose **Admin** or **Owner** for people who will manage the workspace.
+4. Add the person, then check their row and **Workspace Role** in the **Users** table.
+
+If the person is missing from the picker, check whether their organization membership is active and whether they are already in the workspace.
+
+<Frame caption="Priya is a Member in Northstar Retail and has the platform Editor role for analysis work. The finance and store operations users have the platform Viewer role.">
+  <img src="/images/northstar-retail/workspace-users.webp" alt="Northstar Users table showing Priya Raman as workspace Member, platform Editor, and Retail analyst, alongside members in Finance and Store operations" />
+</Frame>
+
+## Prepare access for a new user
+
+A platform **Admin** can create an application account and workspace membership for a new user. If self-registration is disabled, first ask the installation operator how the person will get an authorized sign-in identity. See [configure sign-in](/administration/sign-in).
+
+1. Click **Invite User** and enter the person's **Email Address**.
+2. Choose their **Platform Role**. Add a **Business Role** if helpful.
+3. Click **Send Invite** and look for the person's account in the **Users** table.
+
+<Note>
+  Send the person your instance's sign-in instructions separately through your organization's approved channel. **Send Invite** creates the application record and workspace membership only. To link it, the person signs in with a verified identity that uses the email address you entered.
+</Note>
+
+## Remove workspace access
+
+As an **Owner** or workspace **Admin**, use **Remove from Workspace** in the member's row menu and confirm **Remove Member**. If you need to remove or demote the last **Owner**, assign another owner first.
+
+Check that the person's row is gone and have them confirm the workspace no longer appears in their switcher. To change what they can do while keeping their membership, see [roles and access](/administration/roles-and-access).

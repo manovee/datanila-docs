@@ -1,0 +1,30 @@
+---
+title: "Review audit logs"
+sidebarTitle: "Audit logs"
+description: "Find recorded workspace actions, identify the actor and affected resource, and export matching events."
+---
+
+Use **Settings → Audit Logs** to find who changed workspace access or another recorded resource, and when. You need the platform **Admin** role. For questions about an AI answer or provider call, open [Monitoring](/administration/conversation-monitoring).
+
+## Investigate an event
+
+1. Switch to the workspace where the change occurred.
+2. In **Search system events**, enter the actor's name, the action, or the resource ID. Use column filters to narrow the results.
+3. Open a row or choose **View Details** from its menu. Check the date, actor, action, resource type, and resource ID. Read **Metadata** for the details that the event recorded.
+4. To check who has access now, open the resource and compare its current grants with the event.
+
+If you are looking for a newly added member, search for `workspaces.add_member`. **Actor** shows who added the person. The metadata identifies the member and assigned role. For a group grant, compare the event's resource ID and group metadata with the grant on the resource.
+
+To see who prepared an account for a finance reviewer, search for the person's email and open the `settings.users.invite` event. In the fictional Northstar example, Alex Morgan added Eli Brooks with the platform **Viewer** role and entered **Finance** as the business role. Use **Settings → Users** to check Eli's current roles.
+
+<Frame caption="System Event Details shows who added the finance reviewer and which platform role was assigned at the time.">
+  <img src="/images/northstar-retail/audit-finance-viewer.webp" alt="System Event Details showing Alex Morgan as the actor, settings.users.invite as the action, and Eli Brooks's fictional email, Viewer role, and Finance business role in Metadata" />
+</Frame>
+
+To trace a Sales Review membership change in the Northstar example, search for `settings.groups.add_member` and open the event details. Match the resource ID to the group and read the recorded member ID and group role in the metadata.
+
+## Export filtered events
+
+Set the search and filters before using the table's export control. The export includes matching events across pages. Share it with the people authorized to see the identifiers and access changes in the metadata.
+
+If no events match, clear the filters, confirm the workspace, then try a broader search by actor or action.

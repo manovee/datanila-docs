@@ -1,0 +1,46 @@
+---
+title: "Ask a saved agent a question"
+description: "Find an agent shared with you, ask a scoped question, and verify its figures against the intended calculation."
+sidebarTitle: "Use a saved agent"
+---
+
+Open a saved agent to ask a recurring question with the agent's instructions and data already set. Choose one you can access in the current workspace and check that it covers the data you need.
+
+## Open the agent
+
+1. Open **Agents** in the workspace sidebar. Search by name, or use **All**, **Own**, or **Shared** to narrow the list.
+2. Select the agent card or choose **Open** from its actions menu. Read its name and description to confirm you have the right agent.
+3. Start a new conversation for a new question. To continue earlier analysis, open the conversation in [Chat history](/guides/chat/history).
+
+To query a different table or dataset, choose an agent that covers it or [start a standard Chat](/guides/chat/choose-data) and select the data yourself. If you have permission to edit the agent, you can update its data and instructions for new conversations.
+
+For the Northstar monthly review, look for **Retail performance analyst** and confirm **Northstar warehouse** is listed on its card before opening it.
+
+## Check a recurring result
+
+For an agent that uses the [full Northstar Retail orders dataset](/guides/start/sample-data), start with a month you can check. This prompt specifies the date field, month, and grouping.
+
+```text
+Use ordered_on for October 2026. Show order count, gross sales, refunds,
+and net sales by region. State the date range and show USD values in a table.
+```
+
+Compare the returned values with these October 2026 totals.
+
+| Region | Orders | Gross sales | Refunds | Net sales |
+| --- | ---: | ---: | ---: | ---: |
+| North | 88 | $14,468 | $681 | $13,787 |
+| West | 103 | $13,315 | $853 | $12,462 |
+| South | 67 | $10,816 | $1,349 | $9,467 |
+| **All regions** | **258** | **$38,599** | **$2,883** | **$35,716** |
+
+Then ask which West orders had refunds. Check that the follow-up still uses October 2026 and that the returned refunds add up to the West total. [Verify a Chat result](/guides/chat/verify-results)
+
+## Resolve an access or scope mismatch
+
+| What you see | What to check |
+| --- | --- |
+| The agent is missing from **Shared** | Confirm the active workspace and ask the agent owner to check the grant to your account or group. |
+| The agent opens but the expected data is missing | Confirm its scope with the owner. Ask them to check the underlying dataset and your data access. |
+| An older chat uses a previous definition | Start a new conversation with the updated agent and rerun the checkable question. |
+| The assistant wants to change a record | Review the target and proposed values in the [approval controls](/guides/chat/approvals). |

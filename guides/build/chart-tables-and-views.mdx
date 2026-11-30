@@ -1,0 +1,30 @@
+---
+title: "Build table charts and save library views"
+description: "Choose raw rows or aggregated results, create a pivot, and export a filtered view of the chart library."
+sidebarTitle: "Tables, pivots, and views"
+---
+
+Use a table chart to inspect records or a pivot to compare groups side by side. Both can be saved and reused in a dashboard. To create either one, open the chart editor in **Data → Charts** with an accessible saved dataset and an Editor or Admin platform role.
+
+## Inspect a table's rows
+
+1. Set **Widget Type** to **Table**.
+2. In **Query Mode**, choose **Raw records** to see individual rows or **Aggregate** to group rows and calculate measures.
+3. Choose the fields and select **Run**. Check that the result has one row per record or one per group, as intended. Use **View SQL** to inspect the grouping and filters before saving.
+
+## Compare regional sales by channel
+
+Use **Pivot Table** to compare one set of categories in the rows with another across the columns.
+
+1. [Prepare the sample as a saved dataset](/guides/data/create-dataset#prepare-the-sample-for-charts). In the chart editor, select that dataset and choose **Pivot Table** and **Aggregate**.
+2. In **Rows (Left Keys)**, add `region`. In **Columns (Right Keys)**, add `channel`.
+3. Add `net_sales_usd` as a metric with `SUM` and select **Run**.
+4. Check the **West** row. **Store** should show **$330** and **Web** should show **$300**, for a total of **$630**. If you add nested row or column fields, expand them in the preview to check each level.
+5. Select **Save** when the pivot shows the expected breakdown.
+
+## Save a view of the chart library
+
+1. Return to **Data → Charts** and select **Create new view** beside the view tabs.
+2. Choose **Table** and name the view. Use its preferences to choose the columns you want to see. Set the library filters and sort order for the charts you want to find again.
+3. Select **Save**. Reopen the view from its tab, then use **View preferences** to change the layout or **Duplicate view** to start from a copy.
+4. Check the filters and visible columns, then select **Export table data → CSV** or **XLSX** to download the chart catalog you're looking at. To export the underlying analysis as a workbook, [create an Excel artifact](/guides/build/artifacts) from the source data.

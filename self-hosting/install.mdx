@@ -1,0 +1,53 @@
+---
+title: "Run Datanila locally"
+sidebarTitle: "Local installation"
+description: "Start a development instance from an authorized release checkout and check its services."
+---
+
+Use Docker Compose to start Datanila, create the first administrator, and open the workspace from your machine. The supplied configuration binds Datanila and its test mailbox to the loopback interface. For a public instance, see the [production configuration requirements](/self-hosting/production-configuration).
+
+## Before you start
+
+- Get an authorized checkout of the Datanila application release you want to run.
+- Have Docker with the Compose plugin, Python 3, and cURL available.
+- Make sure ports `3000` for Datanila and `8025` for the test inbox are available.
+
+## Start the services
+
+Run these commands from the application checkout root. First generate the local API's setup token. Keep it private and leave it in your shell until first-admin setup is complete.
+
+```bash
+export BOOTSTRAP_SETUP_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+```
+
+The following Compose override disables native AI so a fresh database can start with the bundled auth and application migrations. You can sign in and inspect the workspace. To use Chat and other AI jobs, you will need to provision the native system schema and database permissions, then enable the worker and have the API accept new AI jobs.
+
+```bash
+docker compose -f compose.yaml -f - up --build -d <<'YAML'
+services:
+  api:
+    environment:
+      AI_NATIVE_ENABLED: "false"
+      AI_NATIVE_WORKER_ENABLED: "false"
+YAML
+```
+
+Use this override each time you recreate the basic local stack. When you are ready to use AI, follow the provisioning procedure approved for your release, then [configure and verify native AI](/self-hosting/production-configuration#configure-native-ai).
+
+## Check the services
+
+```bash
+docker compose ps
+curl -fsS http://localhost:3000/api/health
+curl -fsS http://localhost:3000/api/auth/bootstrap/status
+```
+
+The health response should include both `"status":"ok"` and `"redis":"ok"`. On a fresh installation, the setup status response should include `"setupRequired":true`. Open Datanila at `http://localhost:3000` and the Mailpit test inbox at `http://localhost:8025`.
+
+If you use a different app port, set `APP_PORT` and the matching `APP_URL` before starting Compose, then use that URL in the checks. Datanila also uses `APP_URL` as the development authentication origin.
+
+Next, [create the first administrator](/self-hosting/first-administrator). If the checks fail, see [troubleshoot a self-hosted installation](/self-hosting/troubleshooting).
+
+## Stop the instance
+
+From the application checkout, run `docker compose stop` to stop the services and keep your development volumes and bind-mounted files.

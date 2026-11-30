@@ -1,0 +1,30 @@
+---
+title: "Edit and version artifacts"
+description: "Save and recover Markdown edits, choose the right export format, and check what a file preview preserves."
+sidebarTitle: "Artifact formats and versions"
+---
+
+Open the file in [Artifacts](/guides/build/artifacts) to inspect its saved versions. You need access to the source conversation and its data. To edit an artifact or generate an export, you also need write access.
+
+## Edit and save a Markdown revision
+
+1. Open a Markdown artifact and select **Edit**. Make your changes. Use **Undo edit** or **Redo edit** while you work.
+2. Switch to **Preview** and read the result in context. Select **Save** to create a revision.
+3. If several revisions exist, choose one under **Saved versions** in the artifact menu. Export the version you mean to send.
+
+For example, add a coverage note to the Northstar monthly close narrative that names the 12 sample orders and the reporting period. Put the note next to the conclusion that relies on those orders.
+
+If you're leaving with unsaved edits, choose **Keep draft and close**. A local draft can survive a refresh in the same tab. If the saved artifact changed while you were editing, compare the current version with your draft before saving again. If recovery storage is unavailable, keep the tab open until you can select **Save**.
+
+## Choose an output format
+
+| Format | What to check |
+| --- | --- |
+| **PowerPoint** (`.pptx`) | Review slide order, labels, and chart values. Edit native charts in PowerPoint. |
+| **Excel** (`.xlsx`) | Check worksheets, values, and number formats. Excel can use generated numeric cells in calculations. You can edit the charts there as well. |
+| **Word** (`.docx`) | Check text and tables. Chart data appears in tables. Verify final pagination in Word. |
+| **Markdown** (`.md`) | Use **Edit** for in-app changes and export the saved revision as text. |
+| **JSON** (`.json`) | Use **Specification** to inspect the structured output. |
+| **HTML** or **React** | Open the page preview. React artifacts can export HTML and a source ZIP when the format is available in your workspace. |
+
+Preview the generated file in Datanila, then check its layout in the intended Office application. **Regenerate file** prepares a fresh download of the selected saved version. If export fails, read the error and use **Retry** if available. If the table or chart exceeds a limit, narrow the query and create a smaller artifact.

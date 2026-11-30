@@ -1,0 +1,40 @@
+---
+title: "Connect a database"
+description: "Test and save a workspace data source using PostgreSQL as a worked example."
+---
+
+Connect a database to make its permitted tables and views available in **Data Sources**. Before you start, select the workspace where the connection belongs and confirm you can create data sources there. Ask your administrator for a database account with read access to the intended tables and views if your team manages credentials centrally.
+
+## Prepare the connection details
+
+For PostgreSQL, gather the host, port, database name, username, password, and any schema or SSL settings. The host must be reachable from the Datanila server. For example, a retail reporting source might use host `analytics.example.com`, database `retail`, schema `sales`, and user `datanila_reader`. Enter the password directly in the connection form.
+
+See the [connector catalog](/guides/data/connector-catalog) for other sources, or [connect a cloud warehouse](/guides/data/connect-warehouse) for warehouse-specific fields.
+
+## Test and save
+
+<Steps>
+  <Step title="Choose a connector">
+    On desktop, go to **Data → Data Sources → Add Source**. Choose **PostgreSQL** to follow this example. For other databases, the selected connector determines which fields you need to fill in.
+  </Step>
+  <Step title="Enter your settings">
+    Name the source so teammates can recognize it, such as **Retail warehouse**. Fill in the connection fields, including the SSL settings your database administrator requires.
+  </Step>
+  <Step title="Test the connection">
+    Select **Test Connection**. If the test passes and a schema preview appears, look for a table or view you know belongs to the target database.
+  </Step>
+  <Step title="Save the source">
+    Select **Save**. Find the new source in **Data Sources** and check its status. To grant a group access, use **Manage Access** on the source card if you have sharing permission.
+  </Step>
+</Steps>
+
+## Resolve common connection failures
+
+| Symptom | Check |
+| --- | --- |
+| The connection times out | Confirm the host and port, network access from the Datanila server, and whether the database is accepting connections. |
+| Authentication fails | Confirm the database name, username, and credential with the database administrator. Check the SSL configuration if the error refers to TLS or certificates. |
+| The test succeeds but a table is missing | Check the selected schema and the connection account's access to that table or view. If it was just added, [refresh the schema](/guides/data/manage-schema). |
+| A teammate can't find the source | Have them confirm their active workspace. Check the source's **Manage Access** settings and their group membership. |
+
+Next, [create a dataset](/guides/data/create-dataset) over the connection or [run a read-only query](/guides/data/sql-lab).

@@ -1,47 +1,60 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: Run your first analysis
+sidebarTitle: Quickstart
+description: Upload 12 synthetic retail orders, ask for net sales by region, and verify the result.
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+Find net sales by region for 12 fictional orders from September and October 2026. When you finish, your answer should show **$1,460** in net sales, with **West** leading at **$630**.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+## Before you begin
 
-## Prerequisites
+- Download [retail-orders-quickstart.csv](/examples/retail-orders-quickstart.csv).
+- Sign in to a workspace where you can upload to **My Data**. For the upload, use a desktop browser window at least 1,024 pixels wide.
+- Check that Chat has an available AI model. If the model picker is empty, ask your administrator to check [model configuration](/administration/models-and-providers).
 
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Upload and ask a question
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Upload the file">
+    Go to **Data → My Data** and select **Upload File**. Choose `retail-orders-quickstart.csv`.
 
-    ```bash
-    npm install your-package
-    ```
+    Open the actions menu for the new row and select **Preview Data**. Check that there are 12 orders and that the table includes `region`, `gross_usd`, and `refund_usd`.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
-    ```
+  <Step title="Select the table in Chat">
+    Close the preview. In the file row’s actions menu, select **Chat with Table**. If you already have a new chat open, choose **Add to chat → Database / source → Personal Data**, then select `retail_orders_quickstart`.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Ask for net sales by region">
+    Send the following prompt.
 
-    ```bash
-    your-cli start
+    ```text
+    Using only the selected retail_orders_quickstart table, count the orders
+    and calculate net sales as SUM(gross_usd - refund_usd) by region.
+    Sort by net sales descending. Show a table, a bar chart, and the overall
+    order count and net sales.
     ```
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+<Frame caption="For the two-month sales check, select the file with 12 orders. The 2,468-row file covers the full year.">
+  <img src="/images/northstar-retail/my-data.webp" alt="Both Northstar files in My Data, with 12 rows for the quickstart and 2,468 for the full file" />
+</Frame>
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+## Verify the answer
+
+Check the numbers in Chat’s result table. Gross sales of **$1,680** minus **$220** in refunds give **$1,460** in net sales.
+
+| Region | Orders | Net sales |
+| --- | ---: | ---: |
+| West | 4 | $630 |
+| North | 4 | $440 |
+| South | 4 | $390 |
+| **All regions** | **12** | **$1,460** |
+
+If the numbers differ, confirm the selected table is `retail_orders_quickstart`. Check whether a filter removed any rows or the calculation left out refunds. See [Verify a Chat answer](/guides/chat/verify-results) for help inspecting the result.
+
+In the same chat, ask “For West, show net sales by channel using the same table and calculation.” Expect **$330** for Store and **$300** for Web.
+
+## Next steps
+
+- [Use the full Northstar Retail dataset](/guides/start/sample-data) to explore how sales vary across a year.
+- [Prepare a reusable dataset](/guides/data/create-dataset) or [build a dashboard](/guides/build/build-dashboard).

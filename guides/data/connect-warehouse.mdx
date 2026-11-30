@@ -1,0 +1,25 @@
+---
+title: Connect a cloud warehouse
+description: Prepare and verify a Snowflake, Databricks, BigQuery, Redshift, or ClickHouse connection.
+---
+
+Save your warehouse as a workspace data source and verify it against a table your team uses. You need permission to create data sources in the workspace. The Datanila server needs the connector driver and network access to the warehouse. Ask the warehouse administrator for a dedicated connection identity that can query the intended data.
+
+## Gather the connection fields
+
+| Connector | Enter these details in Datanila | Check with the warehouse administrator |
+| --- | --- | --- |
+| **Snowflake** | **Account Identifier**, **Username**, and **Database Name**. Supply the configured password, schema, warehouse, and role as required. | The role can use the configured warehouse and read only the intended databases and schemas. |
+| **Databricks** | **Server Hostname**, **HTTP Path**, and **Personal Access Token**. Set the catalog and schema if assigned. | The host and HTTP path come from the same SQL warehouse, and the token belongs to an identity that can use it. |
+| **Google BigQuery** | **GCP Project ID**, an optional **Default Dataset**, and **Service Account JSON Key** when using an explicit credential. | The identity can run queries in the intended project and read the chosen datasets. |
+| **Amazon Redshift** | Host, port, database, and username. The form offers a default port of `5439`, a schema field, and SSL settings. | The Datanila server can reach the endpoint, and the schema is visible to the login. |
+| **ClickHouse** | Host, port, database, username, and any required password. The form defaults to port `8443` and **SSL Mode** set to **require**. | Use the port configured for the connector’s HTTP transport. TLS connections verify certificates, so fix trust or certificate configuration when verification fails. |
+
+## Verify the source
+
+1. In **Add Source**, choose the warehouse connector, enter its settings, and name it. Use a name teammates will recognize, such as **Northstar reporting warehouse**.
+2. Select **Test Connection**. If the test passes and a schema preview appears, look for a table you expect to see. Select **Save** and verify the connection appears in **Data Sources**.
+3. Open the source in [SQL Lab](/guides/data/sql-lab) and run a small read-only query against the target schema. If the query is slow, denied, or billed to the wrong project, ask the warehouse administrator to check the connection identity and the warehouse or compute settings.
+4. Once the query returns the expected results, [create a reusable dataset](/guides/data/create-dataset) from the approved table or view.
+
+For other sources, check the fields and driver requirements in the [connector catalog](/guides/data/connector-catalog).

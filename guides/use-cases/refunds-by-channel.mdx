@@ -1,0 +1,56 @@
+---
+title: Investigate refunds by sales channel
+sidebarTitle: Refunds by channel
+description: Compare refund dollars with sales volume to decide which channel finance and operations should investigate first.
+---
+
+At the annual close, finance wants to know where to investigate refunds. A higher dollar total could simply mean that a channel handled more sales. Use SQL Lab to compare both the amount refunded and the share of gross sales refunded.
+
+## Run the channel comparison
+
+1. Download the [Northstar Retail orders](/examples/northstar-retail-orders.csv). Use the full file with **2,468 orders**. Each row is one fictional order and all amounts are in USD.
+2. [Load the file into a shared DuckDB source](/guides/data/workspace-file-tables). Ask the source manager to upload it if you lack management access. To run the query, you need content editing access and at least **Editor** access to the source. In **Data → SQL Lab**, choose the same database and the schema where you uploaded the file.
+3. Run the query below. If you uploaded to another schema or renamed the table, change the name after `FROM`. Keep delivered orders in scope. Some received partial refunds.
+
+```sql
+SELECT
+  channel,
+  SUM(refund_usd) AS refunds_usd,
+  SUM(gross_usd) AS gross_sales_usd,
+  ROUND(100.0 * SUM(refund_usd) / NULLIF(SUM(gross_usd), 0), 1) AS refunded_pct
+FROM main.northstar_retail_orders
+GROUP BY channel
+ORDER BY refunds_usd DESC
+```
+
+<Frame caption="Web leads on both measures. For every $100 of gross sales, it refunded about $10.40, compared with $6.20 in Store.">
+  <img src="/images/northstar-retail/refunds-by-channel.webp" alt="Datanila SQL Lab results for Web and Store showing refund dollars, gross sales, and the percentage refunded" />
+</Frame>
+
+## Decide what to investigate
+
+| Channel | Refunds | Gross sales | Share refunded |
+| --- | ---: | ---: | ---: |
+| Web | $24,472 | $235,813 | 10.4% |
+| Store | $7,509 | $120,814 | 6.2% |
+
+Start the review with **Web**. It accounts for more refund dollars, and refunds take a larger share of its sales even after accounting for channel size. To reconcile the result to the close, add the channel amounts. Refunds total **$31,981** on **$356,627** of gross sales.
+
+## Separate returns from other refunds
+
+Ask whether refunds on delivered orders explain the difference. Run this second query against the same source.
+
+```sql
+SELECT
+  channel,
+  status,
+  COUNT(*) AS orders,
+  SUM(refund_usd) AS refunds_usd
+FROM main.northstar_retail_orders
+GROUP BY channel, status
+ORDER BY channel, status
+```
+
+For Web, **$1,686** in refunds went to delivered orders and **$22,786** to returned orders. Store had **$1,287** and **$6,222**, respectively. Ask the Web operations team for return reasons on those returned orders. The file records amounts and order status, so determining the cause requires additional evidence.
+
+To repeat the first comparison at the next close, open its run in **Query history**, restore the query, and [save it as a dataset](/guides/data/sql-lab#reuse-or-export-the-result).

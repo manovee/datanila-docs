@@ -1,0 +1,37 @@
+---
+title: "Generate a report from Chat"
+description: "Request a data-backed report, review its proposed scope and analyses, and open the saved result."
+sidebarTitle: "Generate a report"
+---
+
+Ask Chat for a written analysis backed by tables and charts. Start a conversation in a workspace where you can create content and query the data. Choose an available model, then select the dataset or table the report should use.
+
+## Try a monthly retail close
+
+Select the [12-order retail sample](/quickstart) in Chat. Specify the period, calculations, and sections you want.
+
+```text
+Create a report called Retail monthly close for September and October 2026.
+Use only the selected retail orders sample. Show a monthly table for gross
+sales, refunds, and net sales. Calculate net sales as gross sales minus
+refunds. Include a net sales trend chart with months in chronological order.
+In the summary, state the change from September to October in USD and as a
+percentage of September net sales. Note that the file is a sample and does
+not establish complete coverage of real sales.
+```
+
+When Chat proposes a plan, check the dataset, date range, grouping, and sections. Ask for changes if the plan misses part of the request or uses a different definition. Select **Approve & Build** when it matches. If Chat offers a report suggestion, select **Generate Report** on that card to start it.
+
+<Frame caption="The monthly close shows net sales rising from $650 to $810. Use the two dated points to check the direction of the change in the summary.">
+  <img src="/images/northstar-retail/retail-report-chart.webp" alt="Report chart showing net sales of 650 in September and 810 in October 2026" />
+</Frame>
+
+## Open and inspect the result
+
+Follow the build from the report card in Chat. Use **Open report** on the card or find the saved report in **Data → Reports**. Completed sections may appear while other analyses are still running.
+
+In the sample, net sales rise from **$650** in September to **$810** in October, an increase of **$160 (24.62%)**. [Verify the report](/guides/build/verify-report) against the supporting table, summary, and coverage before using those figures.
+
+- **The build won't start.** Check the selected data source, model, and workspace permissions.
+- **A build is already running.** Reopen the saved report to check its progress.
+- **An analysis failed.** Use **Review recovery options** on the saved report if available.

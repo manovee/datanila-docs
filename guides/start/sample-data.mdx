@@ -1,0 +1,50 @@
+---
+title: Sample retail data
+description: Download fictional Northstar Retail orders and check your analysis against independently calculated totals.
+---
+
+Choose the 12-order file to follow the quickstart or the full-year file to practice comparing months, regions, and channels. The Northstar Retail orders are fictional. Each row is one order, including deliveries and returns. Some orders have no recorded shipping time.
+
+| File | Use it for | Coverage |
+| --- | --- | --- |
+| [retail-orders-quickstart.csv](/examples/retail-orders-quickstart.csv) | The [quickstart](/quickstart) and examples with a small result you can check by hand | 12 orders across September and October 2026 |
+| [northstar-retail-orders.csv](/examples/northstar-retail-orders.csv) | Exploring seasonality, comparing channels, or building a dashboard | 2,468 orders across January to December 2026, including the quickstart rows |
+
+Set the date range explicitly. For example, compare September and October 2026 by selecting September 1 through October 31, 2026. A filter for the current month follows the calendar and can give you different results.
+
+## Fields and calculations
+
+| Field | Meaning |
+| --- | --- |
+| `order_id` | Unique synthetic order ID |
+| `ordered_on` | Order date in ISO format |
+| `region` | North, South, or West |
+| `channel` | Store or Web |
+| `status` | Delivered or Returned |
+| `gross_usd`, `cost_usd`, `refund_usd` | Gross order value, associated cost, and refund amount in USD |
+| `ship_days` | Days to ship where known. Blank values represent missing information. |
+| `net_sales_usd` | Gross sales minus refunds |
+| `contribution_usd` | Net sales minus cost |
+
+Add up `net_sales_usd` for total net sales. You can get the same total by adding up `gross_usd - refund_usd` across the orders. Include partial refunds on delivered orders when the question asks for refunds across all orders.
+
+## Check the full dataset
+
+| Scope | Orders | Net sales |
+| --- | ---: | ---: |
+| All regions | 2,468 | $324,646 |
+| West | 1,015 | $133,231 |
+| North | 824 | $110,047 |
+| South | 629 | $81,368 |
+
+Gross sales total **$356,627** and refunds total **$31,981**. If your results differ, confirm that you selected the full-year file and cleared any date or region filters.
+
+## Follow a worked example
+
+Use the full-year orders to [run a regional sales review](/guides/use-cases/regional-sales-review) or [investigate refunds by sales channel](/guides/use-cases/refunds-by-channel). To practice with a different team and dataset, try the [support backlog walkthrough](/guides/use-cases/support-backlog).
+
+## Try these questions
+
+- Which three months had the highest net sales? Show a monthly trend and a ranked table.
+- How do refund totals and return rates differ between Web and Store? Define the return rate as returned orders divided by all orders in that channel.
+- What is the average shipping time by region? Show how many orders have a known value and how many are missing it.

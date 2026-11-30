@@ -1,0 +1,44 @@
+---
+title: "Create and configure a saved agent"
+description: "Give an agent a repeatable analysis task, select its data, and review who can use it."
+sidebarTitle: "Create an agent"
+---
+
+Save an agent with a task, instructions, and the data it should use. A Northstar Retail analyst can then answer questions about returns and net sales using the same orders dataset and definitions. Before creating it, switch to the right workspace and identify at least one table or dataset you can access.
+
+## Set the task and data scope
+
+<Steps>
+  <Step title="Create the agent">
+    Open **Agents → Create agent**. Under **Details**, enter a **Name** and **Description** that explain which questions the agent handles. Choose a **Model** or keep the default.
+  </Step>
+  <Step title="Write reusable instructions">
+    In **AI Instructions**, write definitions and checks the agent should use in each conversation. Here is an example for retail sales.
+
+    ```text
+    Use ordered_on for the reporting period. Define net sales as gross sales
+    less refunds, in USD. When comparing regions, show the order count and
+    net sales side by side. State the date range and any filters used.
+    ```
+  </Step>
+  <Step title="Select data in Scope">
+    Open **Scope → Add Source**. In **Connected Sources**, select the dataset or tables to include and choose **Add to Scope**. Start with one dataset such as **Retail orders** when it contains the required fields.
+  </Step>
+  <Step title="Save and check the result">
+    Select **Create Agent** and start a conversation with the saved agent. Ask for a result you already know, such as net sales and order count for a closed month. Check the output against the source and the definitions in your instructions.
+  </Step>
+</Steps>
+
+<Frame caption="The Retail performance analyst instructions define net sales and say how to handle missing shipping times. Scope shows one data asset.">
+  <img src="/images/northstar-retail/agent-configure.webp" alt="Retail performance analyst configuration with instructions to use one row per order, subtract refunds from gross sales, state the period, and show missing shipping times separately" />
+</Frame>
+
+## Add a join when it is needed
+
+When a question requires more than one data asset, use **Joins** to define how they relate. Select the left and right assets and the matching field on each. Joining orders to line items can produce several rows per order. Check what one result row represents before asking the agent to count orders or sum an order-level amount.
+
+## Share or update the agent
+
+Before sharing, review what the agent can query. The editor warns that sharing can let recipients query uploaded tables included in the agent. For team work, use a shared source and confirm recipients can access the source and its datasets. Then open **Share** from the agent card's actions menu, find the member or group in **Sharing**, and choose their role. Select **Save Changes**.
+
+To change data, instructions, or model settings, use **Edit** on the card and select **Save Changes**. Start a new agent chat to check the updated scope and instructions. [Use a saved agent](/guides/agents/use-agent)

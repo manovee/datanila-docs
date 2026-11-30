@@ -1,0 +1,29 @@
+---
+title: "Configure models and providers"
+sidebarTitle: "Models and providers"
+description: "Set up a model provider, enable a model, and verify access in the workspace."
+---
+
+If you are a platform **Admin**, you can make a model available to a workspace. First configure the provider, which is the connection to a model service. Then enable the specific model on that service.
+
+## Configure a provider
+
+1. Switch to the workspace that will use the model and open **Settings → Models & Providers**.
+2. Open a provider and choose **Edit provider**, or click **Add Provider** to set up a new one.
+3. Choose the provider type and enter the account details it requires. If the form shows **Base URL**, enter an endpoint the Datanila server can reach. Use the form to enter credentials and your secret manager to store them.
+4. Turn on **Active** and click **Save provider**.
+
+## Add or enable a model
+
+1. Open the provider and click **Add model**, or select an existing model to edit it.
+2. Enter the provider's exact **Model ID**. Set the limits and capabilities supported by that model.
+3. Enable the model and save. The model picker shows eligible enabled models from active providers in the workspace.
+4. In Chat, select the model and send a short prompt using sample data. A response confirms the model can run with these settings.
+
+To change which model a workflow selects by default, open **Settings → Models & Providers → Defaults** and choose from the available models. A workflow can require particular model capabilities.
+
+## If a model is missing or fails
+
+- **Missing from the picker.** Check the workspace, the provider's **Active** setting, and whether the model is enabled and eligible for that picker.
+- **Listed but requests fail.** Check the credential's access to the exact model ID and the API server's connection to the provider. Use a test request to verify the saved configuration.
+- **A local provider is unreachable.** Check the provider URL from the API server. In a container, a loopback address points to that container.

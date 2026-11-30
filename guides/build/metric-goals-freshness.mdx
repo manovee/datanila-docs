@@ -1,0 +1,42 @@
+---
+title: "Set metric goals and assess freshness"
+description: "Configure a period target, interpret missing values and comparisons, and record source freshness and coverage evidence."
+sidebarTitle: "Metric goals and freshness"
+---
+
+Use a goal to compare a metric with a target for a calendar period in the metric's timezone. To set a target or record coverage evidence, open the metric and select **Edit latest proposal**. You need permission to edit the metric and access to its source. [Review and certify](/guides/build/certify-metric) the proposal before it replaces the current certified definition.
+
+## Choose a goal source
+
+| Goal source | When to use it |
+| --- | --- |
+| **Enter goals** | You have a known target for an exact month, quarter, or year. Examples are `2026-10`, `2026-Q4`, and `2026`. |
+| **From chart** | The target comes from a saved chart. Choose its aggregate measure and date field. |
+| **From KPI** | Another metric provides the target. Datanila pins its certified definition when available, or its current draft when no certified version exists. |
+| **No goal** | You want to follow the metric value without a target. |
+
+In **Goals**, choose the source and set the direction to **At least** or **At most**. For the [October 2026 Net sales example](/guides/build/create-metric), choose **Enter goals**, select **At least**, and enter `2026-10` with a goal of `800`. Save the proposed version and compare the 12-order sample's October value of **$810** with the fictional **$800** goal.
+
+Manual goals apply to the entire matching calendar period. An annual target stays annual. Enter `0` when zero is the target and leave an optional goal unset when the target is unknown. If the whole-metric goal disappears, check whether you selected a segment or a different date range.
+
+## Read freshness and coverage separately
+
+- **Matching rows** tells you whether the query found data for the selection.
+- **Source freshness** tells you how recently the source was updated, based on the recorded evidence.
+- **Coverage** tells you how much of the selected date range has been checked for completeness.
+
+Expand the freshness and coverage details near the metric value. Look for the source update, the complete-through date, when the declaration expires, and its supporting note. **Checked** shows when Datanila queried the source. You may see **Coverage unknown** even for a closed period that returns a value.
+
+1. If you have evidence such as a verified import record or load audit, open **Source freshness & coverage → Add owner declaration** in the editor.
+2. Enter the source update time, the freshness limit, an expiry within 30 days, and **Evidence or reference**.
+3. Fill in **Data complete through (inclusive date)** only for a date you can substantiate. It must be before today in the metric's timezone.
+
+If the declaration expires or its source changes, check the evidence again before renewing it.
+
+<Frame caption="The October result is $24,284 below goal. The card rounds net sales to $36K. Check source coverage before reporting that gap as final.">
+  <img src="/images/northstar-retail/advanced-metric.webp" alt="Certified monthly net sales metric showing unknown freshness and coverage, a $60,000 target, and the target gap" />
+</Frame>
+
+## Compare calendar periods
+
+Check the date ranges shown under **Previous period** and **Year over year**. During an open period, Datanila compares the same number of completed local days through yesterday. Closed periods use the full calendar windows. An empty result can leave a comparison unavailable. With a zero baseline, Datanila can show the difference when available and leaves the percentage change unavailable.

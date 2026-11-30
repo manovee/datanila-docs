@@ -1,0 +1,40 @@
+---
+title: "Ask a question in Chat"
+description: "Scope a conversation, write an answerable question, and refine the result with a follow-up."
+sidebarTitle: "Ask a question"
+---
+
+Ask a question in **Chat** and use the reply to decide what to check next. For data analysis, [choose a source, dataset, or upload](/guides/chat/choose-data) before sending the first message. Use **General Chat** to discuss an idea without selecting data.
+
+## Start with one checkable question
+
+<Steps>
+  <Step title="Start a new conversation">
+    Open **Chat → New chat**. For this example, upload the [quickstart CSV](/quickstart) and select `retail_orders_quickstart` under **Personal Data**.
+  </Step>
+  <Step title="Specify the calculation">
+    Include the calculation, date field, range, and how to group the results. For the quickstart sample, send the prompt below.
+
+    ```text
+    Use ordered_on from September 1 through October 31, 2026, inclusive.
+    Sum net_sales_usd by region and show the order count per region. Sort by
+    net sales, highest first, and include a table with the USD values.
+    ```
+  </Step>
+  <Step title="Read the result and follow up">
+    Check that the response uses `ordered_on`, groups by `region`, and counts 12 orders. West should lead with $630 in net sales. In the same chat, try asking “How did West net sales differ between September and October?”
+  </Step>
+</Steps>
+
+## Make a question easier to verify
+
+- **Name the field.** Say `net_sales_usd` when that is the measure you want. If you need a new calculation, define it in the prompt.
+- **Say what to count.** Specify orders, order lines, or distinct customers.
+- **Specify dates and filters.** Give a date field and explicit range. Say whether to include returned orders or how to handle blank values if it changes the result.
+- **Ask for a check.** Request counts alongside totals or ask to see grouped values before drawing a conclusion.
+
+Answer any clarifying questions before continuing. If Chat uses the wrong table, start a new chat and select the correct one. If it uses the right table but the wrong calculation, tell it which field, formula, or filter to change.
+
+Next, [verify a Chat result](/guides/chat/verify-results) or learn to [review an action before it runs](/guides/chat/approvals).
+
+When you find an answer you’ll need again, [organize and search your chat history](/guides/chat/history). For recurring work, [create a saved agent](/guides/agents/create-agent) or [apply a skill](/guides/agents/use-skills).

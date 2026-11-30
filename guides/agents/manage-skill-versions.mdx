@@ -1,0 +1,60 @@
+---
+title: "Upload, update, and restore a skill"
+description: "Prepare a skill package, check its review status, and manage approved versions in the workspace library."
+sidebarTitle: "Create and version skills"
+---
+
+Manage the workspace's skills under **Data → Workspace Settings → Skills** on desktop. A platform **Admin** can write a skill, upload a package, or restore a version. Uploads and restores go through a security check before they can take effect. Use fictional data in examples and include only reference files you can share.
+
+## Write a skill or create a pack
+
+To write a skill in Datanila, choose **Add Skill → Write new skill**. Enter a **Skill name**, describe when to use it, and write the steps in `SKILL.md`. Select **Save skill** when the instructions are ready.
+
+To organize related skills, choose **Add Skill → Create skill pack**. Enter a **Pack name** and use **Add skill** under **Included Skills** to select existing skills. Select **Save pack**. Open the pack from **Skill packs** to review its contents or select **Try pack** to start a chat with the available skills.
+
+For the Northstar monthly close, write a skill to check the reporting period, reconcile gross sales and refunds, and flag missing shipping times. If you also keep a template or reference notes in separate files, include them in a package.
+
+## Prepare a package
+
+Use a standalone Markdown file for a skill with instructions only. To include supporting files, put them and `SKILL.md` at the root of a ZIP or inside one enclosing folder. Keep paths relative and include one entry per file.
+
+- The upload and expanded package can each be up to **5 MiB**. A ZIP can contain up to **64 files**.
+- Instructions, references, and scripts have a separate limit of **131,072 estimated tokens**. A package under 5 MiB can still exceed this limit.
+- Files under `assets/` are reviewed separately and count toward the package size and file limits.
+
+For a standalone `SKILL.md`, start with `name` and `description` in YAML frontmatter and put the reusable workflow below it. For example:
+
+```markdown
+---
+name: Northstar Retail monthly close
+description: Check and summarize monthly retail orders and refunds.
+---
+
+# Monthly close
+
+Ask for the reporting month and confirm the dataset's date field.
+Show order count, gross sales, refunds, and net sales by region.
+Define net sales as gross sales less refunds. Label amounts in USD.
+Check that the region totals reconcile to the overall total.
+```
+
+## Upload and check review status
+
+Before uploading, confirm the workspace has an enabled **Recommended** chat model, an active provider, and a context window large enough to review the package.
+
+1. In **Skills**, choose **Add Skill → Upload skill**.
+2. Choose the file and select **Upload skill**. It appears under **Installed** as **Pending review**. You can leave the page while the check runs.
+3. Return to **Installed** to check the status. After approval, confirm the skill is enabled, then [try it or select it from Chat](/guides/agents/use-skills).
+
+The security check reads the uploaded files as data without executing them. Review the package yourself as well. The workspace's tool permissions and approvals still apply.
+
+## Update a skill or restore an earlier version
+
+| Task | What to do |
+| --- | --- |
+| Replace a custom skill | On the skill card, open **Actions** and select **Upload new version**. The current approved version remains in place while the replacement is reviewed. |
+| Inspect an earlier version | Choose **Version history**, then **View** on the version you want to inspect. Check the **Active version** before you make changes. |
+| Restore an approved version | In **Version history**, select **Restore** for the earlier version. Datanila saves a restore candidate and checks it again before activation. |
+| Customize a system skill | Choose **Customize / Fork** to make a custom copy you can edit. |
+
+If you see **Security check failed** or **Security review rejected**, read the message for that version. Correct the model configuration if the review couldn't run. Fix and re-upload the package if the message points to its contents. Select **Retry security check** to review the same package again. If another editor changed the skill, reopen **Version history** to check which version is active before retrying.

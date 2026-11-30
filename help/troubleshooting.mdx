@@ -1,0 +1,29 @@
+---
+title: Troubleshoot a workspace workflow
+description: Find the next check when sign-in, data uploads, Chat, dashboards, or reports behave unexpectedly.
+---
+
+Start with the symptom you see. Each row gives you a check you can do now and a guide with the rest of the steps.
+
+## Sign-in and access
+
+| What you see | Check this first |
+| --- | --- |
+| A sign-in method is missing | Choose an option shown on the sign-in page. Ask your administrator which methods the instance supports. [Sign-in options](/administration/sign-in) |
+| You can sign in but can’t find a workspace or item | Check the active workspace. Ask its administrator to check your membership and your access to the item. [Roles and access](/administration/roles-and-access) |
+| You can’t continue or approve an action in Chat | Look for an approval prompt or a question from the assistant. Check whether your role and access to the item let you make the change. [Review action approvals](/guides/chat/approvals) |
+
+## Data and results
+
+| What you see | Check this first |
+| --- | --- |
+| An upload shows the wrong columns | Open **Preview Data** from the file row and compare the column headers, types, and a few values with the original file. [Upload a CSV](/guides/data/upload-csv) |
+| A total from Chat looks wrong | Start with one table and a specific date range. Inspect the calculation, filters, and result rows. [Verify a Chat answer](/guides/chat/verify-results) |
+| A dashboard filter updates only some widgets | Check which widgets use the filter and which fields it maps to. [Use dashboard filters](/guides/build/dashboard-filters) |
+| A report is ready but an analysis is missing | Compare the saved sections against the approved plan. If recovery is available, review the replacement before sharing it. [Verify a report](/guides/build/verify-report) |
+
+## Service problems
+
+For a self-hosted instance, check the service status and restart history, then inspect logs for the affected service. [Troubleshoot self-hosting](/self-hosting/troubleshooting)
+
+If you need help from your administrator, include the page, the steps that led to the problem, what you expected, what happened, and when. Share only the data needed to diagnose it.

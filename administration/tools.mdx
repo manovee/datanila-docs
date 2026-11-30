@@ -1,0 +1,27 @@
+---
+title: "Manage workspace tools"
+sidebarTitle: "Tools"
+description: "Control tool availability, add supported workspace instructions, and investigate tool activity."
+---
+
+Use **Settings → Tools** to choose which tools are available in a workspace and inspect their activity. You need the platform **Admin** role. Check the active workspace, then open a tool to see where it can run, what it requires, and when it asks for approval.
+
+## Enable or disable a tool
+
+Use the tool's status switch, wait for confirmation, and check that the row shows **Enabled** or **Disabled**. The workflow must support the enabled tool. The person using it still needs resource access and any required approvals.
+
+Test with an account that has the intended access and a small task using sample data. Check the answer or saved job result. If the tool is missing, confirm the workspace and the tool's status and prerequisites.
+
+## Add workspace instructions
+
+1. Open the tool and select **Instructions**.
+2. If **Customize** is available, click it and enter **Additional instructions**.
+3. Click **Save configuration**, reopen the tool, and verify the saved text.
+
+Datanila appends your text to the system instructions for tools that support customization. The label **Reference only · not injected at runtime** identifies tools whose instructions are for reference. To remove an addition, reopen **Customize**, clear **Additional instructions**, and save.
+
+## Check activity
+
+For tracked tools, **Overview** shows dispatch activity for the last 30 days. Follow **View activity** to [AI call diagnostics](/administration/conversation-monitoring#inspect-ai-calls) or [system audit logs](/administration/audit-logs). If the request went to a queue, open the job or saved result to see whether it finished.
+
+Manage external account credentials and their tool grants in [Connections](/administration/connections).

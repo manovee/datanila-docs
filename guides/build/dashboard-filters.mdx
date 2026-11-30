@@ -1,0 +1,47 @@
+---
+title: "Filter a dashboard"
+description: "Add a filter, map it to dataset fields and charts, and verify that every intended widget responds."
+sidebarTitle: "Dashboard filters"
+---
+
+Add a Region dropdown so viewers can see one region's sales and orders across several charts. Viewers can apply an existing filter. You need edit access to choose its fields, tabs, and charts.
+
+## Add a Region filter
+
+1. Open a dashboard with charts based on the [retail orders sample](/quickstart) and select **Dashboard options → Edit**.
+2. Expand **Global Filters**, then select **Edit filters → Add filter**.
+3. Enter **Region** in **Filter name**. Map it to `region` in the retail orders dataset. When the filter should apply to several datasets, map the corresponding field in each one.
+4. Set **Display style** to **Dropdown**. Choose **Entire dashboard** to apply the filter across tabs or **Selected tabs** to limit it to certain tabs.
+5. Under **Apply to charts**, choose **All charts** for matching charts in that scope or **Specific charts** to pick the charts yourself.
+6. Select **Apply filters** and save the draft. Check the results before you publish it for viewers.
+
+## Check the filter results
+
+Clear other selections and check the net sales and order count for the 12-order sample.
+
+| Region selection | Net sales | Order count |
+| --- | ---: | ---: |
+| All regions | $1,460 | 12 |
+| West | $630 | 4 |
+
+Clear **West** and confirm that the original totals return. Use **Dashboard options → Clear all filters** to reset other selections too.
+
+- **A chart stays unchanged.** Check its dataset field mapping, tab scope, and chart selection under **Apply to charts**.
+- **A chart has no matching rows.** Check other active selections and any filters saved in that chart.
+
+<Frame caption="In the full-year sales review, West accounts for $133,231 of company net sales. The filter narrows the order and refund cards to the same region.">
+  <img src="/images/northstar-retail/retail-dashboard-west.webp" alt="West selected in the Region filter, showing 1,015 orders, $133,231 net sales, and $13,536 refunds" />
+</Frame>
+
+Try the [regional sales review](/guides/use-cases/regional-sales-review) to work through both filter states using the full-year file.
+
+## Choose a control for the data
+
+| Choose this control | When you need to |
+| --- | --- |
+| **Dropdown** | Pick one value, such as a region. |
+| **Multiple selection** | Pick several values from a short list. |
+| **Searchable facets** | Find values in a longer list. |
+| **Date range** or **Numeric range** | Set date or number bounds. |
+| **Text search** | Find records by text. |
+| **Condition checkbox** | Toggle a single stored condition. |

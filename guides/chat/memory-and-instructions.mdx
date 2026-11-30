@@ -1,0 +1,34 @@
+---
+title: "Manage memory and custom instructions"
+description: "Decide which context Datanila can reuse and set durable guidance for how Chat should respond."
+sidebarTitle: "Memory and instructions"
+---
+
+Use memory for facts and preferences that matter across chats. Use custom instructions for how you want Chat to respond. Find both under **Data → Workspace Settings → Memory & Instructions** on desktop, then choose who the guidance applies to.
+
+| Scope | What belongs there | Who can change it |
+| --- | --- | --- |
+| **Personal** | A private preference, such as showing currency in USD. Personal context learned from a chat is recalled only in its source workspace. | You |
+| **Workspace** | A shared definition or requirement, such as which business date applies to Northstar Retail orders. | The workspace owner or a workspace administrator |
+
+## Review what Datanila remembers
+
+1. Open **Personal → Memory**. Use **Automatic memory** to control whether Chat remembers and reuses your personal context.
+2. In **Saved entries & suggestions**, choose **Edit entry** to correct an entry or set an expiration date, then choose **Save entry**. Chat excludes expired entries. To accept a suggestion, select **Save suggestion**.
+3. To remove an entry, choose **Forget → Confirm forget**. To revise the whole document, choose **Edit memory**, make your edits, and select **Save changes**.
+
+To save a personal preference from Chat, type `Remember my preference: Show order counts beside revenue totals.` Then check **Personal → Memory**. Only you can see your personal context. A workspace administrator can add shared guidance in **Workspace → Memory**.
+
+## Manage workspace memory updates
+
+In Chat, a workspace administrator can save shared guidance explicitly. For example, enter `Remember for this workspace: Use the order date for Northstar sales reports.` Check **Workspace → Memory** afterward.
+
+Open **Workspace → Updates** to check the schedule. An administrator can pause **Automatic memory updates** or choose an **Update interval** when automatic checks are on. Select **Update now** to run a check and look in **Recent updates** for its outcome. Scheduled checks use guidance a workspace administrator explicitly shared. To confirm the Northstar order-date rule is saved, read the entry under **Workspace → Memory**.
+
+## Set custom instructions
+
+1. Select **Personal** for your own instructions or **Workspace** for shared instructions you are authorized to edit.
+2. Open **Custom instructions**. Enter guidance that applies across chats, such as “State the reporting period before the result and show the underlying table for regional comparisons.”
+3. Select **Save instructions**. Turn on **Use personal custom instructions** or **Use workspace custom instructions** for the option you edited.
+
+Workspace requirements take precedence over personal preferences. Automatic memory leaves custom instructions as written. Access and approvals still govern what Chat can do. When a result depends on current data, request a fresh query and verify the result against the source.

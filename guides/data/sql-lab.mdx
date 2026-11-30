@@ -1,0 +1,37 @@
+---
+title: "Run a read-only query in SQL Lab"
+description: "Inspect a connected database, run a bounded SQL query, and save a verified query as a dataset."
+sidebarTitle: "Query in SQL Lab"
+---
+
+Run a read-only query in **SQL Lab** and review the results before downloading them or saving the query as a dataset. You need content editing access and at least **Editor** access to the connected source to execute a query. Enter one read-only `SELECT` or `WITH` statement at a time.
+
+## Build and run a query
+
+1. On desktop, open **Data → SQL Lab**. Choose the **Database** and **Schema** you want to query.
+2. Find the table in the list. Open **Fields** to check column names and types before writing SQL.
+3. Enter the query. Set **Limit** to the number of result rows you need and select **Run**.
+4. Open **Results**. For an aggregate, check the groups and totals. For a row sample, add `ORDER BY` if you need to see rows in the same order when you rerun the query.
+
+If your database administrator has loaded the sample data into a connected table named `sales.retail_orders`, this query checks the order count and net sales by region. Replace the schema and table name to match your database.
+
+```sql
+SELECT
+  region,
+  COUNT(*) AS order_count,
+  SUM(net_sales_usd) AS net_sales_usd
+FROM sales.retail_orders
+GROUP BY region
+ORDER BY net_sales_usd DESC, region
+```
+
+The 12-order example returns four orders in each region and net sales of **$630 for West**, **$440 for North**, and **$390 for South**. If you uploaded the CSV to **My Data**, follow the [Chat quickstart](/quickstart) to query the personal table.
+
+## Reuse or export the result
+
+- **Query history** shows runs you can inspect and restore.
+- **CSV** downloads query rows. The export can run the query again to fetch more rows, up to 10,000. A changing source can produce a newer result than the one on-screen.
+- **Save as Dataset** saves the query definition. Give it a descriptive name, then open it in **Datasets** to confirm its source and definition before sharing or using it in another analysis.
+- **AI Edit** can propose SQL edits. Review the proposed change in the editor before running it, especially filters, joins, and aggregations.
+
+If the query returns zero rows, check the table name, date range, and exact category values. If it times out, narrow the date range and check whether the source can use indexes for your filters and joins. An aggregate can scan many records even when **Limit** returns only a few rows.

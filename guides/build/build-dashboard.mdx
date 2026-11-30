@@ -1,0 +1,51 @@
+---
+title: "Build a dashboard"
+description: "Assemble a dashboard from saved charts or build one from an approved Chat plan, then verify the draft."
+sidebarTitle: "Build a dashboard"
+---
+
+Build a **Retail pulse** dashboard to track net sales, order count, and refunds. You can assemble it from saved charts or ask Chat to plan it for you. You need an Editor or Admin platform role and access to the underlying data. Use the desktop workspace to edit the layout.
+
+## Build from saved charts
+
+1. Open **Data → Dashboards → New dashboard**. If you land in the viewer, select **Dashboard options → Edit**.
+2. In **Properties**, name the dashboard **Retail pulse**. Describe the dataset and period it covers.
+3. In the builder's **Data** tab, select **Add data** and connect the retail orders dataset.
+4. Switch to a dashboard tab and open **Widgets**. Select the [Net sales by region chart](/guides/build/charts) to place it. Choose **Link original** to use the shared chart or **Create copy** to edit your own version.
+5. Arrange the widgets. Use **Add tab** for a separate group of charts. Add a [dashboard filter](/guides/build/dashboard-filters) if viewers need to narrow the data across several widgets.
+6. Select **Save dashboard draft** and review the chart values before you [publish and share](/guides/build/share-dashboard).
+
+<Note>
+Edits to a linked chart update every dashboard that uses it, including published dashboards. Use **Create copy** before changing a chart meant for a single dashboard.
+</Note>
+
+<Frame caption="Northstar’s annual sales review starts with $324,646 in net sales across 2,468 orders. The Chat walkthrough below uses the separate 12-order extract.">
+  <img src="/images/northstar-retail/retail-dashboard.webp" alt="Northstar retail dashboard with 2,468 orders, $324,646 net sales, $31,981 refunds, and a regional bar chart" />
+</Frame>
+
+Follow the [regional sales review](/guides/use-cases/regional-sales-review) to compare the annual dashboard with October’s results.
+
+## Build with Chat
+
+In Chat, select the [12-order quickstart sample](/quickstart) as your data scope and ask for a dashboard. You can also start from **Data → Dashboards → Build with agent** and name the dataset in your request.
+
+```text
+Build a dashboard called Retail pulse from the retail orders sample. Use one
+Sales tab with three KPI cards: order count, net sales in USD, and refunds in
+USD. Add a bar chart of net sales by region. Count rows for order count, sum
+net_sales_usd for net sales, and sum refund_usd for refunds. Use all 12 sample orders.
+```
+
+Check the proposed dataset, tabs, measures, and chart types. Ask Chat to fix anything that differs from your request. When the plan matches, select **Approve & Build**.
+
+Open the draft and check the three cards for **12 orders**, **$1,460 net sales**, and **$220 refunds**. The regional bars should show **West $630**, **North $440**, and **South $390**.
+
+## Continue an incomplete build
+
+Open the existing draft and compare it with the plan. Completed charts may still be visible while other work is pending. Check the status of each chart you expected to see.
+
+- **An analysis failed.** Select **Review recovery options**.
+- **Work is unfinished.** Select **Resume build** if the action is available.
+- **A request was interrupted.** Datanila can withhold the resume action while it checks the outcome. Reopen the draft to check the current status before starting another build.
+
+To grow the dashboard, [organize layouts and tabs](/guides/build/dashboard-tabs) and [inspect the records behind a widget](/guides/build/dashboard-drill-down).

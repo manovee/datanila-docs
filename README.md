@@ -1,55 +1,31 @@
-# Mintlify Starter Kit
+# Datanila documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+This Mintlify site covers using Datanila, managing a workspace, and running a self-hosted instance.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Preview locally
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+Install the Mintlify CLI and start the preview from this directory.
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
-
-```bash
-npx skills add https://mintlify.com/docs
+```sh
+npm install -g mint
+mint dev --no-open
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+Open the URL the CLI prints. If port 3000 is in use, run `mint dev --no-open --port 3333`.
 
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
+## Update the docs
 
-## Development
+1. Check the behavior in an authorized Datanila checkout. Record the release or source snapshot in the review notes.
+2. Update the affected guides when a UI label, permission, or deployment prerequisite changes. If you move a published page, add a redirect from its old URL.
+3. Use the [fictional business datasets](examples) for worked examples. Capture a saved result, an active filter, or another decision the reader needs to make in Datanila. Check the visible labels and figures against the downloadable file, active scope, and application release.
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+Keep review notes, unpublished API exports, and operator-only details outside the files Mintlify serves.
 
+## Verify changes
+
+```sh
+mint validate
+mint broken-links --check-anchors --check-snippets --check-redirects
 ```
-npm i -g mint
-```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
-mint dev
-```
-
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Run commands and recompute figures independently. Before publishing, record Astra's review of each page and asset. Send any item you change after sign-off back for review.

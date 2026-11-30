@@ -1,0 +1,27 @@
+---
+title: "Upgrade and recover an installation"
+sidebarTitle: "Upgrades and recovery"
+description: "Prepare an upgrade, drain work safely, and verify recovery for a self-hosted release."
+---
+
+Use this guide when you operate a self-hosted instance and need to upgrade it or recover after a failed upgrade. Choose the exact immutable release you plan to install, review its migrations, and rehearse backup and recovery in an isolated environment before changing the running instance.
+
+## Prepare the change
+
+1. Record the current API, auth, and worker release, the storage locations, and the secret references or key versions the deployment uses. If native AI is in use, record the installed fingerprint.
+2. Review the target release's application, auth, and native schema requirements. Keep the currently installed release available until its accepted work has finished.
+3. Verify that your [recovery set](/self-hosting/storage-and-backups) contains consistent database backups, files or objects, and matching recovery keys.
+4. Check the platform's shutdown time and resources. Make sure workers have enough time to finish accepted jobs and save results.
+
+## Apply and verify the upgrade
+
+1. If native AI is enabled, set `AI_NATIVE_ENABLED=false` to stop accepting new jobs. Keep the matching worker available while accepted jobs finish. Investigate any unresolved provider request or external write before proceeding.
+2. Apply the approved migrations and update the services for the target release. For native AI, verify the installed fingerprint and dedicated worker readiness. See [Configure native AI](/self-hosting/production-configuration#configure-native-ai).
+3. Verify HTTPS, sign-in, API health, and Redis. Query an existing file-backed dataset, open a known dashboard or report, and download a saved artifact.
+4. If the instance uses native AI, re-enable new jobs and test a question against sample data. Reopen the conversation to confirm the answer was saved before opening the instance to users.
+
+## Recover from a failed upgrade
+
+Pause new writes and find out what work the upgraded release accepted. A previous worker release may be unable to continue a newer job. If an external write or provider request has an unknown outcome, confirm it with the owning service before you attempt the action again.
+
+Restore the recovery set to an isolated instance with its matching release, then run [the restore checks](/self-hosting/storage-and-backups#verify-a-restore). Compare the recovered state with work accepted since the backup. Use the approved rollback or cutover procedure after the comparison. Restoring an older backup over the live database can discard accepted work and the records you need to recover it.

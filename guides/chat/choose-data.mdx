@@ -1,0 +1,38 @@
+---
+title: "Choose which data Chat can use"
+description: "Scope a new conversation to a specific dataset, source table, or personal upload before sending your first message."
+sidebarTitle: "Choose data for Chat"
+---
+
+Choose a dataset, database table, or upload before you send the first message. Start with the smallest selection that answers the question so you can check which rows and calculations Chat used.
+
+## Select a scope
+
+1. Open **Chat** and choose **New chat**.
+2. Select **+** to open **Add to chat**, then choose **Database / source**.
+3. For an uploaded file, choose **Personal Data** and select its table. For a connected database, choose the database by name and select the saved dataset or table you need.
+4. Check the selected name in the composer. If you're using `retail-orders-quickstart.csv`, it should show `retail_orders_quickstart`.
+
+If you're already in **My Data**, choose **Chat with Table** from the upload's row menu to start with that table selected.
+
+<Frame caption="All tables (Scoped for all) is selected here. To check the 12-order quickstart totals, choose retail_orders_quickstart and confirm that table name in the composer.">
+  <img src="/images/northstar-retail/chat-source-picker.webp" alt="Personal Data picker with All tables checked, above northstar_retail_orders with 2,468 rows and retail_orders_quickstart with 12 rows" />
+</Frame>
+
+## What each choice includes
+
+| Selection | Use it when |
+| --- | --- |
+| **General Chat** | You want to discuss a question without selecting a workspace database or uploaded table. |
+| A saved dataset | You want to use a named definition that already has the fields or query logic you need. |
+| A database table | You know the table that contains the records you need. Check the schema when names are similar. |
+| **All data (no scope)** | You want to work across the selected database's available tables and views without choosing one. Specify the relevant tables in your question where possible. |
+| A **Personal Data** table | You want to query one upload. Choose **All tables (Scoped for all)** only when the question needs several uploads and you can name the tables to use. |
+
+Your existing permissions apply to every choice. **Personal Data** only lists uploads for your account in the active workspace.
+
+## Change or troubleshoot the scope
+
+Standard Chat keeps the selected database and table scope after you send the first message. Start a new chat to change them. Saved agents can supply their own data configuration.
+
+If a table is missing, check the active workspace first. For a personal table, [confirm the upload](/guides/data/upload-csv). For a database table, check your access to the [connected source](/guides/data/connect-database). If the database changed recently, [refresh the source schema](/guides/data/manage-schema) and check again.

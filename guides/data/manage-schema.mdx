@@ -1,0 +1,31 @@
+---
+title: "Inspect and refresh a source schema"
+description: "Discover source tables and fields, refresh schema metadata after a database change, and check dependent datasets."
+sidebarTitle: "Inspect and refresh schema"
+---
+
+Refresh the schema after a table or column is added, renamed, or removed. You need access to the connected source. The refresh updates the list of tables and fields. To check when rows last changed, look up the source's load time or check the data itself.
+
+## Inspect available tables and fields
+
+1. Open **Data → SQL Lab** and select the database and schema.
+2. Use **Search tables** to find the table or view, then select it and open **Fields**. Check the column names and types.
+3. For a saved dataset, open **Data → Datasets** and choose **Edit Dataset** from its row menu. Check the source and dataset definition before changing it.
+
+In the retail example, confirm `ordered_on` has the intended date meaning and `net_sales_usd` is numeric. Where names are repeated across schemas, check the schema as well as the table name.
+
+## Refresh metadata
+
+<Steps>
+  <Step title="Find the source">
+    Open **Data → Data Sources**, find the source in your workspace, and check that it is connected.
+  </Step>
+  <Step title="Request a refresh">
+    In the source actions menu, select **Refresh Schema**. Datanila schedules the update. Give it time to finish before checking for the change.
+  </Step>
+  <Step title="Check the change">
+    Reopen **SQL Lab** and select the database and schema. If SQL Lab is already open, use **Refresh tables** when the change is missing from its table list. Look for the new or renamed table or field. If a saved dataset uses the changed schema, review its definition and run a preview before using its charts or reports.
+  </Step>
+</Steps>
+
+If the table is still missing, check the active workspace, schema, and view filters first. Ask the source owner whether the connection account can see the table. Include the source name and the expected schema, table, and column. Keep credentials out of the request.

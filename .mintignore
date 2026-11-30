@@ -5,3 +5,8 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Contributor and release review material
+AGENTS.md
+LICENSE
+release-review/

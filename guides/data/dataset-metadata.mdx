@@ -1,0 +1,28 @@
+---
+title: Describe fields and calculations in a dataset
+description: Add business context, field definitions, synonyms, and aggregation guidance to a reusable dataset.
+---
+
+Define what a dataset's fields mean and how to aggregate them. Teammates can then read the definition, and Chat can use it when analyzing the dataset. Before you start, confirm you can edit both the dataset and its source.
+
+## Document the dataset
+
+1. In **Data → Datasets**, open the dataset's row menu and select **Edit Dataset**.
+2. In **General**, describe what a row represents, what the dataset includes, and which questions it can answer. Record any business rules a teammate needs to interpret the results.
+3. For the [Northstar Retail](/guides/start/sample-data) sample, record these rules. Each row represents one order and the amounts are in USD. `refund_usd` includes partial refunds. A blank `ship_days` means the shipping time is unknown.
+
+## Review fields and metrics
+
+1. Open **Fields & Metrics** and select a field. Inspect **Fill Rate**, **Distinct Values**, **Total Records**, and **Sample Data Values** when those values are available.
+2. Check **Column Type** and **Aggregation**. For example, use `region` as a dimension and sum `net_sales_usd` for totals. Keep identifiers such as `order_id` out of amount calculations.
+3. Use **Description** or **AI Enrichment Context** to clarify how to read a field. For example, define `net_sales_usd` as gross sales less refunds. Use **Synonyms** when teammates refer to the same field by other names. Review the edits and select **Save Changes**.
+
+Dataset metrics guide calculations within that dataset. Use the [workspace Metrics library](/guides/build/create-metric) when you need a versioned business definition, goal, or certification.
+
+<Frame caption="Northstar uses region to compare sales across territories. The profile shows three distinct regions and a 100% fill rate across the 2,468 records.">
+  <img src="/images/northstar-retail/dataset-fields.webp" alt="Fields and Metrics showing region as a dimension with no aggregation, 2,468 records, and the territory and sales region synonyms" />
+</Frame>
+
+## Revise and verify the definition
+
+For a SQL-based dataset, check the columns returned in **SQL/Code** before changing field definitions. If an edit removes a column, check any metrics and saved charts that use it. You can use **AI Assist** to fill suggestions, then inspect and edit them before you save. Before reusing the dataset, verify its field names, groupings, and totals against the source.
