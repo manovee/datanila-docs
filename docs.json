@@ -29,6 +29,8 @@
               "guides/start/features",
               "guides/start/sign-in",
               "guides/start/workspace-tour",
+              "guides/start/insights",
+              "guides/start/notes-and-tasks",
               "guides/start/workspace-search",
               "guides/start/personal-preferences",
               "guides/start/mobile-install",
@@ -81,11 +83,14 @@
             ]
           },
           {
-            "group": "Charts and dashboards",
+            "group": "Data apps and charts",
             "pages": [
               "guides/build/charts",
               "guides/build/chart-tables-and-views",
               "guides/build/build-dashboard",
+              "guides/build/custom-data-app",
+              "guides/build/data-app-functions",
+              "guides/build/data-app-assisted-authoring",
               "guides/build/dashboard-tabs",
               "guides/build/dashboard-filters",
               "guides/build/dashboard-drill-down",
@@ -98,6 +103,7 @@
               "guides/build/generate-report",
               "guides/build/verify-report",
               "guides/build/edit-version-reports",
+              "guides/build/report-schedules",
               "guides/build/artifacts",
               "guides/build/artifact-formats-and-versions"
             ]

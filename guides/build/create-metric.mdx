@@ -8,15 +8,19 @@ Turn one aggregate measure from a saved, dataset-backed chart into a workspace m
 
 ## Define net sales
 
-1. Open **Data → Metrics → New metric**. For **Source chart**, choose the [saved regional sales chart](/guides/build/charts). You can also start from that chart with **More chart actions → Use as metric**.
-2. Name the metric **Net sales**. In **Definition**, explain the scope and calculation. For this example, net sales are gross sales less refunds, in USD.
-3. In **Source configuration**, select **Net sales** as the measure and `ordered_on` as the **Date field**. Add `region` under **Breakdowns**. Check any fields that Datanila selected for you.
-4. Set **Default period** to **Month**. In **Format & timezone**, set the format to currency with `USD` and choose the timezone used for monthly reporting. Choose a department or add a goal if needed.
-5. Select **Save draft**. In the [12-order retail sample](/quickstart), October 2026 should show **$810**. Switch to September and check for **$650**.
+1. Open **Data → Metrics → New metric**. You can also find Metrics from **Insights → Metrics**. For **Source chart**, choose the [saved regional sales chart](/guides/build/charts). You can also start from that chart with **More chart actions → Use as metric**.
+2. Name the metric **Net sales**. Under **Details → Definition**, explain the scope and calculation. For this example, net sales are gross sales less refunds, in USD.
+3. In the calculation section, select **Net sales** as the **Measure** and `ordered_on` as the **Date field**. Add `region` under **Breakdown dimensions**. Check any fields that Datanila selected for you.
+4. Set **Default period** to **Month**. In **More settings**, set **Value format** to **Currency**, enter `USD` in **Currency**, and choose the timezone used for monthly reporting. Choose a department or add a goal if needed.
+5. Select **Save draft**. Choose October 2026 in **Period**. In the [12-order retail sample](/quickstart), it should show **$810**. Switch to September and check for **$650**.
+
+For a numeric metric, use **More settings → Unit** to enter the unit of the calculated result, such as `days`, `kg`, or `count`. Leave the unit blank if it is unknown. The unit labels results and goals in the chosen measurement. The underlying values use the saved calculation.
 
 ## Review the calculation and period
 
 Open **Definition** and check the saved calculation and filters inherited from the source chart. The draft saves that calculation with the definition. Create a new proposal to change it.
+
+Use **Break down by** when a metric has multiple breakdown dimensions. Choose a field to update that chart while keeping the selected metric and period. Use **Refresh values** to request an updated reading where monitoring is active.
 
 Manual goals apply to the calendar period you enter. Enter zero when zero is the target. An unset goal leaves the target unavailable. Filtering to a segment can hide the whole-metric goal. Check the displayed period, timezone, and filters before comparing the result with a target.
 

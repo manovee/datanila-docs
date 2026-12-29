@@ -4,7 +4,7 @@ sidebarTitle: "Users"
 description: "Add an existing organization user, prepare a new account, or remove workspace access."
 ---
 
-Use **Settings → Users** to manage who belongs to a workspace. Check the workspace name first so you add, remove, or update the person in the right place.
+Use **Settings → Users** to manage who belongs to a workspace. Viewing the Users table requires the platform **Admin** role. Check the workspace name first so you add, remove, or update the person in the right place.
 
 ## Add an existing organization user
 
@@ -13,12 +13,12 @@ You need to be an **Owner** or workspace **Admin** in the current workspace. You
 1. Open the page menu and click **Add to Workspace**.
 2. In **Add People to Workspace**, find and select the person.
 3. Choose a workspace role. Give regular collaborators **Member** access. Choose **Admin** or **Owner** for people who will manage the workspace.
-4. Add the person, then check their row and **Workspace Role** in the **Users** table.
+4. Add the person. If you are also a platform Admin, check their row and **Workspace Role** in the Users table. Otherwise, ask a platform Admin to confirm the membership.
 
 If the person is missing from the picker, check whether their organization membership is active and whether they are already in the workspace.
 
 <Frame caption="Priya is a Member in Northstar Retail and has the platform Editor role for analysis work. The finance and store operations users have the platform Viewer role.">
-  <img src="/images/northstar-retail/workspace-users.webp" alt="Northstar Users table showing Priya Raman as workspace Member, platform Editor, and Retail analyst, alongside members in Finance and Store operations" />
+  <img src="/images/northstar-retail/workspace-users.webp" alt="Users table showing priya.raman as workspace Member, platform Editor, and Retail analyst, alongside members in Finance and Store operations" />
 </Frame>
 
 ## Prepare access for a new user
@@ -35,6 +35,6 @@ A platform **Admin** can create an application account and workspace membership 
 
 ## Remove workspace access
 
-As an **Owner** or workspace **Admin**, use **Remove from Workspace** in the member's row menu and confirm **Remove Member**. If you need to remove or demote the last **Owner**, assign another owner first.
+If you are a platform **Admin** and also a workspace **Owner** or **Admin**, use **Remove from Workspace** in the member's row menu and confirm **Remove Member**. If you need to remove or demote the last **Owner**, assign another owner first.
 
 Check that the person's row is gone and have them confirm the workspace no longer appears in their switcher. To change what they can do while keeping their membership, see [roles and access](/administration/roles-and-access).

@@ -3,11 +3,11 @@ title: Manage shared file tables
 description: Import a CSV into workspace DuckDB, organize tables in schemas, and update a shared file table safely.
 ---
 
-Upload a file to a workspace DuckDB source when several analysts need the same table. You need management access to the source to upload or replace files. The source's permissions determine who can use a shared table. For a file you want to analyze yourself, upload it to [My Data](/guides/data/upload-csv).
+Upload a file to a workspace DuckDB source when several analysts need the same table. To upload or replace files, you need at least **Editor** access to the source, and a browser window at least 1,024 pixels wide. The source's permissions determine who can use a shared table. For a file you want to analyze yourself, upload it to [My Data](/guides/data/upload-csv).
 
 ## Set up a workspace DuckDB source
 
-1. On desktop, open **Data → Data Sources → Add Source** and select **DuckDB**.
+1. On desktop, open **Data → Sources → Add Source** and select **DuckDB**.
 2. Name the connection. In **Database Name / File**, enter a filename such as `northstar-warehouse.duckdb` so Datanila can put the database in the workspace's managed storage.
 3. Select **Test Connection**, then **Save**. If you cannot create a connection, ask a workspace administrator to provide a source that you can manage.
 
@@ -16,10 +16,10 @@ Upload a file to a workspace DuckDB source when several analysts need the same t
 1. In **Data Sources**, open the source actions menu and select **Manage Data**.
 2. Select a schema such as `main`. If you have management access and need a separate schema, use **Create Schema** in the page menu, then select it.
 3. Select **Upload File** and choose a CSV or XLSX. To follow the example, import [northstar-retail-orders.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv) and look for `northstar_retail_orders` with 2,468 rows.
-4. In the table's row menu, choose **Preview Data** and check the imported rows. To reuse the table in charts and metrics, [create a dataset](/guides/data/create-dataset). Access to the source still applies when you use the dataset.
+4. In the table's row menu, choose **Preview Data** and check the imported rows. Select **Enter full view** to see more columns if the preview is narrow. To reuse the table in charts and metrics, [create a dataset](/guides/data/create-dataset). Access to the source still applies when you use the dataset.
 
 <Frame caption="Use the 2,468-row Northstar table for the year-long review. The 12-row table is the quickstart sample. Confirm the row count before choosing a source for shared analysis.">
-  <img src="/images/northstar-retail/shared-file-tables.webp" alt="Northstar warehouse Workspace Data showing full and quickstart retail tables in main, with 2,468 and 12 rows respectively" />
+  <img src="/images/northstar-retail/shared-file-tables.webp" alt="Northstar warehouse tables in main, including 2,468 full-year retail orders, 480 support tickets, and 12 quickstart orders" />
 </Frame>
 
 ## Replace a shared file

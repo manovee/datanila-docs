@@ -1,0 +1,53 @@
+---
+title: Connect functions to a data app
+description: Add dataset reads, backend functions, AI use cases, saved agents, or reviewed MCP tools to an app and test their results.
+sidebarTitle: Data app functions
+---
+
+Use **Functions** to connect the data and capabilities an app needs. Connections belong to the app draft. Each app can have up to 20 connected functions. A reader can run the published connections using their own account and permissions.
+
+## Choose a function
+
+Open a data app you can edit, select **Functions**, then **Add** under **Connected functions**.
+
+| Choose | What it does |
+| --- | --- |
+| **Data source** | Browse datasets within a workspace connection. |
+| **Dataset** | Read selected columns from a saved dataset. |
+| **Backend function** | Define or connect a reusable read using a recipe or SQL over datasets. |
+| **AI Use Case** | Run a saved analysis with defined inputs and outputs on app data or a selected record. |
+| **Datanila agent** | Ask a saved agent a question using the data it can access. |
+| **MCP tool** | Execute an eligible reviewed, read-only tool using your account. |
+
+Select a source or an existing function version. Review the function's name, fields, and input mappings, then save the connection. For a dataset read, include the fields required by the app. For AI use cases, map the required inputs to the record or enter values manually where supported.
+
+<Frame caption="The Add function panel groups available connection types, including dataset reads, backend functions, AI use cases, MCP tools, and Datanila agents.">
+  <img src="/images/northstar-retail/app-functions.webp" alt="Custom app Code view beside the Add function panel with Data source, Dataset, Backend function, AI Use Case, MCP tool, and Datanila agent choices" />
+</Frame>
+
+## Define and publish a backend function
+
+Choose **Backend function → New function**. Name the function and select its dataset or datasets. Use the recipe to select output columns, measures, filters, and sort order, or use SQL for a supported read-only query. Define typed inputs for values that vary between runs.
+
+Choose **Save draft** and **Test**. Check the returned rows for your test inputs. After a successful preview, select **Publish version** and then **Connect version** for the version you tested. The connection uses that published function version until you explicitly choose a different one.
+
+## Define an AI use case
+
+Choose **AI Use Case → New use case** and select an eligible agent. Describe the task, choose a template, define its typed **Inputs**, and set **Output format** to Markdown or JSON. For JSON, specify the fields the app expects to read. Add instructions that define the calculation and expected output.
+
+Use manual runs for a user-initiated analysis. Eligible automatic summaries can run when visible, once per reader, app revision, and input combination. They use read-only operations. Use **Share results with authorized app readers** only when the intended audience may see the saved output. For manual, private runs, you can select eligible **External MCP reads** that use the reader’s account.
+
+Select **Save draft**. Under **Test draft**, enter a known input and verify the output. Select **Publish version** after the test passes. Connect the published version and map its inputs in the app. Look for **Saved results** in runs to revisit eligible prior results.
+
+For a manual use case that produces a follow-up action, configure **Allow saving a workspace note** or **Allow saving a workspace task** where available. The agent needs the organizer creation tool and an enabled record type. The person running the use case reviews the result and confirms before saving it to the workspace.
+
+## Verify a function
+
+1. Open the connected function in **Functions**.
+2. Select or enter its input values and run it. Review the result and check that it contains the expected columns or output values.
+3. For a Custom app, open **Code** and insert a function example. Select the connected function and check how the app renders the output in **Preview**.
+4. Save and check the draft again before [publishing](/guides/build/share-dashboard).
+
+If the function is unavailable, check the selected function version, the dataset or agent access, and the published app revision. An MCP tool must be reviewed as read-only and must be eligible to run without an approval prompt in the app. Check the account connection and tool access in [Settings → Connections](/administration/connections).
+
+To change or remove a connection, use **Edit function** or **Disconnect** in its details. Remove any references in your Custom app before disconnecting it.

@@ -1,0 +1,27 @@
+---
+title: Build data apps with agents and MCP
+description: "Use a Datanila agent or trusted external coding assistant to plan, update, and verify an app draft."
+sidebarTitle: Assisted app authoring
+---
+
+You can ask an assistant to plan a Standard or Custom app and edit its draft. You must have workspace content editing access and access to the relevant data.
+
+## Build with a Datanila agent
+
+1. Open **Data apps → New data app** and choose **Standard** or **Custom**. Enter a name when required and choose **Build with agent**.
+2. Choose the default assistant or an available Data app builder. For an existing draft, use **Build with → Datanila agent**.
+3. Describe what the app should show, the source datasets, intended audience, and any calculations or filters. Review the proposed plan and approve it when it matches your request.
+4. Open the draft. Check the layout, connected data, and resulting values. If you used a Custom app, also review the code and preview.
+
+To configure a builder agent, enable **Data app builder** in its **Tools** tab and choose the allowed tools. [Create and configure an agent](/guides/agents/create-agent)
+
+## Connect a trusted external assistant
+
+If your installation supports MCP app authoring, open the creation options next to **New data app** and select **Build with MCP**. For an existing draft, open **Build with → Connect via MCP**.
+
+1. Copy the **Server URL** and **Workspace header** from the dialog into your client's MCP configuration. Use Streamable HTTP and configure bearer authentication in the client's secure credential settings.
+2. Keep credentials out of prompts, app source, and shared records. Copy the **Starter prompt** from Datanila and adapt it to your goal.
+3. For a new app, review the pending plan in **Build with MCP**, under **MCP plans**. Select **Approve plan** only when its mode, datasets, pages, and operations match your request. For an existing app, ask the assistant to inspect the current draft before making changes.
+4. Return to Datanila and use **Reload draft** when editing an existing draft. Verify the preview, data connections, and permissions before publishing.
+
+The connection allows authorized draft authoring. Use Datanila's [publishing and sharing controls](/guides/build/share-dashboard) to release the app to readers.

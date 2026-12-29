@@ -9,7 +9,7 @@ At the annual close, finance wants to know where to investigate refunds. A highe
 ## Run the channel comparison
 
 1. Download the [Northstar Retail orders](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv). Use the full file with **2,468 orders**. Each row is one fictional order and all amounts are in USD.
-2. [Load the file into a shared DuckDB source](/guides/data/workspace-file-tables). Ask the source manager to upload it if you lack management access. To run the query, you need content editing access and at least **Editor** access to the source. In **Data → SQL Lab**, choose the same database and the schema where you uploaded the file.
+2. [Load the file into a shared DuckDB source](/guides/data/workspace-file-tables). You need at least **Editor** access to the source to upload the file. If you lack this access, ask the source manager to upload it. To run the query, you need content editing access and at least **Editor** access to the source. In **Data → SQL Lab**, choose the same database and the schema where you uploaded the file.
 3. Run the query below. If you uploaded to another schema or renamed the table, change the name after `FROM`. Keep delivered orders in scope. Some received partial refunds.
 
 ```sql

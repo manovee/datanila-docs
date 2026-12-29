@@ -4,7 +4,7 @@ description: "Choose raw rows or aggregated results, create a pivot, and export 
 sidebarTitle: "Tables, pivots, and views"
 ---
 
-Use a table chart to inspect records or a pivot to compare groups side by side. Both can be saved and reused in a dashboard. To create either one, open the chart editor in **Data → Charts** with an accessible saved dataset and an Editor or Admin platform role.
+Use a table chart to inspect records or a pivot to compare groups side by side. Both can be saved and reused in a dashboard. To create either one, open the chart editor in **Data apps → Charts** with an accessible saved dataset and an Editor or Admin platform role.
 
 ## Inspect a table's rows
 
@@ -22,9 +22,15 @@ Use **Pivot Table** to compare one set of categories in the rows with another ac
 4. Check the **West** row. **Store** should show **$330** and **Web** should show **$300**, for a total of **$630**. If you add nested row or column fields, expand them in the preview to check each level.
 5. Select **Save** when the pivot shows the expected breakdown.
 
+## Work with larger tables
+
+In the supported workspace lists, scroll to load more records. Sorting and filtering in server-backed lists apply to the full accessible matching collection. The table's count shows which records match your filters.
+
+For larger data app table results, check the displayed scope before searching, grouping, summarizing or exporting. A paged view can limit those local operations to the current page. When available, use **Load all … records** or **Group & export all rows** to work across the filtered result, and check any reported row or size limit.
+
 ## Save a view of the chart library
 
-1. Return to **Data → Charts** and select **Create new view** beside the view tabs.
+1. Return to **Data apps → Charts** and select **Create new view** beside the view tabs.
 2. Choose **Table** and name the view. Use its preferences to choose the columns you want to see. Set the library filters and sort order for the charts you want to find again.
 3. Select **Save**. Reopen the view from its tab, then use **View preferences** to change the layout or **Duplicate view** to start from a copy.
-4. Check the filters and visible columns, then select **Export table data → CSV** or **XLSX** to download the chart catalog you're looking at. To export the underlying analysis as a workbook, [create an Excel artifact](/guides/build/artifacts) from the source data.
+4. Check the filters and visible columns, then select **More table actions → Export CSV** or **Export XLSX** to download the chart catalog you're looking at. To export the underlying analysis as a workbook, [create an Excel artifact](/guides/build/artifacts) from the source data.

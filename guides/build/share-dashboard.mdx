@@ -1,27 +1,27 @@
 ---
-title: "Publish and share a dashboard"
-description: "Publish a dashboard draft, grant access to workspace members or groups, and understand what the copied link provides."
+title: "Publish and share a data app"
+description: "Publish a Standard or Custom data app draft, grant access to workspace members or groups, and understand what the copied link provides."
 sidebarTitle: "Publish and share"
 ---
 
-Publish to make the saved layout available to people who have access. Use **Share** to grant a dashboard role to a member or group. Datanila checks the recipient's access when they open a copied link.
+Publish to make the saved layout available to people who have access. Use **Share** to grant a data app role to a member or group. Datanila checks the recipient's access when they open a copied link.
 
 ## Publish a reviewed draft
 
-1. Open the dashboard. From the viewer, select **Dashboard options → Edit**.
-2. Check the layout, measures, date scope, and [filters](/guides/build/dashboard-filters). Clear filter selections and check the unfiltered values too.
+1. Open the data app. From the viewer, select **Data app options → Edit**.
+2. Check the layout, measures, date scope, and [filters](/guides/build/dashboard-filters). Clear filter selections and check the unfiltered values too. For a Custom app, open its preview and test connected functions.
 3. Select **Publish**. Datanila opens the published version.
 
-To publish, you need an Editor or Owner role on the dashboard and write access to workspace content. A dashboard Viewer can open the layout after you publish it. Later layout edits stay in the draft until you publish again. Linked charts use their current saved definitions, so an edit to a shared chart can affect the published dashboard.
+To publish, you need an Editor or Owner role on the data app and write access to workspace content. A data app Viewer can open the layout after you publish it. Later layout edits stay in the draft until you publish again. Linked charts use their current saved definitions, so an edit to a shared chart can affect the published dashboard.
 
 ## Grant access
 
-1. In the viewer, select **Dashboard options → Share**. To change access, you need dashboard Owner privileges and write access to workspace content.
+1. In the viewer, select **Data app options → Share**. To change access, you need data app Owner privileges and write access to workspace content.
 2. Choose **Members** or **Groups**. Search for the recipient, then select them to grant **Viewer** access.
-3. Change the dashboard role if the recipient needs to edit. Check that their workspace content permissions and data access also permit what they need to do.
+3. Change the data app role if the recipient needs to edit. Check that their workspace content permissions and data access also permit what they need to do.
 4. Select **Copy link** and send it to the recipient.
 
-| Dashboard role | What it allows |
+| Data app role | What it allows |
 | --- | --- |
 | **Viewer** | Open the published layout and use its filters, subject to data access. |
 | **Editor** | Edit the draft and publish with workspace content-write access. |
@@ -29,7 +29,7 @@ To publish, you need an Editor or Owner role on the dashboard and write access t
 
 ## Resolve access problems
 
-- **The recipient can't open the link.** Confirm the dashboard is published, they're signed in to the correct workspace, and they have a direct or group grant.
-- **The dashboard opens, but a chart is unavailable.** Check their access to the chart's dataset and source. Datanila checks those permissions separately from dashboard access.
+- **The recipient can't open the link.** Confirm the data app is published, they're signed in to the correct workspace, and they have a direct or group grant.
+- **The data app opens, but a chart or function is unavailable.** Check their access to the chart’s dataset and source or the function’s connected resource. Published app access and underlying resource permissions are checked separately.
 
 Return to **Share** to adjust a role or remove an eligible grant. If a member still has access after you remove their direct grant, check their group grants as well.

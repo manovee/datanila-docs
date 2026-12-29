@@ -10,7 +10,7 @@ Save an agent with a task, instructions, and the data it should use. A Northstar
 
 <Steps>
   <Step title="Create the agent">
-    Open **Agents → Create agent**. Under **Details**, enter a **Name** and **Description** that explain which questions the agent handles. Choose a **Model** or keep the default.
+    Open **Agents → Create agent**. Under **Configuration**, enter a **Name** and **Description** that explain which questions the agent handles. Choose a **Model** or keep the default.
   </Step>
   <Step title="Write reusable instructions">
     In **AI Instructions**, write definitions and checks the agent should use in each conversation. Here is an example for retail sales.
@@ -22,10 +22,10 @@ Save an agent with a task, instructions, and the data it should use. A Northstar
     ```
   </Step>
   <Step title="Select data in Scope">
-    Open **Scope → Add Source**. In **Connected Sources**, select the dataset or tables to include and choose **Add to Scope**. Start with one dataset such as **Retail orders** when it contains the required fields.
+    Open **Scope → Add Source**. In **Connected sources**, select the dataset or tables to include and choose **Add to Scope**. Start with one dataset such as **Retail orders** when it contains the required fields.
   </Step>
   <Step title="Save and check the result">
-    Select **Create Agent** and start a conversation with the saved agent. Ask for a result you already know, such as net sales and order count for a closed month. Check the output against the source and the definitions in your instructions.
+    Select **Create agent** and start a conversation with the saved agent. Ask for a result you already know, such as net sales and order count for a closed month. Check the output against the source and the definitions in your instructions.
   </Step>
 </Steps>
 
@@ -33,12 +33,20 @@ Save an agent with a task, instructions, and the data it should use. A Northstar
   <img src="/images/northstar-retail/agent-configure.webp" alt="Retail performance analyst configuration with instructions to use one row per order, subtract refunds from gross sales, state the period, and show missing shipping times separately" />
 </Frame>
 
+## Choose tools, skills, and builder access
+
+Open **Tools** to select the operations and MCP tools the agent can use. Set **Tool calls per turn** to a budget between 1 and 24. Enable **Data app builder** and select the appropriate app tools if you want the agent available during [data app authoring](/guides/build/data-app-assisted-authoring).
+
+Open **Skills** to select eligible skill versions and enter up to four **Starter questions**. Review these settings before saving. Workspace tool policies and data permissions still apply.
+
+Use **Try a question** in the configuration panel to save and start a test conversation. Ask a question with results you can calculate separately and verify the returned scope and figures.
+
 ## Add a join when it is needed
 
 When a question requires more than one data asset, use **Joins** to define how they relate. Select the left and right assets and the matching field on each. Joining orders to line items can produce several rows per order. Check what one result row represents before asking the agent to count orders or sum an order-level amount.
 
 ## Share or update the agent
 
-Before sharing, review what the agent can query. The editor warns that sharing can let recipients query uploaded tables included in the agent. For team work, use a shared source and confirm recipients can access the source and its datasets. Then open **Share** from the agent card's actions menu, find the member or group in **Sharing**, and choose their role. Select **Save Changes**.
+You need the agent’s **Owner** role to manage sharing. Before sharing, review what the agent can query. The editor warns that sharing can let recipients query uploaded tables included in the agent. For team work, use a shared source and confirm recipients can access the source and its datasets. Then open **Share** from the agent card's actions menu, find the member or group in **Sharing**, and choose their role. Select **Save changes**.
 
-To change data, instructions, or model settings, use **Edit** on the card and select **Save Changes**. Start a new agent chat to check the updated scope and instructions. [Use a saved agent](/guides/agents/use-agent)
+To change data, instructions, or model settings, you need the agent’s **Editor** or **Owner** role. Use **Manage** on the card or **Edit** in its actions menu, then select **Save changes**. To recover earlier instructions, model, tools, or skills, open **Configuration history**, select a version, and choose **Load version N into editor**, where N is the selected version. Review and save the restored settings. Review current Scope and Sharing independently. Start a new agent chat to check the updated scope and instructions. [Use a saved agent](/guides/agents/use-agent)

@@ -1,19 +1,23 @@
 ---
-title: "Build a dashboard"
+title: "Build a Standard data app"
 description: "Assemble a dashboard from saved charts or build one from an approved Chat plan, then verify the draft."
-sidebarTitle: "Build a dashboard"
+sidebarTitle: "Build a Standard data app"
 ---
 
-Build a **Retail pulse** dashboard to track net sales, order count, and refunds. You can assemble it from saved charts or ask Chat to plan it for you. You need an Editor or Admin platform role and access to the underlying data. Use the desktop workspace to edit the layout.
+Build a Standard data app named **Retail pulse** to track net sales, order count, and refunds in a dashboard. You can assemble it from saved charts or ask Chat to plan it for you. You need an Editor or Admin platform role and access to the underlying data. Use the desktop workspace to edit the layout.
+
+<Frame caption="Create a Standard data app with visual widgets or choose Custom for a code-based app.">
+  <img src="/images/northstar-retail/data-app-types.webp" alt="New data app panel with Standard and Custom choices, Data app name, Create draft, Build with agent, and Connect data" width="411" />
+</Frame>
 
 ## Build from saved charts
 
-1. Open **Data → Dashboards → New dashboard**. If you land in the viewer, select **Dashboard options → Edit**.
+1. Open **Data apps → New data app**. Choose **Standard**, enter **Retail pulse** as the **Data app name**, and select **Create draft**. Select **Edit** if you are in the reader.
 2. In **Properties**, name the dashboard **Retail pulse**. Describe the dataset and period it covers.
 3. In the builder's **Data** tab, select **Add data** and connect the retail orders dataset.
 4. Switch to a dashboard tab and open **Widgets**. Select the [Net sales by region chart](/guides/build/charts) to place it. Choose **Link original** to use the shared chart or **Create copy** to edit your own version.
 5. Arrange the widgets. Use **Add tab** for a separate group of charts. Add a [dashboard filter](/guides/build/dashboard-filters) if viewers need to narrow the data across several widgets.
-6. Select **Save dashboard draft** and review the chart values before you [publish and share](/guides/build/share-dashboard).
+6. Select **Save** and review the chart values before you [publish and share](/guides/build/share-dashboard).
 
 <Note>
 Edits to a linked chart update every dashboard that uses it, including published dashboards. Use **Create copy** before changing a chart meant for a single dashboard.
@@ -23,11 +27,17 @@ Edits to a linked chart update every dashboard that uses it, including published
   <img src="/images/northstar-retail/retail-dashboard.webp" alt="Northstar retail dashboard with 2,468 orders, $324,646 net sales, $31,981 refunds, and a regional bar chart" />
 </Frame>
 
+## Set app details and the featured chart
+
+Open **Properties** to set the app name, description, tags and styling. If the app contains eligible charts, choose a **Featured chart** to control the preview displayed on its collection card. Choose **Automatic** to let Datanila select it. Review the app and its card after saving and publishing.
+
+In **Refresh settings**, choose a **Refresh interval** if you want the app to request new data while open. Refresh runs while the app is visible, subject to cache limits. Use **Data app options → Refresh data** to refresh the open app manually.
+
 Follow the [regional sales review](/guides/use-cases/regional-sales-review) to compare the annual dashboard with October’s results.
 
 ## Build with Chat
 
-In Chat, select the [12-order quickstart sample](/quickstart) as your data scope and ask for a dashboard. You can also start from **Data → Dashboards → Build with agent** and name the dataset in your request.
+In Chat, select the [12-order quickstart sample](/quickstart) as your data scope and ask for a dashboard. You can also open **Data apps → New data app**, choose **Standard**, and select **Build with agent**. Name the dataset in your request.
 
 ```text
 Build a dashboard called Retail pulse from the retail orders sample. Use one
@@ -48,4 +58,4 @@ Open the existing draft and compare it with the plan. Completed charts may still
 - **Work is unfinished.** Select **Resume build** if the action is available.
 - **A request was interrupted.** Datanila can withhold the resume action while it checks the outcome. Reopen the draft to check the current status before starting another build.
 
-To grow the dashboard, [organize layouts and tabs](/guides/build/dashboard-tabs) and [inspect the records behind a widget](/guides/build/dashboard-drill-down).
+To create a code-based app instead, see [Build a Custom data app](/guides/build/custom-data-app). To grow the dashboard, [organize layouts and tabs](/guides/build/dashboard-tabs) and [inspect the records behind a widget](/guides/build/dashboard-drill-down).

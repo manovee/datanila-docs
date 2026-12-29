@@ -10,7 +10,7 @@ You need an Editor or Admin platform role, access to a shared source you can edi
 
 ## Prepare the ticket snapshot
 
-Download [northstar-support-tickets.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-support-tickets.csv). It contains 480 fictional tickets, one per row, for the October 31, 2026 snapshot. Upload it as [a workspace file table](/guides/data/workspace-file-tables). This requires management access to the source. If you have edit access only, ask the source manager to upload the file. Then [create a single-table dataset](/guides/data/create-dataset#use-one-database-table) over `northstar_support_tickets` and name it **Northstar support tickets**.
+Download [northstar-support-tickets.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-support-tickets.csv). It contains 480 fictional tickets, one per row, for the October 31, 2026 snapshot. Upload it as [a workspace file table](/guides/data/workspace-file-tables). You need at least **Editor** access to the source to upload the file. If you lack this access, ask the source manager to upload it. Then [create a single-table dataset](/guides/data/create-dataset#use-one-database-table) over `northstar_support_tickets` and name it **Northstar support tickets**.
 
 | Field | How to read it |
 | --- | --- |
@@ -50,7 +50,7 @@ With **Queue** set to **All**, compare the cards and table with these results.
 | Billing | 17 | 10 |
 | **All queues** | **130** | **84** |
 
-<Frame caption="The table shows how the two headline counts break down across the four queues.">
+<Frame caption="Open Views and choose Enter full view to compare the two counts across all four queues.">
   <img src="/images/northstar-support/backlog-table.webp" alt="Datanila table showing Fulfillment 55 unresolved and 35 overdue, Returns 29 and 20, Product support 29 and 19, and Billing 17 and 10" />
 </Frame>
 
