@@ -4,20 +4,16 @@ description: "Scope a new conversation to a specific dataset, source table, or p
 sidebarTitle: "Choose data for Chat"
 ---
 
-Choose a dataset, database table, or upload before you send the first message. Start with the smallest selection that answers the question so you can check which rows and calculations Chat used.
+Select the data scope before sending the first message in a conversation. The scope determines which connected sources, datasets, tables, or personal uploads are available for the analysis. Select only the data required to answer your question, and confirm you have access to the intended source in the active workspace.
 
 ## Select a scope
 
 1. Open **Chat** or **Ask Nila** to start a new conversation.
 2. Select **+** to open **Add to chat**, then choose **Database / source**.
 3. For an uploaded file, choose **Personal Data** and select its table. For a connected database, choose the database by name and select the saved dataset or table you need.
-4. Check the selected name in the composer. If you're using `retail-orders-quickstart.csv`, it should show `retail_orders_quickstart`.
+4. Check that the selected source or table appears in the composer. Confirm the schema and table names if similar names exist in the workspace.
 
-If you're already in **My Data**, choose **Chat with Table** from the upload's row menu to start with that table selected.
-
-<Frame caption="All tables (Scoped for all) is selected here. To check the 12-order quickstart totals, choose retail_orders_quickstart and confirm that table name in the composer.">
-  <img src="/images/northstar-retail/chat-source-picker.webp" alt="Personal Data picker with All tables checked, above northstar_retail_orders with 2,468 rows and retail_orders_quickstart with 12 rows" />
-</Frame>
+From **My Data**, you can also choose **Chat with Table** from the uploaded table’s row menu to start a conversation with that table selected.
 
 ## What each choice includes
 
@@ -36,3 +32,11 @@ Your existing permissions apply to every choice. **Personal Data** only lists up
 Standard Chat keeps the selected database and table scope after you send the first message. Start a new chat to change them. Saved agents can supply their own data configuration.
 
 If a table is missing, check the active workspace first. For a personal table, [confirm the upload](/guides/data/upload-csv). For a database table, check your access to the [connected source](/guides/data/connect-database). If the database changed recently, [refresh the source schema](/guides/data/manage-schema) and check again.
+
+## Example source selection
+
+For the [quickstart](/quickstart) walkthrough, choose `retail_orders_quickstart` under **Personal Data**. Verify the 12-row table name in the composer before sending the first question.
+
+<Frame caption="Personal Data source picker showing the available uploads. Select an individual table for an analysis scoped to that table.">
+  <img src="/images/northstar-retail/chat-source-picker.webp" alt="Personal Data picker with All tables checked, above northstar_retail_orders with 2,468 rows and retail_orders_quickstart with 12 rows" />
+</Frame>

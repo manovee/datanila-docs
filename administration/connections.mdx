@@ -1,24 +1,31 @@
 ---
 title: "Manage service connections"
 sidebarTitle: "Service connections"
-description: "Connect an external service, review its tools, and control workspace access."
+description: "Connect external services, review their tools, and manage the permissions required to use them."
 ---
 
-Use **Settings → Connections → MCP connections** to connect an account on an external service and choose which tools Datanila can use. If you want to query a database for analytics, start in **Data → Sources**.
+Open **Settings → Connections → MCP connections** to authorize external services for use by Datanila tools. Determine whether you need a personal account connection or a shared workspace connection. Creating either requires active membership and a non-Viewer role at each level of access, including platform, organization, and workspace.
+
+To connect a database for analytics, start under **Data → Sources**. See [Choose how to connect data](/guides/data/overview).
 
 ## Connect a personal account
 
-1. Find the service under **Browse available services**. If you see **Connect**, click it and sign in. The available services, sign-in options, and account scopes depend on your installation and the service.
-2. Open the saved connection. To finish an interrupted sign-in, use **Sign in to service** or **Reconnect account**, whichever appears.
-3. Click **Discover tools** and review the access and approval settings on each tool. Write tools require approval.
-4. Click **Save reviewed tools**, then turn on **Enable reviewed tools**. Check that the reviewed tools appear on the enabled connection.
+1. Find the service in **Browse available services**. Select **Connect** if available and complete sign-in. Available services and authorization scopes depend on your installation and the external service.
+2. Open the saved connection. If sign-in was interrupted, select **Sign in to service** or **Reconnect account** as shown.
+3. Select **Discover tools**. Review the access and approval settings for each tool before enabling it. Write tools require approval.
+4. Select **Save reviewed tools**, then turn on **Enable reviewed tools**. Confirm the reviewed tools appear on the enabled connection.
+
+If a tool is unavailable, check that the account is connected, the connection is enabled, and its latest tool review was saved.
 
 ## Manage a workspace connection
 
-If you can create workspace connections, click **New MCP connection** and choose the workspace scope. In the connection's access section, a manager can grant a member or group permission to use the connection, read or write with its tools, manage it, or approve requests. Give each recipient the permissions needed for their tasks. A write request using a shared connection requires approval by another eligible member with Use, Read, and Approve permissions.
+With the required access, select **New MCP connection** and choose the workspace scope. Each member who runs a shared tool must connect their own account.
 
-Review the tools again after changing the endpoint. If someone cannot use a tool, confirm that you saved it in the review and enabled the connection. Then check their grant for that action.
+In the connection's access section, grant members or groups the permissions required for their tasks. A connection manager can grant permission to use the connection, read or write with its tools, manage it, or approve requests. A write request using a shared connection requires approval from another eligible member with Use, Read, and Approve permissions.
+
+Review and save the available tools again if you change the endpoint. Check the relevant permission grant if a member cannot use a reviewed, enabled tool.
 
 ## Remove access
 
-To remove your own credentials, choose **Disconnect my account**. To remove someone else's workspace access, revoke their member or group grant in the connection details. Review any remaining grants and confirm what the affected member can still use.
+- To remove your own connected account, choose **Disconnect my account**.
+- To revoke a member's workspace access, remove the individual or group grant in the connection details. Review any remaining grants and confirm the member's effective access after the change.

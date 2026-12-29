@@ -4,26 +4,34 @@ description: "Turn a saved chart calculation into a metric with a definition, ca
 sidebarTitle: "Create a metric"
 ---
 
-Turn one aggregate measure from a saved, dataset-backed chart into a workspace metric. Give it a business definition and calendar period, then add breakdowns or a goal if needed. You need an Editor or Admin platform role and access to the chart's data.
+Create a metric when a business measure needs a reusable definition, consistent calendar periods, and a reviewable calculation. A metric uses one aggregate measure from a saved, dataset-backed chart and can include breakdown dimensions, a goal, and data freshness evidence.
 
-## Define net sales
+You need an Editor or Admin platform role and access to the chart's source data. The selected chart needs an aggregate measure and a dataset date field for the metric's calendar period.
 
-1. Open **Data → Metrics → New metric**. You can also find Metrics from **Insights → Metrics**. For **Source chart**, choose the [saved regional sales chart](/guides/build/charts). You can also start from that chart with **More chart actions → Use as metric**.
-2. Name the metric **Net sales**. Under **Details → Definition**, explain the scope and calculation. For this example, net sales are gross sales less refunds, in USD.
-3. In the calculation section, select **Net sales** as the **Measure** and `ordered_on` as the **Date field**. Add `region` under **Breakdown dimensions**. Check any fields that Datanila selected for you.
-4. Set **Default period** to **Month**. In **More settings**, set **Value format** to **Currency**, enter `USD` in **Currency**, and choose the timezone used for monthly reporting. Choose a department or add a goal if needed.
-5. Select **Save draft**. Choose October 2026 in **Period**. In the [12-order retail sample](/quickstart), it should show **$810**. Switch to September and check for **$650**.
+## Configure the metric
 
-For a numeric metric, use **More settings → Unit** to enter the unit of the calculated result, such as `days`, `kg`, or `count`. Leave the unit blank if it is unknown. The unit labels results and goals in the chosen measurement. The underlying values use the saved calculation.
+1. Open **Data → Metrics → New metric**, or go to **Insights → Metrics**. Choose the **Source chart**. You can also start from an eligible saved chart using **More chart actions → Use as metric**.
+2. Name the metric for the business measure it represents. Under **Details → Definition**, specify how it is calculated, its intended scope, and the units.
+3. In the calculation section, select the **Measure** and **Date field**. Add relevant fields under **Breakdown dimensions**. Review any selections Datanila made automatically.
+4. Set **Default period** to the appropriate calendar granularity. In **More settings**, set **Value format** and the reporting timezone. For monetary measures, select **Currency** as the format and enter the reporting currency. Choose a department or add a goal when required.
+5. Select **Save draft**. Choose a closed period in **Period** and compare the metric value with an independently calculated result using the same definition, date scope, and filters.
+
+For numeric metrics, use **More settings → Unit** to specify a unit such as `days`, `kg`, or `count`. Leave it blank if unknown. The unit labels results and goals, and the underlying value follows the saved calculation.
 
 ## Review the calculation and period
 
-Open **Definition** and check the saved calculation and filters inherited from the source chart. The draft saves that calculation with the definition. Create a new proposal to change it.
+Open **Definition** to check the calculation and filters inherited from the source chart. The draft records that calculation with the definition. Create a new proposal to change it.
 
-Use **Break down by** when a metric has multiple breakdown dimensions. Choose a field to update that chart while keeping the selected metric and period. Use **Refresh values** to request an updated reading where monitoring is active.
+Use **Break down by** for metrics with multiple breakdown dimensions. Choose a field to update that chart while retaining the selected metric and period. Use **Refresh values** to request an updated reading where monitoring is active.
 
-Manual goals apply to the calendar period you enter. Enter zero when zero is the target. An unset goal leaves the target unavailable. Filtering to a segment can hide the whole-metric goal. Check the displayed period, timezone, and filters before comparing the result with a target.
+Manual goals apply to the specified calendar period. Enter zero for a zero target. Leaving the goal unset makes the target unavailable. Filtering to a segment can hide the whole-metric goal. Check the displayed period, timezone, and filters before comparing a metric against its target.
 
-If the value is missing or differs from the source, start with the measure, date field, and selected date range. Check for a source or goal outage and confirm there are matching rows. When the definition is ready for review, submit it for [certification](/guides/build/certify-metric).
+If the value is missing or differs from the source, start with the measure, date field, and selected date range. Check whether the source or goal is unavailable and confirm matching rows. When the definition is ready for review, [submit it for certification](/guides/build/certify-metric).
 
-For more detail, see [goals, freshness, and coverage](/guides/build/metric-goals-freshness) and [reuse a certified metric](/guides/build/reuse-certified-metrics).
+## Define net sales
+
+For a worked example, create a metric from the [regional sales chart](/guides/build/charts). Use **Net sales** as the **Measure**, `ordered_on` as the **Date field**, and `region` as a breakdown dimension. Document the definition as gross sales less refunds. Set **Default period** to **Month**, use **Currency** as the value format, and enter `USD`.
+
+The [12-order dataset](/quickstart) should show $810 for October 2026 and $650 for September. Verify each month by selecting it in **Period**.
+
+For a metric used in production, see [goals, freshness, and coverage](/guides/build/metric-goals-freshness) and [reuse a certified metric](/guides/build/reuse-certified-metrics).

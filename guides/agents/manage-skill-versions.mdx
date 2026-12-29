@@ -4,7 +4,9 @@ description: "Prepare a skill package, check its review status, and manage appro
 sidebarTitle: "Create and version skills"
 ---
 
-Manage the workspace's skills under **Settings → Skills** on desktop. A platform **Admin** can write a skill, upload a package, or restore a version. Uploads and restores go through a security check before they can take effect. Use fictional data in examples and include only reference files you can share.
+Manage reusable agent instructions and reference files under **Settings → Skills** on desktop. A platform **Admin** can create skills, upload packages, and restore approved versions. Uploaded packages and restored versions go through a security check before activation.
+
+Before creating a skill, identify who will use it, the workflow it should support, and which reference material can be shared with those users.
 
 ## Write a skill or create a pack
 
@@ -12,7 +14,7 @@ To write a skill in Datanila, choose **Add Skill → Write new skill**. Enter a 
 
 To organize related skills, choose **Add Skill → Create skill pack**. Enter a **Pack name** and use **Add skill** under **Included Skills** to select existing skills. Select **Save pack**. Open the pack from **Skill packs** to review its contents or select **Try pack** to start a chat with the available skills.
 
-For the Northstar monthly close, write a skill to check the reporting period, reconcile gross sales and refunds, and flag missing shipping times. If you also keep a template or reference notes in separate files, include them in a package.
+If the workflow uses supporting templates or reference notes in separate files, include those files in a package.
 
 ## Prepare a package
 
@@ -22,11 +24,11 @@ Use a standalone Markdown file for a skill with instructions only. To include su
 - Instructions, references, and scripts have a separate limit of **131,072 estimated tokens**. A package under 5 MiB can still exceed this limit.
 - Files under `assets/` are reviewed separately and count toward the package size and file limits.
 
-For a standalone `SKILL.md`, start with `name` and `description` in YAML frontmatter and put the reusable workflow below it. For example:
+For a standalone `SKILL.md`, start with `name` and `description` in YAML frontmatter and place the reusable workflow below it. The following example defines a reconciliation procedure:
 
 ```markdown
 ---
-name: Northstar Retail monthly close
+name: Monthly sales close
 description: Check and summarize monthly retail orders and refunds.
 ---
 

@@ -1,0 +1,16 @@
+/* Workspace module accents from Datanila's workspace.css. */
+:root {
+  --datanila-insights: #c0430a;
+  --datanila-apps: #2566dd;
+  --datanila-agents: #006980;
+  --datanila-reports: #4c7000;
+  --datanila-data: #965a00;
+}
+
+:root.dark {
+  --datanila-insights: #ff965b;
+  --datanila-apps: #8db7ff;
+  --datanila-agents: #67d5e5;
+  --datanila-reports: #c0f52e;
+  --datanila-data: #f5bf60;
+}

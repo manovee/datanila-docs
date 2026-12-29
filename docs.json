@@ -6,9 +6,29 @@
     "library": "lucide"
   },
   "colors": {
-    "primary": "#3158b0",
-    "light": "#9ab8ff",
-    "dark": "#29499a"
+    "primary": "#C0430A",
+    "light": "#FF965B",
+    "dark": "#B83D07"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Mona Sans Variable",
+      "source": "/fonts/mona-sans-latin-wght-normal.woff2",
+      "format": "woff2",
+      "weight": 700
+    },
+    "body": {
+      "family": "Mona Sans Variable",
+      "source": "/fonts/mona-sans-latin-wght-normal.woff2",
+      "format": "woff2",
+      "weight": 400
+    }
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#09090B"
+    }
   },
   "favicon": "/favicon.svg",
   "logo": {

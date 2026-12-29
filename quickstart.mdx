@@ -1,47 +1,63 @@
 ---
 title: Run your first analysis
 sidebarTitle: Quickstart
-description: Upload 12 synthetic retail orders, ask for net sales by region, and verify the result.
+description: Select data, ask a scoped business question in Chat, and validate the result before using it in your workflow.
 ---
 
-Find net sales by region for 12 fictional orders from September and October 2026. When you finish, your answer should show **$1,460** in net sales, with **West** leading at **$630**.
+Use Chat to answer a question about your business data. Start with one dataset or file, specify the calculation and date range, and verify the result against a known value or source query. You can then reuse the analysis in a chart, data app, or report.
 
 ## Before you begin
 
-- Download [retail-orders-quickstart.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/retail-orders-quickstart.csv).
-- Sign in to a workspace where you can upload to **My Data**. For the upload, use a desktop browser window at least 1,024 pixels wide.
-- Check that Chat has an available AI model. If the model picker is empty, ask your administrator to check [model configuration](/administration/models-and-providers).
+- [Sign in](/guides/start/sign-in) and select the workspace that contains your data.
+- Make sure you have access to the dataset or source you plan to analyze. For a personal file, you can [upload it to My Data](/guides/data/upload-csv) using a desktop browser window at least 1,024 pixels wide. For shared analytics, ask your workspace administrator for access to an existing dataset or [connect a data source](/guides/data/overview).
+- Check that Chat has an available AI model. If the model picker is empty, ask an administrator to check [model configuration](/administration/models-and-providers).
 
-## Upload and ask a question
+## Start an analysis
 
 <Steps>
-  <Step title="Upload the file">
-    Go to **Data → Files & tables** and select **Upload File**. Choose `retail-orders-quickstart.csv`.
-
-    Open the actions menu for the new row and select **Preview Data**. Select **Enter full view** to see more columns if the preview is narrow. Check that there are 12 orders and that the table includes `region`, `gross_usd`, and `refund_usd`.
+  <Step title="Select the data">
+    Open **Chat** and choose **Add to chat → Database / source**. Select a connected database and the relevant dataset or table. For a file you uploaded, choose **Personal Data** and select the table. Confirm the selected source in the composer before sending a message.
   </Step>
-  <Step title="Select the table in Chat">
-    Close the preview. In the file row’s actions menu, select **Chat with Table**. If you already have a new chat open, choose **Add to chat → Database / source → Personal Data**, then select `retail_orders_quickstart`.
-  </Step>
-  <Step title="Ask for net sales by region">
-    Send the following prompt.
+  <Step title="Describe your question">
+    Include the measure, time period, grouping, and any filters that affect the calculation. For example, if your dataset contains orders, ask for net sales by region for the most recent closed month. Specify whether refunds are deducted and which date field defines the reporting period.
 
     ```text
-    Using only the selected retail_orders_quickstart table, count the orders
-    and calculate net sales as SUM(gross_usd - refund_usd) by region.
-    Sort by net sales descending. Show a table, a bar chart, and the overall
-    order count and net sales.
+    Use the selected orders dataset to calculate total net sales and order count
+    by region for the most recent closed calendar month. Deduct refunds from
+    gross sales, state which date field and filters you used, and show a table
+    and bar chart sorted by net sales.
     ```
+  </Step>
+  <Step title="Review and refine the result">
+    Examine the resulting table, chart, and explanation. Check the date range, grouping, calculation and units against your business definition. Ask a follow-up if you need a breakdown or further evidence.
   </Step>
 </Steps>
 
-<Frame caption="For the two-month sales check, select the file with 12 orders. The 2,468-row file covers the full year.">
-  <img src="/images/northstar-retail/my-data.webp" alt="Both Northstar files in My Data, with 12 rows for the quickstart and 2,468 for the full file" />
-</Frame>
-
 ## Verify the answer
 
-Check the numbers in Chat’s result table. Gross sales of **$1,680** minus **$220** in refunds give **$1,460** in net sales.
+The result should reconcile with your source data for the same population and period. Inspect the result table and available query evidence to confirm that all relevant rows were included, verify a known subtotal, and compare it with an independent calculation. For additional checks and recovery steps, see [Verify a Chat result](/guides/chat/verify-results).
+
+## Upload and ask a question
+
+For an optional worked example, or if you do not have a dataset available yet, use [retail-orders-quickstart.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/retail-orders-quickstart.csv), a fictional 12-order dataset covering September and October 2026.
+
+1. Open **Data → Files & tables → Upload File** and choose `retail-orders-quickstart.csv`.
+2. Open the new row's actions menu and select **Preview Data**. Use **Enter full view** if you need more room. Confirm that the table contains 12 orders and the `region`, `gross_usd`, and `refund_usd` columns.
+3. Close the preview and select **Chat with Table** from the row's actions menu. You can also select `retail_orders_quickstart` under **Personal Data** in Chat.
+4. Send this prompt to calculate net sales across the full sample.
+
+```text
+Using only the selected retail_orders_quickstart table, count the orders
+and calculate net sales as SUM(gross_usd - refund_usd) by region.
+Sort by net sales descending. Show a table, a bar chart, and the overall
+order count and net sales.
+```
+
+<Frame caption="Select the 12-order quickstart file in My Data. The larger file is available for the full-year business walkthroughs.">
+  <img src="/images/northstar-retail/my-data.webp" alt="My Data with the 12-row retail-orders-quickstart file and 2,468-row Northstar retail orders file" />
+</Frame>
+
+The sample's gross sales of $1,680 minus $220 in refunds give $1,460 in net sales. Verify your result against the following figures.
 
 | Region | Orders | Net sales |
 | --- | ---: | ---: |
@@ -50,11 +66,11 @@ Check the numbers in Chat’s result table. Gross sales of **$1,680** minus **$2
 | South | 4 | $390 |
 | **All regions** | **12** | **$1,460** |
 
-If the numbers differ, confirm the selected table is `retail_orders_quickstart`. Check whether a filter removed any rows or the calculation left out refunds. See [Verify a Chat answer](/guides/chat/verify-results) for help inspecting the result.
-
-In the same chat, ask “For West, show net sales by channel using the same table and calculation.” Expect **$330** for Store and **$300** for Web.
+For a follow-up, request net sales by channel for West using the same table and calculation. Expect $330 for Store and $300 for Web. If your totals differ, check the selected table and remove unintended filters.
 
 ## Next steps
 
-- [Use the full Northstar Retail dataset](/guides/start/sample-data) to explore how sales vary across a year.
-- [Prepare a reusable dataset](/guides/data/create-dataset) or [build a dashboard](/guides/build/build-dashboard).
+- [Prepare a reusable dataset](/guides/data/create-dataset) to standardize the data definition.
+- [Build a chart or data app](/guides/build/build-dashboard) for repeatable analysis.
+- [Create an agent](/guides/agents/create-agent) for recurring questions and workflows.
+- [Explore the business walkthroughs](/guides/start/sample-data) with their accompanying example datasets.

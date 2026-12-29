@@ -4,7 +4,7 @@ description: "Find an agent shared with you, ask a scoped question, and verify i
 sidebarTitle: "Use a saved agent"
 ---
 
-Open a saved agent to ask a recurring question with the agent's instructions and data already set. Choose one you can access in the current workspace and check that it covers the data you need.
+Use a saved agent when you need an assistant with predefined instructions, source scope, and capabilities for a particular workflow. You need access to the agent in the active workspace. Confirm that the agent covers the task and data you plan to analyze.
 
 ## Open the agent
 
@@ -14,11 +14,24 @@ Open a saved agent to ask a recurring question with the agent's instructions and
 
 To query a different table or dataset, choose an agent that covers it or [start a standard Chat](/guides/chat/choose-data) and select the data yourself. If you have permission to edit the agent, you can update its data and instructions for new conversations.
 
-For the Northstar monthly review, look for **Retail performance analyst** and confirm **Northstar warehouse** is listed on its card before opening it.
-
 ## Check a recurring result
 
-For an agent that uses the [full Northstar Retail orders dataset](/guides/start/sample-data), start with a month you can check. This prompt specifies the date field, month, and grouping.
+Start with a representative question that has a known expected result. Name the reporting period and metric definitions where relevant, request supporting detail, and reconcile it with a trusted source or independent query. Confirm that follow-up questions retain the scope and intended period.
+
+If the agent returns an unexpected calculation, check whether its instructions or data scope need to be updated. See [Verify a Chat result](/guides/chat/verify-results) for validation steps.
+
+## Resolve an access or scope mismatch
+
+| What you see | What to check |
+| --- | --- |
+| The agent is missing from **Shared** | Confirm the active workspace and ask the agent owner to check the grant to your account or group. |
+| The agent opens but the expected data is missing | Confirm its scope with the owner. Ask them to check the underlying dataset and your data access. |
+| An older chat uses a previous definition | Start a new conversation with the updated agent and rerun the checkable question. |
+| The assistant wants to change a record | Review the target and proposed values in the [approval controls](/guides/chat/approvals). |
+
+## Example monthly sales analysis
+
+For this optional walkthrough, [create or configure an agent](/guides/agents/create-agent) scoped to the [full Northstar Retail orders dataset](/guides/start/sample-data). The example agent is named **Retail performance analyst** and uses **Northstar warehouse**. Use the source and agent names in your workspace. Then ask for the results of October 2026.
 
 ```text
 Use ordered_on for October 2026. Show order count, gross sales, refunds,
@@ -35,12 +48,3 @@ Compare the returned values with these October 2026 totals.
 | **All regions** | **258** | **$38,599** | **$2,883** | **$35,716** |
 
 Then ask which West orders had refunds. Check that the follow-up still uses October 2026 and that the returned refunds add up to the West total. [Verify a Chat result](/guides/chat/verify-results)
-
-## Resolve an access or scope mismatch
-
-| What you see | What to check |
-| --- | --- |
-| The agent is missing from **Shared** | Confirm the active workspace and ask the agent owner to check the grant to your account or group. |
-| The agent opens but the expected data is missing | Confirm its scope with the owner. Ask them to check the underlying dataset and your data access. |
-| An older chat uses a previous definition | Start a new conversation with the updated agent and rerun the checkable question. |
-| The assistant wants to change a record | Review the target and proposed values in the [approval controls](/guides/chat/approvals). |

@@ -4,33 +4,40 @@ description: "Choose raw rows or aggregated results, create a pivot, and export 
 sidebarTitle: "Tables, pivots, and views"
 ---
 
-Use a table chart to inspect records or a pivot to compare groups side by side. Both can be saved and reused in a dashboard. To create either one, open the chart editor in **Data apps → Charts** with an accessible saved dataset and an Editor or Admin platform role.
+Use a table chart to inspect individual records or grouped measures. Use a pivot to compare measures across categories in rows and columns. Both can be saved and reused in a dashboard.
+
+Open the chart editor in **Data apps → Charts**. You need an accessible saved dataset and an Editor or Admin platform role.
 
 ## Inspect a table's rows
 
 1. Set **Widget Type** to **Table**.
-2. In **Query Mode**, choose **Raw records** to see individual rows or **Aggregate** to group rows and calculate measures.
-3. Choose the fields and select **Run**. Check that the result has one row per record or one per group, as intended. Use **View SQL** to inspect the grouping and filters before saving.
+2. In **Query Mode**, select **Raw records** for individual rows or **Aggregate** for grouped results.
+3. Choose the fields and measures. Select **Run** and confirm the result has one row per record or group, as intended. Use **View SQL** to verify the grouping and filters.
+4. Select **Save** when the result matches your intended query.
 
-## Compare regional sales by channel
+## Create a pivot table
 
-Use **Pivot Table** to compare one set of categories in the rows with another across the columns.
-
-1. [Prepare the sample as a saved dataset](/guides/data/create-dataset#prepare-the-sample-for-charts). In the chart editor, select that dataset and choose **Pivot Table** and **Aggregate**.
-2. In **Rows (Left Keys)**, add `region`. In **Columns (Right Keys)**, add `channel`.
-3. Add `net_sales_usd` as a metric with `SUM` and select **Run**.
-4. Check the **West** row. **Store** should show **$330** and **Web** should show **$300**, for a total of **$630**. If you add nested row or column fields, expand them in the preview to check each level.
-5. Select **Save** when the pivot shows the expected breakdown.
+1. Select a dataset in the chart editor, then choose **Pivot Table** and **Aggregate**.
+2. Choose the fields in **Rows (Left Keys)** and **Columns (Right Keys)** that define each axis.
+3. Add the measure and aggregation, then select **Run**.
+4. Reconcile row and column totals with an independent query using the same filters. If you added nested fields, expand the preview and check each level.
+5. Select **Save** when the pivot matches the expected breakdown.
 
 ## Work with larger tables
 
-In the supported workspace lists, scroll to load more records. Sorting and filtering in server-backed lists apply to the full accessible matching collection. The table's count shows which records match your filters.
+In the supported workspace lists, scroll to load more records. Sorting and filtering in server-backed lists apply to the full accessible matching collection. The table count shows which records match your filters.
 
-For larger data app table results, check the displayed scope before searching, grouping, summarizing or exporting. A paged view can limit those local operations to the current page. When available, use **Load all … records** or **Group & export all rows** to work across the filtered result, and check any reported row or size limit.
+For larger data app table results, check the displayed scope before searching, grouping, summarizing, or exporting. A paged view can limit those local operations to the current page. When available, use **Load all … records** or **Group & export all rows** to work across the filtered result. Check any reported row or size limit before using the export.
 
 ## Save a view of the chart library
 
 1. Return to **Data apps → Charts** and select **Create new view** beside the view tabs.
-2. Choose **Table** and name the view. Use its preferences to choose the columns you want to see. Set the library filters and sort order for the charts you want to find again.
+2. Choose **Table** and name the view. Use its preferences to select the visible columns. Set library filters and the sort order for the charts you need.
 3. Select **Save**. Reopen the view from its tab, then use **View preferences** to change the layout or **Duplicate view** to start from a copy.
-4. Check the filters and visible columns, then select **More table actions → Export CSV** or **Export XLSX** to download the chart catalog you're looking at. To export the underlying analysis as a workbook, [create an Excel artifact](/guides/build/artifacts) from the source data.
+4. Check the filters and visible columns, then select **More table actions → Export CSV** or **Export XLSX** to download the selected chart catalog.
+
+To export an underlying analysis as a workbook, [create an Excel artifact](/guides/build/artifacts) from its source data.
+
+## Compare regional sales by channel
+
+For a worked example, [prepare the retail dataset](/guides/data/create-dataset#prepare-the-sample-for-charts) and create a pivot using `region` for **Rows (Left Keys)**, `channel` for **Columns (Right Keys)**, and `SUM` on `net_sales_usd`. In the 12-order dataset, West should show $330 for Store and $300 for Web, giving a regional total of $630.

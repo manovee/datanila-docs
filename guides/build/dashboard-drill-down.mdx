@@ -4,24 +4,30 @@ description: "Use chart selections, data preview, and query details to trace a d
 sidebarTitle: "Drill into dashboard data"
 ---
 
-Use the data inspector to trace a dashboard total back to its source rows. Open a dashboard you can access and check which tab and filters are active.
+Use the data inspector to trace a chart value back to the underlying records. Open a dashboard you can access and check which tab and filters are active. The inspector respects the current data permissions and applicable filters.
 
-## Trace West net sales to its source rows
+## Inspect the underlying data
 
-1. Open the [Retail pulse dashboard](/guides/build/build-dashboard) built from the [12-order quickstart sample](/quickstart). Set **Region** to **West**.
-2. Open the chart's menu and choose **View data source**. In **Overview**, confirm the source dataset, the filter value, and the row count. West should have **4** orders.
-3. In **Data Preview**, search or page through the matching rows. Add the `net_sales_usd` values and check them against the chart's **$630** total. Open **SQL** to inspect the query shown for the chart.
+1. Open the chart's menu and choose **View data source**.
+2. In **Overview**, confirm the source dataset, active filter values, and matching row count.
+3. In **Data Preview**, search or page through matching rows. Compare the record count and aggregate values with the displayed result. Open **SQL** to inspect the query used for the chart.
 
-The preview shows authorized rows within the dashboard, chart, and selection filters that apply. If the inspector reports a row or size limit, narrow the filters before reconciling the total. If it reports a query error, select **Retry**. In edit mode, you can open the same inspector from **View dataset** or **View query** in the widget menu.
+If the inspector reports a row or size limit, narrow the filters or reconcile the result using an authorized query with the same scope. If it reports a query error, select **Retry**.
+
+In edit mode, use **View dataset** or **View query** in the widget menu to open the same inspector.
 
 ## Open an individual record
 
-For a table in a data app, use **View record** on the row to open **Record details**. Review its displayed values. If a unique record key is configured, use **Copy record link** to reopen the selected record. The recipient must have access to the app and data.
+For a table in a data app, use **View record** on the row to open **Record details**. Inspect the displayed fields. If a unique record key is configured, use **Copy record link** to reopen the selected record. Recipients must have access to the app and data.
 
-If **Explore matching records** appears, select a matching filter to open the related tab with that record value applied. Select **Undo** to restore the previous tab and filter values. You can also use the note or task action to record a finding about the app.
+If **Explore matching records** appears, select a matching filter to open the related tab with the record's value applied. Select **Undo** to restore the previous tab and filter values. The note or task action can record a finding about the app.
 
 ## Use a chart mark as a filter
 
-Select a mark, such as a bar for a region, to filter compatible charts on the same tab. Datanila applies the selection using the fields behind the mark. To filter a chart from another dataset, configure a mapping between those fields.
+Select a mark, such as a bar or segment, to filter compatible charts on the same tab. Datanila applies the selection using the fields behind the mark. Configure a field mapping if the selected chart should filter a chart from another dataset.
 
-Open the inspector while the selection is active and review the rows it includes. If the total or row count differs from what you expected, check the active tab, filter selections, and the chart's own filters. Use **Data app options → Clear all filters** to return to the full dashboard.
+Open the inspector while the selection is active to confirm which rows are included. If totals or counts differ from what you expect, check the tab, filter selections, and the chart's saved filters. Use **Data app options → Clear all filters** to reset the dashboard.
+
+## Trace West net sales to its source rows
+
+In the [Retail pulse dashboard](/guides/build/build-dashboard) built from the [12-order quickstart dataset](/quickstart), set **Region** to **West**. Open the inspector on the net sales chart. The matching rows should contain four orders and the sum of `net_sales_usd` should equal $630.

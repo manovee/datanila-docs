@@ -1,23 +1,25 @@
 ---
 title: "Organize a dashboard with tabs"
-description: "Give sales and fulfillment their own views, manage tab order, and restore a saved dashboard layout."
+description: "Group related charts into tabs, manage the tab order, and restore a dashboard version."
 sidebarTitle: "Dashboard tabs and versions"
 ---
 
-Give sales and fulfillment their own tabs while keeping both on the same dashboard. Edit on desktop with an account that can change the dashboard.
+Organize related charts into separate tabs within the same dashboard. For example, a sales dashboard can have an executive overview and separate views for channel performance, fulfillment, or returns. You need dashboard editing access and the desktop workspace.
 
-## Add a fulfillment tab
+## Add and organize tabs
 
-1. Open [Retail pulse](/guides/build/build-dashboard) and select **Data app options → Edit**.
-2. Select **Add tab**. Right-click the new tab or focus it and press `Shift+F10`, then select **Rename tab**. Name the new tab **Fulfillment** and rename the original tab **Sales**.
-3. On **Fulfillment**, put the count of orders with a shipping time next to the average of `ship_days`. In the [quickstart sample](/quickstart), **10 of 12** orders have a shipping time. Their average is **2.9 days**.
-4. [Configure filters](/guides/build/dashboard-filters). Use **Entire dashboard** for a region filter mapped to both tabs. Use **Selected tabs** for a filter specific to **Fulfillment**.
-5. Check that the charts are on the intended tabs and that the filters affect them as expected. Select **Save**, then **Publish** when the layout is ready for viewers with access.
-
-While editing, use the pinned **Data** tab to see the connected datasets and where the dashboard uses them. Viewers see the tabs in the published layout.
+1. Open the dashboard and select **Data app options → Edit**.
+2. Select **Add tab**. Right-click the tab or focus it and press `Shift+F10`, then select **Rename tab**. Choose a name that describes the information the tab contains.
+3. Place the charts intended for that view. Use the pinned **Data** tab to check which datasets are connected and where the dashboard uses them.
+4. [Configure filters](/guides/build/dashboard-filters). Use **Entire dashboard** to allow the same control to apply across tabs or **Selected tabs** for controls that should affect particular views.
+5. Confirm the charts are on the right tabs and that filters affect each intended widget. Select **Save**, then **Publish** when the layout is ready for readers.
 
 ## Reorder and restore tabs
 
-In edit mode, drag a tab to its new position or choose **Move left** or **Move right** in its context menu. **Delete tab** removes the tab and its chart placements. Keep at least one dashboard tab.
+In edit mode, drag a tab to another position or choose **Move left** or **Move right** in its context menu. **Delete tab** removes the tab and its chart placements. Keep at least one dashboard tab.
 
-To recover a previous layout, open **Data app options → Versions** and choose **Restore version**. Datanila opens that layout as a draft. Review its tabs, filters, and chart placements before publishing. Shared charts continue to use their current definitions, so check their content in the restored layout as well.
+To recover a previous layout, open **Data app options → Versions** and choose **Restore version**. Datanila opens that layout as a draft. Review its tabs, filters, and chart placements before publishing. Linked charts continue to use their current definitions, so check their content in the restored layout.
+
+## Add a fulfillment tab
+
+For a retail example, use the [Retail pulse dashboard](/guides/build/build-dashboard) to create a **Sales** tab and a separate **Fulfillment** tab. Add a count of orders with a known shipping time and an average shipping time. Use `ship_days` for both calculations. In the [12-order example](/quickstart), 10 orders have a shipping time, averaging 2.9 days.

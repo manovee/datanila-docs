@@ -4,42 +4,32 @@ description: "Give an agent a repeatable analysis task, select its data, and rev
 sidebarTitle: "Create an agent"
 ---
 
-Save an agent with a task, instructions, and the data it should use. A Northstar Retail analyst can then answer questions about returns and net sales using the same orders dataset and definitions. Before creating it, switch to the right workspace and identify at least one table or dataset you can access.
+Configure a saved agent to support recurring analyses, operational workflows, or consistent answers that require defined instructions and data scope. Start by defining its purpose, intended users, relevant data assets, and required operations. Switch to the target workspace and confirm access to the data and tools the agent needs.
 
 ## Set the task and data scope
 
 <Steps>
   <Step title="Create the agent">
-    Open **Agents → Create agent**. Under **Configuration**, enter a **Name** and **Description** that explain which questions the agent handles. Choose a **Model** or keep the default.
+    Open **Agents → Create agent**. Under **Configuration**, enter a descriptive **Name** and **Description** that explain the agent’s purpose and the questions it handles. Choose a **Model** or keep the default.
   </Step>
   <Step title="Write reusable instructions">
-    In **AI Instructions**, write definitions and checks the agent should use in each conversation. Here is an example for retail sales.
-
-    ```text
-    Use ordered_on for the reporting period. Define net sales as gross sales
-    less refunds, in USD. When comparing regions, show the order count and
-    net sales side by side. State the date range and any filters used.
-    ```
+    In **AI Instructions**, establish business definitions, reporting standards, and checks that the agent should use in each conversation. Specify how to handle unclear requirements, incomplete inputs, or unexpected results.
   </Step>
   <Step title="Select data in Scope">
-    Open **Scope → Add Source**. In **Connected sources**, select the dataset or tables to include and choose **Add to Scope**. Start with one dataset such as **Retail orders** when it contains the required fields.
+    Open **Scope → Add Source**. In **Connected sources**, select the dataset or tables to include and choose **Add to Scope**. Limit the scope to the sources and datasets relevant to the agent’s purpose.
   </Step>
   <Step title="Save and check the result">
-    Select **Create agent** and start a conversation with the saved agent. Ask for a result you already know, such as net sales and order count for a closed month. Check the output against the source and the definitions in your instructions.
+    Select **Create agent** and start a conversation with the saved agent. Run a representative question with a known expected result. Verify that the agent’s response respects its instructions, uses the intended data, and reconciles with trusted source values.
   </Step>
 </Steps>
-
-<Frame caption="The Retail performance analyst instructions define net sales and say how to handle missing shipping times. Scope shows one data asset.">
-  <img src="/images/northstar-retail/agent-configure.webp" alt="Retail performance analyst configuration with instructions to use one row per order, subtract refunds from gross sales, state the period, and show missing shipping times separately" />
-</Frame>
 
 ## Choose tools, skills, and builder access
 
 Open **Tools** to select the operations and MCP tools the agent can use. Set **Tool calls per turn** to a budget between 1 and 24. Enable **Data app builder** and select the appropriate app tools if you want the agent available during [data app authoring](/guides/build/data-app-assisted-authoring).
 
-Open **Skills** to select eligible skill versions and enter up to four **Starter questions**. Review these settings before saving. Workspace tool policies and data permissions still apply.
+Open **Skills** to select up to 12 eligible skill versions and enter up to four **Starter questions** of up to 255 characters each. Review these settings before saving. Workspace tool policies and data permissions still apply.
 
-Use **Try a question** in the configuration panel to save and start a test conversation. Ask a question with results you can calculate separately and verify the returned scope and figures.
+Use **Try a question** in the configuration panel to save and start a validation conversation. Ask a question with results you can calculate separately and verify the returned scope and figures.
 
 ## Add a join when it is needed
 
@@ -50,3 +40,17 @@ When a question requires more than one data asset, use **Joins** to define how t
 You need the agent’s **Owner** role to manage sharing. Before sharing, review what the agent can query. The editor warns that sharing can let recipients query uploaded tables included in the agent. For team work, use a shared source and confirm recipients can access the source and its datasets. Then open **Share** from the agent card's actions menu, find the member or group in **Sharing**, and choose their role. Select **Save changes**.
 
 To change data, instructions, or model settings, you need the agent’s **Editor** or **Owner** role. Use **Manage** on the card or **Edit** in its actions menu, then select **Save changes**. To recover earlier instructions, model, tools, or skills, open **Configuration history**, select a version, and choose **Load version N into editor**, where N is the selected version. Review and save the restored settings. Review current Scope and Sharing independently. Start a new agent chat to check the updated scope and instructions. [Use a saved agent](/guides/agents/use-agent)
+
+## Example instructions for sales analysis
+
+For the fictional retail walkthrough, an agent named **Retail performance analyst** can specialize in comparing order count and net sales by region. The following instructions define a calculation, date field, currency, and expected response format.
+
+```text
+Use ordered_on for the reporting period. Define net sales as gross sales
+less refunds, in USD. When comparing regions, show the order count and
+net sales side by side. State the date range and any filters used.
+```
+
+<Frame caption="Example agent configuration. The AI instructions define net sales and missing shipping times, and Scope shows one data asset.">
+  <img src="/images/northstar-retail/agent-configure.webp" alt="Retail performance analyst configuration with instructions to use one row per order, subtract refunds from gross sales, state the period, and show missing shipping times separately" />
+</Frame>

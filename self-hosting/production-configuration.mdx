@@ -1,43 +1,47 @@
 ---
 title: "Configure an internet-facing deployment"
 sidebarTitle: "Production configuration"
-description: "Configure HTTPS, authentication, networking, and storage before exposing Datanila."
+description: "Configure the production ingress, authentication, storage, and native AI services before enabling access."
 ---
 
-Use this checklist to prepare the approved Datanila release for internet-facing use. You need control of the public HTTPS origin and access to configure the API, auth service, databases, and deployment secrets. The supplied local Compose file is for development with loopback HTTP, Mailpit, and development credentials.
+Prepare an approved Datanila release for internet-facing use by configuring its external origin, authentication service, API, persistent stores, and dedicated AI worker if required.
+
+You need control of the public HTTPS origin, access to configure production services and databases, and an approved secret-management system. The supplied local Compose file is a development configuration with loopback HTTP, Mailpit, and development credentials. Establish a production ingress, email service, and deployment configuration before exposing the application.
 
 ## Configure authentication and ingress
 
-| Setting | Requirement |
+| Setting | Production requirement |
 | --- | --- |
-| Auth mode | Set `ENVIRONMENT=production` and `NODE_ENV=production` for the auth service. Set `ENVIRONMENT=production` for the API. |
+| Environment | Set `ENVIRONMENT=production` and `NODE_ENV=production` on the auth service. Set `ENVIRONMENT=production` on the API. |
 | `BETTER_AUTH_SECRET` | Generate a unique secret with at least 32 non-padding characters. Store it in your secret manager. |
-| `BETTER_AUTH_URL` | Use the exact canonical HTTPS origin, such as `https://analytics.example.com`. |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | If set, list exact HTTPS origins separated by commas. When omitted, the auth service uses the canonical origin. |
-| `BETTER_AUTH_ISSUER` and `BETTER_AUTH_AUDIENCE` | Set both to the canonical `BETTER_AUTH_URL`. Point `BETTER_AUTH_JWKS_URL` at the auth service's trusted signing-keys endpoint. |
+| `BETTER_AUTH_URL` | Set the canonical HTTPS origin for your deployment, such as `https://analytics.example.com`. |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | If configured, provide a comma-separated list of exact HTTPS origins. If omitted, the auth service uses the canonical origin. |
+| `BETTER_AUTH_ISSUER` and `BETTER_AUTH_AUDIENCE` | Set both to the canonical `BETTER_AUTH_URL`. Set `BETTER_AUTH_JWKS_URL` to the auth service's trusted signing-keys endpoint. |
 | `AUTH_ALLOW_SIGN_UP` | Explicitly set `true` or `false` according to your registration policy. |
-| Email delivery | Configure and verify production SMTP or Resend. See [configure sign-in](/administration/sign-in). |
+| Email delivery | Configure an authorized production SMTP or Resend account. See [Configure sign-in](/administration/sign-in). |
 
-Terminate TLS at the public ingress. Verify that trusted proxies pass the public host and HTTPS scheme to Datanila, and keep auth, API, PostgreSQL, and Redis on private networks behind the ingress. If you adapt the local gateway for TLS, configure and verify its forwarded headers separately.
+Terminate TLS at the public ingress. Verify that trusted proxies forward the correct public host and HTTPS scheme. Keep auth, API, PostgreSQL, and Redis on private networks behind the ingress. If adapting the local gateway, configure and validate its forwarded headers for HTTPS independently.
 
 ## Configure the API and storage
 
-| Setting | Requirement |
+| Setting | Production requirement |
 | --- | --- |
-| `DATABASE_URL` and `AUTH_DATABASE_URL` | Point to the intended PostgreSQL databases. Require certificate-validated encrypted transport for remote connections using settings supported by each installed driver. |
-| `REDIS_URL` | Use a private Redis instance for shared caches and rate limiting. |
+| `DATABASE_URL` and `AUTH_DATABASE_URL` | Point to the intended PostgreSQL databases. For remote connections, require certificate-validated encrypted transport using settings supported by the installed drivers. |
+| `REDIS_URL` | Use a private Redis instance to support shared caches and rate limiting. |
 | `JWT_SECRET` | Generate a strong, unique key for signed application links. |
-| `ENCRYPTION_KEY` | Generate a unique 32-byte key encoded as 64 hexadecimal characters. Preserve it securely with your recovery material. |
-| `CORS_ALLOWED_ORIGINS` | List the exact browser origins allowed for credentialed requests. |
-| `DATA_SOURCE_ALLOWED_HOSTS` | List each approved connector hostname or IP. Use network egress controls alongside the application allowlist. |
+| `ENCRYPTION_KEY` | Generate a unique 32-byte key encoded as 64 hexadecimal characters. Preserve it securely with the recovery material. |
+| `CORS_ALLOWED_ORIGINS` | List the exact browser origins authorized for credentialed requests. |
+| `DATA_SOURCE_ALLOWED_HOSTS` | List approved connector hostnames or IP addresses. Apply network egress controls alongside the application allowlist. |
 
-Put databases and files on persistent storage. Before opening the instance to users, confirm you can restore the application data and use the recovered credentials. See [storage and backups](/self-hosting/storage-and-backups).
+Place databases and files on persistent storage. Confirm that you can restore the application data and use recovered credentials before enabling user access. See [Back up and restore Datanila](/self-hosting/storage-and-backups).
+
+Keep existing valid secret values during routine deployments. Plan signing and encryption key rotation separately because a key change can invalidate links or sessions, or make stored connector credentials unreadable.
 
 ## Configure native AI
 
-To run Chat and other new AI jobs, first use the provisioning procedure approved for your release. Migrate the application schema, provision the native system schema, and assign the required database privileges. The worker checks database readiness at startup. Back up both schemas together.
+To support Chat and other new AI jobs, first follow the provisioning procedure approved for the application release. Migrate the application schema, provision the native system schema, and grant the required database privileges. The worker checks database and application readiness at startup. Back up both schemas consistently.
 
-Set `DATABASE_URL` and `AI_NATIVE_SYSTEM_DATABASE_URL` to the same PostgreSQL host, port, and database. Both URLs must have an empty query string. Drivers and credentials may differ. Configure transport outside these URLs, then verify the encrypted connection from each runtime process.
+Set `DATABASE_URL` and `AI_NATIVE_SYSTEM_DATABASE_URL` to the same PostgreSQL host, port, and database. Both URLs must have an empty query string. Drivers and credentials can differ. Configure transport outside these URLs and verify encrypted database connections from each runtime process.
 
 From the release source checkout's `backend/` directory, use the pinned Python environment and test dependencies to verify the SDK contracts.
 
@@ -45,23 +49,26 @@ From the release source checkout's `backend/` directory, use the pinned Python e
 python -m app.services.ai_runtime.compatibility
 ```
 
-From the installed release's `backend/` directory, calculate its runtime fingerprint with the Python environment that will run the API and the worker.
+From the installed release's `backend/` directory, calculate the runtime fingerprint using the Python environment that will run the API and worker.
 
 ```bash
 python -c 'from app.services.ai_runtime.compatibility import runtime_fingerprint; print(runtime_fingerprint())'
 ```
 
-Set `AI_NATIVE_RELEASE` to the reviewed installed fingerprint on both services. On the dedicated worker, set `AI_NATIVE_WORKER_ENABLED=true` and run `python -m app.services.ai_runtime.worker`. On the separate API service, set `AI_NATIVE_WORKER_ENABLED=false` so its supervisor leaves worker startup to the dedicated service. Check that the worker reports readiness for that fingerprint.
+1. Set `AI_NATIVE_RELEASE` to the reviewed installed fingerprint on both services.
+2. On the dedicated worker, set `AI_NATIVE_WORKER_ENABLED=true` and run `python -m app.services.ai_runtime.worker`. Verify that the worker reports readiness for the configured fingerprint.
+3. On the separate API service, set `AI_NATIVE_WORKER_ENABLED=false` so its supervisor leaves worker startup to the dedicated service.
+4. Set `AI_NATIVE_ENABLED=true` on the API once the worker is ready. This allows the API to accept new AI jobs.
 
-Set `AI_NATIVE_ENABLED=true` for the API to accept new AI jobs. If you need to pause new jobs during a deployment or incident, disable that setting and keep the matching worker running until accepted work finishes or is reconciled.
+To pause new jobs during a deployment or incident, disable API admission with `AI_NATIVE_ENABLED=false`. Keep the matching worker running while accepted jobs finish or are reconciled.
 
 ## Verify before granting access
 
-1. Confirm the release's auth and application migrations completed against the intended databases.
-2. Check HTTPS, API health, and Redis connectivity. Verify that the auth service sees the public origin.
-3. Use a test mailbox to check sign-in, the account registration policy, and email delivery.
-4. Test a representative data connection with scoped credentials. If it uses TLS, confirm that it validates certificates.
-5. If native AI is enabled, sign in as a test member, select a known synthetic dataset, and ask a question about that dataset in Chat. Check the expected result and reopen the conversation to confirm the answer was saved.
-6. Verify resource limits, logs, backups, and rollback using representative workloads.
+1. Confirm auth and application migrations completed against the intended databases.
+2. Verify HTTPS, API health, and Redis connectivity. Confirm that the auth service receives the configured public origin.
+3. Use a controlled test mailbox to verify sign-in, registration policy, and email delivery.
+4. Verify a representative data connection using scoped credentials. If it uses TLS, confirm certificate validation.
+5. If native AI is enabled, sign in as a test member, select an authorized dataset with a known expected result, and ask a question in Chat. Check the result and reopen the conversation to verify persistence.
+6. Validate resource limits, logs, backup and recovery, and rollback procedures with representative workloads.
 
-Keep existing secret values during routine deploys. Plan signing and encryption key rotation separately because a key change can invalidate links or sessions or make stored connector credentials unreadable.
+For an existing installation, follow [Upgrade and recover an installation](/self-hosting/upgrade-and-recover) when changing the running release.

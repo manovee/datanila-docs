@@ -1,16 +1,20 @@
 ---
 title: "Review overdue support tickets by queue"
-description: "Build a support backlog dashboard from a fictional ticket snapshot, then verify which queue has the most overdue work."
+description: "Build a dashboard of unresolved and overdue support tickets and prioritize a queue for follow-up."
 sidebarTitle: "Support backlog review"
 ---
 
-Build a dashboard for a support handoff. It should show how many tickets are still unresolved, how many are overdue, and which queue needs attention first. In this sample, **Fulfillment** has **35 of the 84 overdue tickets**, the most of any queue.
+Use a support backlog dashboard to prepare a shift handoff, review capacity, and identify unresolved tickets approaching or past their service targets. Show the unresolved and overdue counts across queues, then trace the highest-priority cases to individual records.
 
-You need an Editor or Admin platform role, access to a shared source you can edit, and the desktop workspace to build the dashboard.
+You need an Editor or Admin platform role, access to the dataset you will use, and the desktop workspace to build the dashboard. If you prepare the underlying shared table and dataset yourself, you also need at least **Editor** access to the source.
+
+Before building, define the snapshot timestamp, which ticket states count as unresolved, and the applicable service-level targets. Validate that each row represents one ticket at that snapshot and that any derived status flags use the same time basis. If your source covers several snapshots, filter to the one you intend to review.
+
+The worked example below uses an illustrative retailer’s support queue.
 
 ## Prepare the ticket snapshot
 
-Download [northstar-support-tickets.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-support-tickets.csv). It contains 480 fictional tickets, one per row, for the October 31, 2026 snapshot. Upload it as [a workspace file table](/guides/data/workspace-file-tables). You need at least **Editor** access to the source to upload the file. If you lack this access, ask the source manager to upload it. Then [create a single-table dataset](/guides/data/create-dataset#use-one-database-table) over `northstar_support_tickets` and name it **Northstar support tickets**.
+Download [northstar-support-tickets.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-support-tickets.csv). It contains 480 fictional tickets, one per row, for the October 31, 2026 snapshot. With at least **Editor** access to the source, upload it as [a workspace file table](/guides/data/workspace-file-tables) and [create a single-table dataset](/guides/data/create-dataset#use-one-database-table) over `northstar_support_tickets`. Name the dataset **Northstar support tickets**. If you lack source editing access, ask a source manager to upload the file, create the dataset, and grant you the required access.
 
 | Field | How to read it |
 | --- | --- |
@@ -19,7 +23,7 @@ Download [northstar-support-tickets.csv](https://raw.githubusercontent.com/manov
 | `overdue_flag` | `1` for an unresolved ticket whose `sla_due_on` is earlier than `snapshot_on`. A ticket due on the snapshot date is still within target. |
 | `age_days` | The number of calendar days between `opened_on` and `snapshot_on`. |
 
-The resolution targets in this file are one calendar day for **Urgent**, three for **High**, seven for **Normal**, and 14 for **Low**. Use your own support targets and a consistent snapshot date when applying the workflow to another file.
+The resolution targets in this example are one calendar day for **Urgent**, three for **High**, seven for **Normal**, and 14 for **Low**. When applying the workflow to a production source, use its applicable targets and adjust the status flags and snapshot filters accordingly.
 
 ## Build the dashboard
 
@@ -67,3 +71,5 @@ If a widget doesn't change, check that the filter maps to `queue` in the ticket 
 Create a [raw-record table](/guides/build/chart-tables-and-views) on the same dataset. Include `ticket_id`, `priority`, `sla_due_on`, and `age_days`. In the chart itself, filter to `queue = Fulfillment` and `overdue_flag = 1`. Sort by `age_days` descending to see the longest-open tickets that are past target.
 
 For example, **NS-1129** and **NS-1221** have both been open for **30 days**. NS-1129 is **High** priority and was due October 4. NS-1221 is **Low** priority and was due October 15. With equal age, hand the high-priority ticket to the shift lead first and include its due date.
+
+For a production handoff, confirm the active queue and snapshot date, the service-level target, ticket priority, and current ownership. Select the individual records requiring action under your escalation policy and record the decision in a [workspace task](/guides/start/notes-and-tasks).

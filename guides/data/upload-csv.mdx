@@ -4,13 +4,15 @@ description: "Turn a local CSV into a personal table, check the imported rows, a
 sidebarTitle: "Upload a CSV"
 ---
 
-Upload a CSV to create a table for your account in the current workspace. You can preview it in **My Data** and query it under **Personal Data** in Chat. To upload, use a browser window at least 1,024 pixels wide.
+Import a CSV into My Data for analysis in the active workspace. The imported table belongs to your account and is available under **Personal Data** in Chat. To share file-based data across a team, [import it into a shared source](/guides/data/workspace-file-tables).
+
+Before uploading, confirm that the file contains only data you are authorized to store and analyze in the workspace. Use a browser window at least 1,024 pixels wide.
 
 ## Prepare the file
 
-Put a unique name for each column in the first row. Use consistent formats for dates and amounts, such as `2026-10-14` and `125.00`. Leave unknown values blank and use `0` for quantities you know are zero.
+Use unique column names in the first row and consistent data formats for dates and amounts. Represent unknown values as blanks and use `0` only for known zero quantities.
 
-The file picker accepts `.csv` and `.xlsx` up to 25 MiB per file. To follow the retail example, download [retail-orders-quickstart.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/retail-orders-quickstart.csv) or work through the [quickstart](/quickstart).
+The file picker accepts `.csv` and `.xlsx` files up to 25 MiB each.
 
 ## Upload and preview
 
@@ -19,19 +21,15 @@ The file picker accepts `.csv` and `.xlsx` up to 25 MiB per file. To follow the 
     Open **Data → Files & tables** to find My Data. On mobile, you can also use **Mine → All tools → My Data**.
   </Step>
   <Step title="Upload the file">
-    Select **Upload File** and choose your CSV. When the table appears, check the source file name and row count. With the quickstart file, look for `retail_orders_quickstart` and 12 rows.
+    Select **Upload File** and choose your file. When the imported table appears, verify the source file name, table name, and row count.
   </Step>
   <Step title="Check the imported rows">
     Open the table's actions menu and choose **Preview Data**. Select **Enter full view** in the drawer if you need room to see more columns. Look for the expected columns and scan a few rows. Check that dates, identifiers with leading zeros, and blank values still mean what you intend.
   </Step>
-  <Step title="Ask your first question">
-    Close the preview and reopen the same row’s actions menu. Select **Chat with Table**. Confirm the table name in the composer, then ask how many rows it contains. Check the count before asking for a total or a breakdown.
+  <Step title="Analyze the table">
+    Close the preview and reopen the same row’s actions menu. Select **Chat with Table**. Confirm the table name in the composer, then start with a count or another known result to validate the import before running your analysis.
   </Step>
 </Steps>
-
-<Frame caption="Check an order you can reconcile. Order O03 is marked Returned, and its $100 refund offsets its $100 gross sale.">
-  <img src="/images/northstar-retail/quickstart-data-preview.webp" alt="First three rows of the 12-order preview. Order O03 shows Returned, gross sales of 100 and a refund of 100" />
-</Frame>
 
 ## Update or troubleshoot an upload
 
@@ -42,4 +40,12 @@ The file picker accepts `.csv` and `.xlsx` up to 25 MiB per file. To follow the 
 | A column or value looks wrong | Correct the source file, replace the table, then reopen **Preview Data**. Recheck any analysis that used the old data. |
 | The table is missing from My Data | Confirm you are using the same account and workspace that uploaded the file. |
 
-Use **Edit Description** on the row to explain what a row represents or where the file came from. To share the table with a team, use [workspace file tables](/guides/data/workspace-file-tables) and confirm the required access with your administrator.
+Use **Edit Description** in the table’s row menu to record what each row represents, the data source, and the reporting period.
+
+## Example file preview
+
+The retail example uses [retail-orders-quickstart.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/retail-orders-quickstart.csv). The imported table should be named `retail_orders_quickstart` and contain 12 rows. The [quickstart](/quickstart) provides an optional guided analysis.
+
+<Frame caption="Example file preview. The gross sale and corresponding refund for the returned order both equal $100.">
+  <img src="/images/northstar-retail/quickstart-data-preview.webp" alt="First three rows of the 12-order preview. Order O03 shows Returned, gross sales of 100 and a refund of 100" />
+</Frame>

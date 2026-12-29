@@ -1,36 +1,38 @@
 ---
 title: "Back up and restore Datanila"
 sidebarTitle: "Storage and backups"
-description: "Identify persistent data and verify that your backups recover a usable instance."
+description: "Create consistent backups of persistent data and validate recovery in an isolated instance."
 ---
 
-To recover a usable workspace, you need its database records, the files they reference, and the keys to read them. Before taking a backup, list the stores and paths your deployment actually uses.
+A usable recovery set contains database records, the files they reference, and the keys necessary to access stored credentials and protected data. Inventory the actual storage and key configuration of your deployment before establishing a backup procedure.
 
 | Store | What to preserve |
 | --- | --- |
-| PostgreSQL | Application data and the auth schema or database. If the installation has ever accepted native AI work, capture the application schema and native workflow history in the same PostgreSQL database as one consistent set, even while new jobs are paused. |
+| PostgreSQL | Application data and the auth schema or database. If the installation has ever accepted native AI work, back up application data and native workflow history in the same PostgreSQL database as one consistent set, including when new AI jobs are paused. |
 | DuckDB and local files | The configured data and user-file directories, including generated database files, uploads, and locally stored attachments and artifacts. |
-| Object storage | Objects referenced by attachment and artifact metadata, when your deployment uses object storage. Preserve the bucket and object paths. |
-| Secrets and configuration | The matching encryption key and any other signing or session secrets needed by your recovery plan. Keep secrets separately from ordinary backups. |
+| Object storage | Objects referenced by attachment and artifact metadata, for deployments that use object storage. Preserve bucket and object paths. |
+| Secrets and configuration | The relevant encryption key, signing or session secrets, and associated configuration needed for recovery. Store secrets separately from ordinary backups. |
 
-Local Compose uses the `postgres-data` volume for PostgreSQL and bind-mounts `./data` and `./user_files` from the application checkout. A deployed instance can use different paths. Redis supports shared caches and rate limits. Preserve the Redis configuration your deployment uses.
+Redis supports shared caches and rate limiting. Preserve the Redis configuration used by your deployment.
+
+The local development Compose configuration uses the `postgres-data` PostgreSQL volume and bind-mounts `./data` and `./user_files`. Production deployments may use different volumes and paths.
 
 ## Back up a consistent set
 
-1. Choose a maintenance window or a backup method that captures the stores together. If you are copying files directly, pause writes and let active jobs finish before copying database and upload files that can change.
-2. Capture PostgreSQL and its corresponding files or objects. Record the release, backup time, storage roots, and key versions so you can find the right components during a restore.
-3. Put the backup and recovery credentials in your organization's approved storage and secret-management systems.
+1. Choose a maintenance window or a backup method capable of capturing stores consistently. If copying files directly, pause writes and allow active jobs to finish before copying database or upload files that can change.
+2. Back up PostgreSQL and the corresponding files or objects. Record the release, backup time, storage locations, and key versions.
+3. Store the recovery set and recovery credentials in your organization's approved storage and secret-management systems.
 
 <Warning>
-  Copy any data stored only inside a container before you replace the container or add a mount. A new mount hides the contents previously stored at that path.
+  Before replacing a container or adding a mount, preserve data stored only inside the container. A new mount hides existing contents at that path.
 </Warning>
 
 ## Verify a restore
 
-Restore to an isolated instance running the matching release. Use a test account to check the recovered workspace.
+Restore the recovery set to an isolated instance running the matching release. Sign in with a test account and verify the following.
 
-1. Sign in, open a known workspace and dashboard, and query a file-backed dataset.
-2. Download a saved artifact. Test a known data-source connection to confirm that the restored instance can read its credentials.
-3. If you are recovering native AI, check the restored workflow history. Run a new Chat question against a specific dataset and reopen the conversation to check the saved answer.
+1. Open a known workspace and data app. Query a file-backed dataset.
+2. Retrieve a saved artifact. Test an approved data-source connection to verify that stored credentials remain usable.
+3. If native AI is in use, check the restored workflow history. Execute a new Chat request against a specific authorized dataset and reopen the conversation to verify that the answer was saved.
 
-Keep the original recovery set until the checks pass. Verify native AI recovery before routing users to the recovered instance if they rely on it.
+Keep the original recovery set until all restore checks succeed. For workspaces that rely on native AI, verify native workflow recovery before routing users to the recovered installation.

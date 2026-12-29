@@ -1,14 +1,20 @@
 ---
 title: Run a regional sales review
 sidebarTitle: Regional sales review
-description: Use the annual dashboard to compare West with company sales, then check whether it also led in October.
+description: Compare regional performance across reporting periods and verify the difference using source data.
 ---
 
-A sales director asks, “West was our largest region this year. Did it also lead in October?” Use the annual dashboard to establish West's contribution, then compare regions for the month before picking a team to hear from at the sales review.
+Compare sales by region across reporting periods to identify the largest contributors and changes in their ranking. Separate changes in order volume from changes in net sales, then validate the figures before selecting a region for follow-up.
+
+## Prepare the sales data
+
+Start with an approved orders dataset. Confirm the order-level grain, date field and calendar, reporting currency, regional and channel fields, and definition of net sales. You need access to the dataset and content editing permissions to build the dashboard. The SQL reconciliation requires at least **Editor** access to the source and content editing access.
+
+The walkthrough below uses an illustrative retailer to show the workflow and expected results. Substitute your own period, region names, and approved measure definitions when adapting it.
 
 ## Establish the annual baseline
 
-Use the [full Northstar Retail file](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv), which contains 2,468 fictional orders dated January through December 2026. If you're following along from scratch, [load it as a workspace table](/guides/data/workspace-file-tables), [save it as a dataset](/guides/data/create-dataset), then [build a dashboard](/guides/build/build-dashboard) with three cards and a regional bar chart. Count orders and sum `net_sales_usd` and `refund_usd`. Add two [dropdown filters](/guides/build/dashboard-filters). Map **Region** to `region` and **Channel** to `channel` on all four widgets. You need at least **Editor** access to the source to upload the file. If you lack this access, ask the source manager to upload it. You need content editing access and at least **Editor** access to the source to run the SQL check.
+For the worked example, use the [full Northstar Retail file](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv), which contains 2,468 fictional orders dated January through December 2026. To reproduce the walkthrough, [load it as a workspace table](/guides/data/workspace-file-tables), [save it as a dataset](/guides/data/create-dataset), then [build a dashboard](/guides/build/build-dashboard) with three cards and a regional bar chart. Count orders and sum `net_sales_usd` and `refund_usd`. Optionally add a monthly trend of `net_sales_usd` grouped by month of `ordered_on`, as shown in the screenshot. Add two [dropdown filters](/guides/build/dashboard-filters). Map **Region** to `region` and **Channel** to `channel` across all included widgets. Uploading requires at least **Editor** access to the source. Ask the source manager to load the file if you lack this access.
 
 Open the dashboard with **Region** and **Channel** set to **All**. Check the cards against the file. Across all regions, **2,468 orders** produced **$324,646** in net sales after **$31,981** in refunds.
 
@@ -46,4 +52,6 @@ ORDER BY net_sales_usd DESC
 | 2 | West | 103 | $12,462 |
 | 3 | South | 67 | $9,467 |
 
-**North led October by $1,325 over West**, even though West processed more orders. For the monthly review, ask North about its sales mix and compare net sales per order. For the annual review, West remains the largest contributor.
+**North led October by $1,325 over West**, even though West processed more orders. For the monthly review, investigate North’s sales mix and compare net sales per order. For the annual review, West remains the largest contributor.
+
+Use the same comparison on your organization’s data by applying a consistent date field, region grouping, net sales definition, and currency to both periods. Check for changes in coverage or filters before attributing a difference to performance. Record the reporting period, totals, and follow-up decisions in a [report](/guides/build/generate-report) or [workspace note](/guides/start/notes-and-tasks).

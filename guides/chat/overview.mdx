@@ -4,33 +4,27 @@ description: "Scope a conversation, write an answerable question, and refine the
 sidebarTitle: "Ask a question"
 ---
 
-Ask a question in **Chat** and use the reply to decide what to check next. For data analysis, [choose a source, dataset, or upload](/guides/chat/choose-data) before sending the first message. Use **General Chat** to discuss an idea without selecting data.
+Use Chat to ask business questions, analyze workspace data, and investigate changes in performance. For a data-backed answer, first confirm you can access the relevant [source, dataset, or upload](/guides/chat/choose-data). Use **General Chat** for discussions that do not require a selected data source.
 
 ## Start with one checkable question
 
 <Steps>
   <Step title="Start a new conversation">
-    Open **Chat** on desktop or tap **Ask Nila** on mobile. On desktop you can also choose **Full-page chat** from your profile. For this example, upload the [quickstart CSV](/quickstart) and select `retail_orders_quickstart` under **Personal Data**.
+    Open **Chat** on desktop or tap **Ask Nila** on mobile. On desktop, you can also choose **Full-page chat** from your profile. For a data question, choose the source or dataset you need and verify the scope in the composer.
   </Step>
   <Step title="Specify the calculation">
-    Include the calculation, date field, range, and how to group the results. For the quickstart sample, send the prompt below.
-
-    ```text
-    Use ordered_on from September 1 through October 31, 2026, inclusive.
-    Sum net_sales_usd by region and show the order count per region. Sort by
-    net sales, highest first, and include a table with the USD values.
-    ```
+    State the metric or business definition, date field and period, filters, and the breakdown you need. Request a table or other supporting detail when you need to verify totals.
   </Step>
-  <Step title="Read the result and follow up">
-    Check that the response uses `ordered_on`, groups by `region`, and counts 12 orders. West should lead with $630 in net sales. In the same chat, try asking “How did West net sales differ between September and October?”
+  <Step title="Review and refine the answer">
+    Confirm that the selected source, calculation, date range, and grouping match your request. Ask a follow-up in the same chat to explore a group or change the calculation.
   </Step>
 </Steps>
 
 ## Make a question easier to verify
 
-- **Name the field.** Say `net_sales_usd` when that is the measure you want. If you need a new calculation, define it in the prompt.
-- **Say what to count.** Specify orders, order lines, or distinct customers.
-- **Specify dates and filters.** Give a date field and explicit range. Say whether to include returned orders or how to handle blank values if it changes the result.
+- **Name the field.** Use the field or measure name from the intended dataset. When asking for a new calculation, define its components and aggregation.
+- **Say what to count.** Specify the unit of analysis, such as transactions, transaction lines, or distinct customers.
+- **Specify dates and filters.** Give a date field and explicit range. State which statuses to include and how missing values should be treated when they affect the result.
 - **Ask for a check.** Request counts alongside totals or ask to see grouped values before drawing a conclusion.
 
 Answer any clarifying questions before continuing. If Chat uses the wrong table, start a new chat and select the correct one. If it uses the right table but the wrong calculation, tell it which field, formula, or filter to change.
@@ -38,3 +32,15 @@ Answer any clarifying questions before continuing. If Chat uses the wrong table,
 Next, [verify a Chat result](/guides/chat/verify-results) or learn to [review an action before it runs](/guides/chat/approvals).
 
 When you find an answer you’ll need again, [organize and search your chat history](/guides/chat/history). For recurring work, [create a saved agent](/guides/agents/create-agent) or [apply a skill](/guides/agents/use-skills).
+
+## Example analysis
+
+To practice with the fictional [quickstart dataset](/quickstart), select `retail_orders_quickstart` under **Personal Data** and send:
+
+```text
+Use ordered_on from September 1 through October 31, 2026, inclusive.
+Sum net_sales_usd by region and show the order count per region. Sort by
+net sales, highest first, and include a table with the USD values.
+```
+
+The sample contains 12 orders. West should lead with $630 in net sales. Ask how West net sales differed between September and October to explore the same dataset further.

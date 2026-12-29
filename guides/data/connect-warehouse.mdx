@@ -3,7 +3,7 @@ title: Connect a cloud warehouse
 description: Prepare and verify a Snowflake, Databricks, BigQuery, Redshift, or ClickHouse connection.
 ---
 
-Save your warehouse as a workspace data source and verify it against a table your team uses. You need permission to create data sources in the workspace. The Datanila server needs the connector driver and network access to the warehouse. Ask the warehouse administrator for a dedicated connection identity that can query the intended data.
+Connect a cloud warehouse as a workspace data source so Datanila can query authorized tables and views. You need permission to create data sources in the workspace. The Datanila server needs the connector driver and network access to the warehouse. Ask the warehouse administrator for a dedicated connection identity that can query the intended data.
 
 ## Gather the connection fields
 
@@ -17,9 +17,9 @@ Save your warehouse as a workspace data source and verify it against a table you
 
 ## Verify the source
 
-1. In **Add Source**, choose the warehouse connector, enter its settings, and name it. Use a name teammates will recognize, such as **Northstar reporting warehouse**.
-2. Select **Test Connection**. If the test passes and a schema preview appears, look for a table you expect to see. Select **Save** and verify the connection appears in **Data Sources**.
-3. Open the source in [SQL Lab](/guides/data/sql-lab) and run a small read-only query against the target schema. If the query is slow, denied, or billed to the wrong project, ask the warehouse administrator to check the connection identity and the warehouse or compute settings.
+1. Open **Data → Sources → Add Source**, choose the warehouse connector, and enter the connection settings. Use a descriptive name that identifies the warehouse or business domain.
+2. Select **Test Connection**. Confirm the connection test succeeds. If a schema preview appears, verify that the intended tables are present. Select **Save** and confirm the source appears in **Data Sources**.
+3. If you have content editing access and at least **Editor** access to the source, open [SQL Lab](/guides/data/sql-lab) and run a small read-only query against the target schema. If the query is slow, denied, or billed to the wrong project, ask the warehouse administrator to check the connection identity and the warehouse or compute settings.
 4. Once the query returns the expected results, [create a reusable dataset](/guides/data/create-dataset) from the approved table or view.
 
 For other sources, check the fields and driver requirements in the [connector catalog](/guides/data/connector-catalog).

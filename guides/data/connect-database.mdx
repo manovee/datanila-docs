@@ -1,13 +1,15 @@
 ---
 title: "Connect a database"
-description: "Test and save a workspace data source using PostgreSQL as a worked example."
+description: "Configure a database connection, verify its schema, and grant access to the workspace data source."
 ---
 
-Connect a database to make its permitted tables and views available in **Data Sources**. Before you start, select the workspace where the connection belongs and confirm you can create data sources there. Ask your administrator for a database account with read access to the intended tables and views if your team manages credentials centrally.
+Connect a database to expose its authorized tables and views to Datanila. Workspace members with the appropriate resource permissions can then query the source, create datasets, and build analytics.
+
+Before you begin, confirm that you can create data sources in the target workspace. Obtain a database identity with read access to the required tables and views. Your database administrator should confirm the connection details, network access, and any TLS requirements.
 
 ## Prepare the connection details
 
-For PostgreSQL, gather the host, port, database name, username, password, and any schema or SSL settings. The host must be reachable from the Datanila server. For example, a retail reporting source might use host `analytics.example.com`, database `retail`, schema `sales`, and user `datanila_reader`. Enter the password directly in the connection form.
+Collect the settings required by the connector. A PostgreSQL connection, for example, needs the host, port, database name, username, password, and applicable schema or SSL settings. The host must be reachable from the Datanila server. Enter credentials directly in the connection form.
 
 See the [connector catalog](/guides/data/connector-catalog) for other sources, or [connect a cloud warehouse](/guides/data/connect-warehouse) for warehouse-specific fields.
 
@@ -15,18 +17,22 @@ See the [connector catalog](/guides/data/connector-catalog) for other sources, o
 
 <Steps>
   <Step title="Choose a connector">
-    On desktop, go to **Data → Sources → Add Source**. Choose **PostgreSQL** to follow this example. For other databases, the selected connector determines which fields you need to fill in.
+    On desktop, go to **Data → Sources → Add Source**. Select the connector for your database. The connector determines which connection settings are required.
   </Step>
   <Step title="Enter your settings">
-    Name the source so teammates can recognize it, such as **Retail warehouse**. Fill in the connection fields, including the SSL settings your database administrator requires.
+    Enter a descriptive source name and the connection settings, including any SSL settings required by your database administrator.
   </Step>
   <Step title="Test the connection">
-    Select **Test Connection**. If the test passes and a schema preview appears, look for a table or view you know belongs to the target database.
+    Select **Test Connection**. Confirm the test succeeds. If a schema preview appears, check that a known table or view in the intended database is visible.
   </Step>
   <Step title="Save the source">
-    Select **Save**. Find the new source in **Data Sources** and check its status. To grant a group access, open the source row’s actions menu and select **Manage Access** if you have sharing permission.
+    Select **Save**. Confirm that the source appears in **Data Sources** with status **connected**.
   </Step>
 </Steps>
+
+## Verify and share the connection
+
+If you have content editing access and at least **Editor** access to the source, open [SQL Lab](/guides/data/sql-lab) and run a small read-only query against an authorized table. Confirm the result matches the source. If your team needs to access the connection, open the source row’s actions menu and select **Manage Access**. You need permission to share the source. Select the group using **Select group**, choose the appropriate resource role, and select **Assign Access**. Ask a group member to verify they can access the intended connection.
 
 ## Resolve common connection failures
 

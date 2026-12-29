@@ -1,25 +1,32 @@
 ---
 title: "Inspect and review conversations"
 sidebarTitle: "Conversation monitoring"
-description: "Trace a Chat answer, review its execution steps, and find model diagnostics."
+description: "Investigate Chat responses, review execution traces, and check model and provider activity."
 ---
 
-When a Chat answer looks wrong or slow, open **Settings → Monitoring → Conversations** to inspect the steps behind it. You can view a trace for a conversation you already have access to. Conversation editors, owners, and authorized agent monitoring owners can save reviews.
+Use conversation monitoring to investigate incorrect answers, execution failures, and slow responses. Open **Settings → Monitoring → Conversations**.
+
+You can inspect a trace for a conversation you have access to. Conversation editors, owners, and authorized agent monitoring owners can submit reviews.
 
 ## Trace an answer
 
-1. Find the conversation using **Search conversations** or the **Review status** filter. Select the turn you want to investigate.
-2. Compare the question with the answer, then select a step in the timeline. Check the recorded input and output summary, destination, and duration. Open **Technical details** for more context.
-3. Compare the step with the source data. If a sales total looks high, check that the step used the region, time period, and measure you asked for.
+1. Locate the conversation using **Search conversations** or the **Review status** filter. Select the turn you want to investigate.
+2. Review the question and response together, then select a step in the execution timeline.
+3. Check the recorded input and output summary, destination, and duration. Expand **Technical details** for more context.
+4. Compare the recorded steps with the underlying source. For an unexpected metric, verify the measure, filters, date range, and grouping before accepting the result.
 
-Use the timeline to see where time was spent. Nested and parallel steps can overlap, so their durations may add up to more than the total time. An incomplete trace leaves gaps where recording was interrupted or data was unavailable.
+The timeline shows where time was spent. Nested or parallel step durations can overlap, which means their sum can exceed the total response time. Gaps in an incomplete trace can reflect interrupted recording or unavailable data.
 
 ## Record a review
 
-Choose **Review answer** to assess the whole turn or **Review this step** for the selected step. Set the **Assessment**, choose an **Issue category** if appropriate, and describe what should have happened. Click **Save review**. Use **Review status** to find conversations that still need attention.
+1. Select **Review answer** for the complete turn or **Review this step** for a particular step.
+2. Set the **Assessment**. Choose an **Issue category** if applicable and describe the expected behavior.
+3. Select **Save review**. Use the **Review status** filter to find turns that still require attention.
 
-To reproduce a reviewed failure, select **Add to evaluation candidates** and include the expected outcome. Under **Regression cases**, an authorized reviewer can verify a reproduction using a controlled fixture with synthetic or sanitized data.
+To reproduce a reviewed failure, select **Add to evaluation candidates** and include the expected outcome. Authorized reviewers can then work with **Regression cases** using a controlled fixture with synthetic or sanitized data.
 
 ## Inspect AI calls
 
-If you are a platform **Admin**, open **Monitoring → AI Calls** to check model, provider, or token details. When a call offers **View conversation trace**, follow it to the corresponding turn and step. The trace viewer checks whether you can access that conversation, including when you are a platform admin.
+Platform **Admins** can open **Monitoring → AI Calls** to check model, provider, and token details. When a call offers **View conversation trace**, use it to investigate the corresponding turn and step.
+
+The trace viewer checks your access to the conversation, including when your platform role is Admin.

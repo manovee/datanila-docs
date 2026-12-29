@@ -4,38 +4,46 @@ description: "Build a dataset-backed chart, check the generated query, and save 
 sidebarTitle: "Create a chart"
 ---
 
-Build a bar chart of net sales by region and save it for use in a dashboard. A saved chart keeps both its query and display settings. You need an Editor or Admin platform role and access to the dataset. For this example, [prepare the retail orders sample as a saved dataset](/guides/data/create-dataset#prepare-the-sample-for-charts).
+Create a chart to define a reusable query and visualization over a saved dataset. You can use it independently, place it in a dashboard, or use an eligible aggregate measure as the source of a metric.
 
-## Build a regional sales chart
+You need an Editor or Admin platform role and access to the dataset. If the required fields or calculations are not available, [create or update a dataset](/guides/data/create-dataset) first.
+
+## Configure a chart
 
 <Steps>
   <Step title="Choose the dataset">
-    Open **Data apps → Charts → New Chart** and name it **Net sales by region**. In the **Data** panel, select the source and the retail orders dataset.
+    Open **Data apps → Charts → New Chart** and name the chart. In the **Data** panel, select the source and the dataset that contains the required fields.
   </Step>
-  <Step title="Set the grouping and measure">
-    Set **Widget Type** to **Bar Chart** and **Category** to `region`. In **Metrics**, add `net_sales_usd` with the `SUM` aggregation and name the measure **Net sales**. Set **Sort By** to **Net sales** and **Sort Order** to **Descending**.
+  <Step title="Set the chart type and fields">
+    Select the **Widget Type** that suits the result. For a comparison across categories, choose **Bar Chart**, then set **Category** to a dimension and add a measure in **Metrics**. Choose the appropriate aggregation, units, **Sort By**, and **Sort Order**.
   </Step>
-  <Step title="Run and inspect the query">
-    Select **Run**. From highest to lowest, expect **West $630**, **North $440**, and **South $390**. Use **View SQL** to check the grouping, sum, and filters. Run the query again after making changes.
+  <Step title="Run and verify the query">
+    Select **Run**. Use **View SQL** to confirm the grouping, measure aggregation, and filters. Compare the result with a known total or independent query for the same scope. Run the query again after changing its settings.
   </Step>
   <Step title="Save the chart">
-    Use **Customize** to adjust the display as needed. Select **Save**, then find the chart under **Data apps → Charts**.
+    Use **Customize** to adjust the display. Select **Save**, then confirm the chart appears under **Data apps → Charts**.
   </Step>
 </Steps>
 
-<Frame caption="West leads this 12-order sample with $630 in net sales. Use View SQL to check that the chart sums net sales across all four West orders.">
+## Build a regional sales chart
+
+For a concrete example, [prepare the retail orders dataset](/guides/data/create-dataset#prepare-the-sample-for-charts). Name the chart **Net sales by region**, choose **Bar Chart**, and use `region` for **Category**. In **Metrics**, select `net_sales_usd` with the `SUM` aggregation. Name the measure **Net sales**. Sort by **Net sales** in **Descending** order.
+
+For the 12-order example, the result should contain West $630, North $440, and South $390.
+
+<Frame caption="A category chart compares summed net sales across regions, with the highest value first.">
   <img src="/images/northstar-retail/regional-chart.webp" alt="Bar Chart editor with Region as the category, Net sales as the measure, and West, North, and South values" />
 </Frame>
 
 ## Reuse a chart
 
-- [Add it to a dashboard](/guides/build/build-dashboard). Link the original to keep its definition shared, or create a copy to edit independently.
-- [Use it as a metric](/guides/build/create-metric). A dataset-backed chart with an aggregate measure can supply the calculation for a metric when the dataset also has a date field.
-- [Explore chart tables and views](/guides/build/chart-tables-and-views). Use a table or pivot to inspect results, or export a filtered view of the chart catalog.
-- Select **More chart actions → Save As...** to keep a separate chart with its own title.
+- [Add it to a dashboard](/guides/build/build-dashboard). Link the original to retain its shared definition, or create a copy to edit independently.
+- [Use it as a metric](/guides/build/create-metric). A dataset-backed chart with an aggregate measure can supply the calculation when the dataset also contains a date field.
+- [Explore chart tables and views](/guides/build/chart-tables-and-views) to inspect rows, create a pivot, or export the chart catalog.
+- Select **More chart actions → Save As...** to create a separate chart with its own title.
 
 ## Resolve unexpected results
 
-- **The dataset is missing.** Confirm you're in the right workspace and have access to the source.
-- **The values or number of bars differ.** Check that `net_sales_usd` is numeric, the measure uses `SUM`, and filters include the intended orders. Grouping by `region` should produce one result for each region in the filtered data.
+- **The dataset is missing.** Check the active workspace and your access to the source.
+- **The values or number of marks differ.** Check field types, the aggregation, filters, and result grouping. A category aggregation should return one result per included category. If joining data in the dataset, confirm that its row grain matches the aggregation.
 - **Datanila reports an unsupported legacy configuration.** Recreate the chart in the current editor.

@@ -3,7 +3,9 @@ title: Connector catalog
 description: Find database, warehouse, query engine, and file connectors and check which are available in your installation.
 ---
 
-Find your source in the table below, then open **Data → Sources → Add Source** to check it in your workspace. The catalog lists connector definitions. To use one, your Datanila server needs the driver and network access, and the connection account must be able to read the intended data.
+Datanila provides connector definitions for relational databases, warehouses, query engines, document stores, and file-based sources. The connectors available to you depend on the installation and your workspace configuration.
+
+Before connecting, confirm that the Datanila server has the required driver and network access, and obtain a connection identity with read access to the intended data. Open **Data → Sources → Add Source** to check availability.
 
 ## Connector families
 
@@ -25,4 +27,4 @@ Choose [personal files](/guides/data/upload-csv) or [shared DuckDB tables](/guid
 2. Confirm that the connection account can discover and read the schema or tables you need. Enter the credential in the connection form.
 3. Select **Test Connection**. For a queryable source, look for a known table and [inspect it in SQL Lab](/guides/data/sql-lab). Use the SQL syntax and features supported by that connector.
 
-See [Connect a database](/guides/data/connect-database) for a PostgreSQL walkthrough, or [Connect a warehouse](/guides/data/connect-warehouse) for connector-specific inputs.
+See [Connect a database](/guides/data/connect-database) for the connection workflow and [Connect a warehouse](/guides/data/connect-warehouse) for warehouse-specific settings.

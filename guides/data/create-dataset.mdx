@@ -4,7 +4,9 @@ description: "Define a dataset over one table or review an AI-assisted query bef
 sidebarTitle: "Create a dataset"
 ---
 
-Save a table or query as a named dataset so you can select the same data definition in later analyses. You need content editing access and at least **Editor** access to the connected source. Use **Single table** when the table already contains the rows you need, or **AI assisted** when you want to review a proposed query.
+A dataset is a reusable definition over a connected data source. Use datasets to make consistent fields, joins, and query logic available to analysts, charts, reports, and Chat. You need content editing access in the workspace and at least **Editor** access to the connected source.
+
+Choose **Single table** when an existing table or view already has the required rows and fields. Choose **AI assisted** to define a dataset from business requirements and review a proposed SQL query before saving.
 
 ## Use one database table
 
@@ -12,18 +14,8 @@ Choose this option when one existing table or view already represents the record
 
 1. Go to **Data → Datasets → New Dataset**.
 2. Select the source, choose **Single table**, and select **Next Step**.
-3. Pick the table and name the dataset. In the optional description, tell teammates what it covers. For **Retail orders**, write that each row represents one order.
+3. Select the table or view and give the dataset a descriptive name. In the optional description, record what one row represents, which records the definition includes, and any key business rules.
 4. Select **Save Dataset**. Confirm the dataset appears in **Datasets** with the expected source and **Physical** type.
-
-## Prepare the sample for charts
-
-The saved chart tutorial needs a reusable dataset. Load [retail-orders-quickstart.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/retail-orders-quickstart.csv) into a shared source you can edit, even if you already uploaded the file to **My Data** while following the [quickstart](/quickstart).
-
-1. In **Data → Sources**, open the actions menu for an editable workspace DuckDB source and choose **Manage Data**. A workspace administrator can help you set up a source through [Connect a database](/guides/data/connect-database).
-2. Select the schema you want to use, such as `main`, and select **Upload File**. Choose the CSV and check that `retail_orders_quickstart` has 12 rows.
-3. Follow [Use one database table](#use-one-database-table). Select that source and table, then name the dataset **Retail orders quickstart**.
-
-If your workspace uses a different database, ask its data owner to load the sample rows into a table you can use and follow the same **Single table** steps.
 
 ## Use an AI-assisted definition
 
@@ -31,7 +23,7 @@ To select particular fields, add query logic, or combine tables, have Datanila p
 
 <Steps>
   <Step title="Describe the analysis">
-    Select the source, choose **AI assisted**, and select **Next Step**. In **Business requirements & questions**, describe the intended result. For example, request one row per retail order with the order date, region, channel, gross amount, refunds, and net sales in USD.
+    Select the source, choose **AI assisted**, and select **Next Step**. In **Business requirements & questions**, describe the intended result. Specify the required fields, grain, filters, relationships, and calculations.
   </Step>
   <Step title="Pick the source tables">
     Choose **Suggest tables** or **Choose tables myself**. Select the tables that contain the requested fields, then choose **Generate Structure**.
@@ -46,11 +38,21 @@ To select particular fields, add query logic, or combine tables, have Datanila p
 
 ## Review before reusing a dataset
 
-- State the grain. For example, one row per order behaves differently from one row per order line when you count orders.
-- Check join keys against the source. A sample without duplicates is a useful check, but you need a broader data check before assuming a join preserves every row.
-- Check units, dates, and refund treatment. A dataset description should give another analyst enough context to reproduce a result.
+- Confirm the grain. A table with one row per transaction produces different counts from a table with one row per transaction line.
+- Check join keys and cardinality against the source. Compare row counts and identifiers before and after joins to catch duplication or missing records.
+- Check units, date fields, null handling, and business rules. A dataset description should give another analyst enough context to reproduce a result.
 - If suggestions or generation fail, use the displayed retry action. For a source with many tables, narrow the manual selection. To run SQL you already have, use [SQL Lab](/guides/data/sql-lab) and **Save as Dataset**.
 
 You can select the dataset in [Chat](/guides/chat/choose-data) when you want the next question scoped to that definition.
 
 For a dataset your team will reuse, [describe its fields and calculations](/guides/data/dataset-metadata).
+
+## Prepare the sample for charts
+
+For the optional chart walkthroughs, create a dataset from the 12-order retail CSV. Load [retail-orders-quickstart.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/retail-orders-quickstart.csv) into a shared source you can edit, even if you already uploaded the file to **My Data** while following the [quickstart](/quickstart).
+
+1. In **Data → Sources**, open the actions menu for an editable workspace DuckDB source and choose **Manage Data**. A workspace administrator can help you set up a source through [Connect a database](/guides/data/connect-database).
+2. Select the schema you want to use, such as `main`, and select **Upload File**. Choose the CSV and check that `retail_orders_quickstart` has 12 rows.
+3. Follow [Use one database table](#use-one-database-table). Select that source and table, then name the dataset **Retail orders quickstart**.
+
+If you are using a different database for the walkthrough, ask its data owner to load the sample rows into a table you can access, then follow the same **Single table** steps.

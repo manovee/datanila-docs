@@ -4,58 +4,69 @@ description: "Assemble a dashboard from saved charts or build one from an approv
 sidebarTitle: "Build a Standard data app"
 ---
 
-Build a Standard data app named **Retail pulse** to track net sales, order count, and refunds in a dashboard. You can assemble it from saved charts or ask Chat to plan it for you. You need an Editor or Admin platform role and access to the underlying data. Use the desktop workspace to edit the layout.
+Use a Standard data app to build an interactive dashboard from saved charts, connected datasets, and filters. Build and edit a draft before publishing it to the intended readers.
 
-<Frame caption="Create a Standard data app with visual widgets or choose Custom for a code-based app.">
+You need an Editor or Admin platform role, access to the underlying data, and the desktop workspace for layout editing. Prepare the datasets and any [saved charts](/guides/build/charts) you plan to use.
+
+<Frame caption="Choose Standard for a visual dashboard or Custom for a code-based application.">
   <img src="/images/northstar-retail/data-app-types.webp" alt="New data app panel with Standard and Custom choices, Data app name, Create draft, Build with agent, and Connect data" width="411" />
 </Frame>
 
 ## Build from saved charts
 
-1. Open **Data apps → New data app**. Choose **Standard**, enter **Retail pulse** as the **Data app name**, and select **Create draft**. Select **Edit** if you are in the reader.
-2. In **Properties**, name the dashboard **Retail pulse**. Describe the dataset and period it covers.
-3. In the builder's **Data** tab, select **Add data** and connect the retail orders dataset.
-4. Switch to a dashboard tab and open **Widgets**. Select the [Net sales by region chart](/guides/build/charts) to place it. Choose **Link original** to use the shared chart or **Create copy** to edit your own version.
-5. Arrange the widgets. Use **Add tab** for a separate group of charts. Add a [dashboard filter](/guides/build/dashboard-filters) if viewers need to narrow the data across several widgets.
-6. Select **Save** and review the chart values before you [publish and share](/guides/build/share-dashboard).
+1. Open **Data apps → New data app**. Choose **Standard**, enter a descriptive **Data app name**, and select **Create draft**. Select **Edit** if you are in the reader.
+2. In **Properties**, describe the purpose of the app, the dataset, and intended reporting period.
+3. In the builder's **Data** tab, select **Add data** and connect the datasets you need.
+4. Switch to a dashboard tab and open **Widgets**. Select a saved chart to place it. Choose **Link original** if the chart definition should remain shared, or **Create copy** if you need an independent version.
+5. Arrange the widgets. Use **Add tab** to organize related charts. Add [dashboard filters](/guides/build/dashboard-filters) for values readers need to select across widgets.
+6. Select **Save**. Check the chart totals and filter behavior before you [publish and share](/guides/build/share-dashboard).
 
 <Note>
-Edits to a linked chart update every dashboard that uses it, including published dashboards. Use **Create copy** before changing a chart meant for a single dashboard.
+Edits to a linked chart update every dashboard that uses it, including published dashboards. Use **Create copy** when a chart change should apply to a single dashboard.
 </Note>
-
-<Frame caption="Northstar’s annual sales review starts with $324,646 in net sales across 2,468 orders. The Chat walkthrough below uses the separate 12-order extract.">
-  <img src="/images/northstar-retail/retail-dashboard.webp" alt="Northstar retail dashboard with 2,468 orders, $324,646 net sales, $31,981 refunds, and a regional bar chart" />
-</Frame>
 
 ## Set app details and the featured chart
 
-Open **Properties** to set the app name, description, tags and styling. If the app contains eligible charts, choose a **Featured chart** to control the preview displayed on its collection card. Choose **Automatic** to let Datanila select it. Review the app and its card after saving and publishing.
+Open **Properties** to configure the app name, description, tags, and styling. If the app contains eligible charts, choose a **Featured chart** to control the preview on its collection card. Choose **Automatic** to let Datanila select it. Review the app and its card after saving and publishing.
 
-In **Refresh settings**, choose a **Refresh interval** if you want the app to request new data while open. Refresh runs while the app is visible, subject to cache limits. Use **Data app options → Refresh data** to refresh the open app manually.
-
-Follow the [regional sales review](/guides/use-cases/regional-sales-review) to compare the annual dashboard with October’s results.
+In **Refresh settings**, choose a **Refresh interval** if you want the app to request updated data while open. Refresh runs while the app is visible, subject to cache limits. Use **Data app options → Refresh data** to refresh the open app manually.
 
 ## Build with Chat
 
-In Chat, select the [12-order quickstart sample](/quickstart) as your data scope and ask for a dashboard. You can also open **Data apps → New data app**, choose **Standard**, and select **Build with agent**. Name the dataset in your request.
+Open Chat and select the intended data scope. You can also open **Data apps → New data app**, choose **Standard**, and select **Build with agent**.
 
-```text
-Build a dashboard called Retail pulse from the retail orders sample. Use one
-Sales tab with three KPI cards: order count, net sales in USD, and refunds in
-USD. Add a bar chart of net sales by region. Count rows for order count, sum
-net_sales_usd for net sales, and sum refund_usd for refunds. Use all 12 sample orders.
-```
+Specify the intended users, datasets, date fields, measure definitions, charts, tabs, and global filters. Include units and aggregation rules where they matter.
 
-Check the proposed dataset, tabs, measures, and chart types. Ask Chat to fix anything that differs from your request. When the plan matches, select **Approve & Build**.
+Review the proposed datasets, tabs, measures, chart types, and filters. Ask Chat to revise the plan if needed. Select **Approve & Build** when it matches your requirements.
 
-Open the draft and check the three cards for **12 orders**, **$1,460 net sales**, and **$220 refunds**. The regional bars should show **West $630**, **North $440**, and **South $390**.
+Open the draft and compare its values with known data or existing approved definitions. Check that the layout and filters support the intended decisions before publishing.
 
 ## Continue an incomplete build
 
-Open the existing draft and compare it with the plan. Completed charts may still be visible while other work is pending. Check the status of each chart you expected to see.
+Open the existing draft and compare it with the plan. Completed charts may still be visible while other work is pending. Check the status of each expected chart.
 
 - **An analysis failed.** Select **Review recovery options**.
 - **Work is unfinished.** Select **Resume build** if the action is available.
-- **A request was interrupted.** Datanila can withhold the resume action while it checks the outcome. Reopen the draft to check the current status before starting another build.
+- **A request was interrupted.** Datanila can withhold the resume action while it checks the outcome. Reopen the draft to check its current status before starting another build.
 
-To create a code-based app instead, see [Build a Custom data app](/guides/build/custom-data-app). To grow the dashboard, [organize layouts and tabs](/guides/build/dashboard-tabs) and [inspect the records behind a widget](/guides/build/dashboard-drill-down).
+## Example: sales dashboard
+
+A retail team can combine net sales, orders, and refunds with a regional sales chart. The following screenshot uses the full-year fictional Northstar dataset. Follow the [regional sales review](/guides/use-cases/regional-sales-review) to build and reconcile the dashboard.
+
+<Frame caption="Sales KPIs and net sales by region in the Northstar retail dashboard.">
+  <img src="/images/northstar-retail/retail-dashboard.webp" alt="Northstar retail dashboard with 2,468 orders, $324,646 net sales, $31,981 refunds, and a regional bar chart" />
+</Frame>
+
+To reproduce a smaller version with Chat, select the [12-order quickstart table](/quickstart) in **Personal Data** and enter a request such as:
+
+```text
+Build a dashboard called Retail pulse using the selected retail orders dataset.
+Use one Sales tab with KPI cards for order count, net sales, and refunds in USD.
+Add a bar chart of net sales by region. Count rows for order count, sum
+net_sales_usd for net sales, and sum refund_usd for refunds. Add a Region
+dropdown mapped to region across all four widgets.
+```
+
+For this small example, the cards should show 12 orders, $1,460 in net sales, and $220 in refunds. The regional totals should be West $630, North $440, and South $390.
+
+To build a code-based app, see [Build a Custom data app](/guides/build/custom-data-app). For a larger dashboard, [organize layouts and tabs](/guides/build/dashboard-tabs) and [inspect the records behind a widget](/guides/build/dashboard-drill-down).

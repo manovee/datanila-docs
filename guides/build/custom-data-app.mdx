@@ -4,32 +4,32 @@ description: Create a code-based app using React, TypeScript, CSS, connected dat
 sidebarTitle: Build a Custom data app
 ---
 
-Choose **Custom** when you need a tailored interface for your data and actions. A [Standard data app](/guides/build/build-dashboard) uses a visual layout of charts, tables, and filters. Both modes can connect to workspace data and use agent-assisted authoring.
+Choose **Custom** to build a tailored interface for workspace data and actions in React, TypeScript, and CSS. A [Standard data app](/guides/build/build-dashboard) uses a visual layout of charts, tables, and filters. Both modes use workspace data and support agent-assisted authoring.
 
-You need permission to create and edit workspace content. Check that you also have access to the data and services the app will use.
+You need permission to create and edit workspace content, plus access to the datasets and services the app will use.
 
 ## Create a draft
 
 1. Open **Data apps → New data app**. Choose **Custom**, enter the **Data app name**, and select **Create draft**.
-2. Open **Code** to inspect the starter files. Use the file explorer to select a source file. Use **Code reference** in the editor to find supported components and function examples.
-3. Select **Functions** to connect data, then return to Code to insert the appropriate function example. See [Connect app functions](/guides/build/data-app-functions).
-4. Use **Preview** to check the result. Choose **Desktop**, **Tablet**, or **Mobile** under **Preview size** to verify the layout.
-5. Save the draft. Repeat the check after changing source code or connected functions.
+2. Open **Code** and select the starter files in the file explorer. Use **Code reference** to find supported components and function examples.
+3. Select **Functions** to connect the data and operations required by the app. Return to **Code** and insert the appropriate function example. See [Connect app functions](/guides/build/data-app-functions).
+4. Select **Preview** to inspect the interface. Choose **Desktop**, **Tablet**, or **Mobile** under **Preview size** to check the layout.
+5. Save the draft. Repeat the checks after updating the source code or connected functions.
 
-<Frame caption="Open Code to inspect App.tsx and styles.css in the new Retail order explorer draft. The editor reports when the source has no syntax errors.">
+<Frame caption="The Custom app workspace contains a source-file explorer, code editor, preview controls, and syntax checking.">
   <img src="/images/northstar-retail/custom-app-code.webp" alt="Retail order explorer Custom data app editor showing the App.tsx starter component, styles.css, code preview controls and No syntax errors status" />
 </Frame>
 
-For a retail example, connect an accessible dataset with order dates, regions, and net sales. Build a page that lets a reader choose a region and inspect its sales and orders. Verify the result against the [quickstart sample](/quickstart) before publishing.
+For example, an order explorer could let an operations team filter orders by region and review net sales. Connect a dataset with the necessary fields and use a dataset function to retrieve the results. Reconcile the returned rows with an independent query before releasing the app.
 
 ## Edit with an assistant
 
-From a draft, open **Build with → Datanila agent**. Choose the default assistant or a saved agent enabled as a Data app builder. Describe the page, permitted data fields, filters, and expected results. Review the draft before publishing.
+From a draft, open **Build with → Datanila agent**. Choose the default assistant or a saved agent enabled as a Data app builder. Describe the intended audience, page, permitted data fields, inputs, and expected results. Review the resulting draft.
 
-For an external trusted coding assistant, use **Build with → Connect via MCP**. Follow the [assisted authoring guide](/guides/build/data-app-assisted-authoring) to connect and check edits in Datanila.
+For an authorized external coding assistant, use **Build with → Connect via MCP**. Follow the [assisted authoring guide](/guides/build/data-app-assisted-authoring) to connect and verify edits in Datanila.
 
 ## Share with readers
 
-When the preview works, check the app's functions and data scope. Verify that readers have the necessary access. Select **Publish**, then use [app sharing](/guides/build/share-dashboard) to grant access to the published app.
+Before publishing, verify the connected functions with known inputs and review the preview for errors or incorrect values. Confirm that intended readers have access to the necessary underlying resources. Select **Publish**, then use [app sharing](/guides/build/share-dashboard) to grant the recipients access.
 
 If the preview reports a source or function error, open **Code** or **Functions** to correct it. Save the changes and check the preview again.

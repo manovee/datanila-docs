@@ -1,27 +1,33 @@
 ---
 title: "Manage workspace tools"
 sidebarTitle: "Tools"
-description: "Control tool availability, add supported workspace instructions, and investigate tool activity."
+description: "Configure tool availability and supported workspace instructions, and inspect tool dispatch activity."
 ---
 
-Use **Settings → Tools** to choose which tools are available in a workspace and inspect their activity. You need the platform **Admin** role. Check the active workspace, then open a tool to see where it can run, what it requires, and when it asks for approval.
+Use **Settings → Tools** to manage tool availability for the active workspace. You need the platform **Admin** role.
+
+Before enabling a tool, open its details to review supported workflows, prerequisites, and approval requirements. Users must still have the required resource access and approvals.
 
 ## Enable or disable a tool
 
-Use the tool's status switch, wait for confirmation, and check that the row shows **Enabled** or **Disabled**. The workflow must support the enabled tool. The person using it still needs resource access and any required approvals.
+1. Locate the tool and use its status switch.
+2. Wait for confirmation and verify that the row shows **Enabled** or **Disabled** as intended.
+3. Verify the setting using an account with the intended access and a small, non-sensitive task. Check the answer or saved job result.
 
-Test with an account that has the intended access and a small task using sample data. Check the answer or saved job result. If the tool is missing, confirm the workspace and the tool's status and prerequisites.
+If an enabled tool is unavailable in a workflow, verify the active workspace, tool status, workflow support, and prerequisites.
 
 ## Add workspace instructions
 
 1. Open the tool and select **Instructions**.
-2. If **Customize** is available, click it and enter **Additional instructions**.
-3. Click **Save configuration**, reopen the tool, and verify the saved text.
+2. If **Customize** is available, select it and enter **Additional instructions**.
+3. Select **Save configuration**, reopen the tool, and verify the saved instructions.
 
-Datanila appends your text to the system instructions for tools that support customization. The label **Reference only · not injected at runtime** identifies tools whose instructions are for reference. To remove an addition, reopen **Customize**, clear **Additional instructions**, and save.
+For supported tools, Datanila appends your text to the tool's system instructions. The label **Reference only · not injected at runtime** identifies instructions that are for reference.
+
+To remove custom instructions, reopen **Customize**, clear **Additional instructions**, and save.
 
 ## Check activity
 
-For tracked tools, **Overview** shows dispatch activity for the last 30 days. Follow **View activity** to [AI call diagnostics](/administration/conversation-monitoring#inspect-ai-calls) or [system audit logs](/administration/audit-logs). If the request went to a queue, open the job or saved result to see whether it finished.
+For tracked tools, **Overview** displays dispatch activity for the last 30 days. Select **View activity** to access [AI call diagnostics](/administration/conversation-monitoring#inspect-ai-calls) or [system audit logs](/administration/audit-logs). For a queued request, open the job or saved result to verify its completion status.
 
-Manage external account credentials and their tool grants in [Connections](/administration/connections).
+Manage external account credentials and tool grants under [Connections](/administration/connections).

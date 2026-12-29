@@ -1,29 +1,31 @@
 ---
 title: "Configure models and providers"
 sidebarTitle: "Models and providers"
-description: "Set up a model provider, enable a model, and verify access in the workspace."
+description: "Configure model provider access, enable eligible models, and verify their availability for workspace workflows."
 ---
 
-If you are a platform **Admin**, you can make a model available to a workspace. First configure the provider, which is the connection to a model service. Then enable the specific model on that service.
+Platform **Admins** can configure provider connections, enable models, and set model defaults for a workspace. Before making changes, gather the provider endpoint, authorized credentials, exact model identifiers, and model capabilities.
 
 ## Configure a provider
 
-1. Switch to the workspace that will use the model and open **Settings → Models & Providers**.
-2. Open a provider and choose **Edit provider**, or click **Add Provider** to set up a new one.
-3. Choose the provider type and enter the account details it requires. If the form shows **Base URL**, enter an endpoint the Datanila server can reach. Use the form to enter credentials and your secret manager to store them.
-4. Turn on **Active** and click **Save provider**.
+1. Select the workspace that will use the provider and open **Settings → Models & Providers**.
+2. Select **Add Provider**, or open an existing provider and choose **Edit provider**.
+3. Choose the provider type and enter the required account details. If **Base URL** appears, enter an endpoint that the Datanila server can reach. Keep credentials in your secret manager.
+4. Turn on **Active** and select **Save provider**.
 
 ## Add or enable a model
 
-1. Open the provider and click **Add model**, or select an existing model to edit it.
-2. Enter the provider's exact **Model ID**. Set the limits and capabilities supported by that model.
-3. Enable the model and save. The model picker shows eligible enabled models from active providers in the workspace.
-4. In Chat, select the model and send a short prompt using sample data. A response confirms the model can run with these settings.
+1. Open the provider and select **Add model**, or open an existing model to edit it.
+2. Enter the provider's exact **Model ID**. Set its supported limits and capabilities.
+3. Enable the model and save. Eligible enabled models from active providers appear in the workspace model picker.
+4. In Chat, select the model and send a short, non-sensitive request. Verify the response before making the model a default for other workflows.
 
-To change which model a workflow selects by default, open **Settings → Models & Providers → Defaults** and choose from the available models. A workflow can require particular model capabilities.
+To change workflow defaults, open **Settings → Models & Providers → Defaults**. Choose an available model that supports the capabilities required by the workflow.
 
 ## If a model is missing or fails
 
-- **Missing from the picker.** Check the workspace, the provider's **Active** setting, and whether the model is enabled and eligible for that picker.
-- **Listed but requests fail.** Check the credential's access to the exact model ID and the API server's connection to the provider. Use a test request to verify the saved configuration.
-- **A local provider is unreachable.** Check the provider URL from the API server. In a container, a loopback address points to that container.
+| Symptom | Checks |
+| --- | --- |
+| Model missing from the picker | Verify the active workspace, provider **Active** setting, model enablement, and eligibility for that workflow. |
+| Model appears but requests fail | Verify credential access to the exact model ID and API server connectivity to the provider. Send a test request after correcting the configuration. |
+| Local provider cannot be reached | Check the provider endpoint from the API server. Inside a container, loopback refers to that container. |

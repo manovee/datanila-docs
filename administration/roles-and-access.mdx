@@ -1,38 +1,42 @@
 ---
 title: "Understand roles and resource access"
 sidebarTitle: "Roles and access"
-description: "Choose the right platform and workspace roles and diagnose access problems."
+description: "Understand the permission layers that govern workspace membership, administration, and resource access."
 ---
 
-If you are a platform **Admin**, open **Settings → Users** to check what someone can do in Datanila. Start with **Platform Role** for permissions that apply across the application, then check **Workspace Role** for the workspace you selected. To explain why one dashboard or data source is available, also check the grants on that resource.
+Datanila evaluates access using the user's platform role, workspace membership and role, and applicable resource grants. Organization membership determines which workspaces a person can join or manage.
+
+Platform **Admins** can inspect **Platform Role** and **Workspace Role** in **Settings → Users**. Review the grants on a specific resource to understand its effective access.
 
 ## Platform roles
 
-| Role | What to use it for |
+| Role | Scope |
 | --- | --- |
-| **Viewer** | Read resources the person has access to. |
+| **Viewer** | Read resources the person has permission to access. |
 | **Editor** | Create or edit content when the workflow and resource permissions allow it. |
-| **Admin** | Change platform roles, configure model providers, and use other platform administration controls. |
+| **Admin** | Manage platform roles, model providers, and other platform administration controls. |
 
-Use **Business Role** to describe a person's job, such as Sales Analyst. Set permissions through roles, workspace membership, and resource grants.
+**Business Role** describes a person's job, such as Sales Analyst. Access is controlled by platform and workspace roles and resource grants.
 
 ## Workspace roles
 
-| Role in Settings | What to use it for |
+| Role in Settings | Scope |
 | --- | --- |
-| **Member** | Use workspace resources according to your platform role and grants. |
-| **Admin** | Manage workspace details and members. |
-| **Owner** | Manage the workspace and perform actions that require an owner. Keep at least one owner assigned. |
+| **Member** | Use workspace resources according to platform permissions and resource grants. |
+| **Admin** | Manage workspace details and membership. |
+| **Owner** | Manage the workspace and perform owner-only actions. Each workspace must retain an owner. |
 
-Adding or removing existing workspace members requires a workspace **Owner** or **Admin**. Viewing the Users table also requires platform Admin access. Choose the least access the person needs. A sales analyst who builds dashboards, for example, may need platform **Editor**, workspace **Member**, and access to the sales data source.
+Adding or removing existing workspace members requires a workspace **Owner** or **Admin**. Viewing the Users table also requires the platform **Admin** role.
+
+For example, an analyst who creates data apps can have platform **Editor** and workspace **Member**, with grants on the necessary data sources and datasets. Check the permission requirements for each action before granting access.
 
 ## Check a missing action or resource
 
-1. Check that the person is an active member of the workspace where they are trying to work.
-2. Confirm which platform and workspace roles the action requires. Check the action itself, since different controls on one settings page can require different roles.
-3. Check grants on the resource and underlying data sources. If you expect a group grant to apply, confirm the person's group membership.
-4. After changing access, reopen the resource using an account with the intended role and verify the action.
+1. Check that the person's organization membership is active and that they belong to the workspace where the resource resides.
+2. Confirm the platform and workspace roles required for the action.
+3. Review the person's direct resource grants and group memberships. For data apps and other analytics, check the grants on underlying data sources and datasets as well.
+4. After updating permissions, reopen the resource using an account with the intended role to verify the required action.
 
-If a direct link returns **Not found**, ask someone who can already open the resource to confirm its workspace and grants. Some endpoints use **Not found** when the requester lacks access.
+If a resource link returns **Not found**, ask someone who can access it to confirm its workspace and grants. Some endpoints use that response to protect resources from users without access.
 
-To change membership, see [manage workspace users](/administration/users). Use [groups](/administration/groups) to grant a team access or [individual resource grants](/administration/user-resource-access) to give one member a specific resource.
+To change membership, see [Manage workspace users](/administration/users). See [Manage groups](/administration/groups) or [Grant individual resource access](/administration/user-resource-access) to change resource permissions.

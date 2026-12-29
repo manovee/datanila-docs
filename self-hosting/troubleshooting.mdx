@@ -1,10 +1,12 @@
 ---
 title: "Troubleshoot a self-hosted installation"
 sidebarTitle: "Troubleshooting"
-description: "Check services, first-run setup, login, email, and connector access."
+description: "Diagnose gateway, service, authentication, connector, and AI execution issues."
 ---
 
-Start with the symptom you see. For local Compose, run these checks from the application checkout to list the services, inspect recent logs, and check API health.
+Identify the affected service and verify its current health and recent changes. Use the deployment's configured public origin for HTTP requests. Remove credentials, session tokens, and customer data from any logs or screenshots you share.
+
+For the local Compose development stack, run the following commands from the application checkout.
 
 ```bash
 docker compose ps
@@ -12,32 +14,40 @@ docker compose logs --tail=100 auth api gateway
 curl -fsS http://localhost:3000/api/health
 ```
 
-For another environment, use its configured origin in the health request. Remove credentials, session tokens, and customer data before sharing logs or screenshots.
-
 ## The gateway does not respond
 
-Check for a port conflict and look for an upstream service that failed to start. In the local stack, the API waits for PostgreSQL, Redis, and auth to become healthy. Check the failing service's logs for migration or startup errors before retrying. If the API responds with `"redis":"degraded"`, check its Redis connection.
+Check for port conflicts, unhealthy upstream services, and migration or startup errors. In local Compose, the API depends on healthy PostgreSQL, Redis, and auth services. Inspect the failing service's logs before retrying startup.
+
+If the API responds with `"redis":"degraded"`, verify its network connectivity and Redis configuration.
 
 ## First-run setup fails
 
-Read `/api/auth/bootstrap/status`. If setup is required, verify that the token matches the API configuration and the intended administrator can sign in. If setup is already complete, use an existing administrator account. See [first administrator](/self-hosting/first-administrator).
+Request `/api/auth/bootstrap/status` from the instance. If setup is required, verify that the token matches the API configuration and the intended administrator can sign in. If setup is complete, sign in with an existing administrator account.
+
+See [First administrator](/self-hosting/first-administrator) for the bootstrap procedure.
 
 ## Sign-in works on one origin only
 
-Compare the public HTTPS origin with the host and scheme forwarded by the proxy and with the trusted origins in auth. For Google, verify the exact callback URI for the origin that started sign-in. If sign-in succeeds and the app rejects the session, check the canonical JWT issuer, audience, and signing-keys endpoint configured on the API. See [configure sign-in](/administration/sign-in).
+Compare the public HTTPS origin with the host and scheme forwarded by the trusted proxy and the auth service's trusted origins. For Google sign-in, verify the exact callback URI registered for the initiating origin.
+
+If sign-in completes but the application rejects the session, check the canonical JWT issuer, audience, and signing-keys endpoint configured on the API. See [Configure sign-in](/administration/sign-in).
 
 ## A sign-in email does not arrive
 
-Confirm the recipient's email address first. For local Compose, look in Mailpit. For a deployed instance, check the configured sender and the SMTP or Resend delivery status before requesting another code or link.
+Verify the recipient's email address. Check the configured sender, the SMTP or Resend delivery status, and whether the delivery provider has rejected the message. For local Compose, inspect Mailpit instead of the production mail service.
 
 ## A data source cannot connect
 
-Check whether the API server can reach the connector host and whether the host is on the allowlist. Then check the credentials and TLS trust. If certificate verification fails, correct the server certificate or trust chain. If only one workspace user is affected, check their data source access.
+Verify network access from the API server to the connector host and confirm that the host is included in `DATA_SOURCE_ALLOWED_HOSTS`. Check credentials and TLS trust.
+
+If certificate validation fails, correct the server certificate or trust chain. If the issue is limited to a single workspace member, verify the member's data source permissions.
 
 ## A configured model cannot run a request
 
-Check the exact model ID, whether the credential can use it, and whether the provider endpoint is reachable from the API server. If the model runs elsewhere but is missing from a Datanila picker, check the workspace and model eligibility in [models and providers](/administration/models-and-providers).
+Check the exact model ID, credential permissions, and reachability of the endpoint from the API server. If the provider runs successfully elsewhere but its model does not appear in Datanila, check the active workspace and eligibility under [Models and providers](/administration/models-and-providers).
 
 ## Chat is unavailable while API health is OK
 
-The [basic local Compose setup](/self-hosting/install) disables native AI. If the instance should run Chat, check that the API is configured to accept new AI jobs. Then check that the dedicated worker is ready for the installed release. Verify the native system schema and database access before enabling new jobs. See [configure native AI](/self-hosting/production-configuration#configure-native-ai).
+The ability to execute Chat requests requires the API to accept native AI jobs and a dedicated worker ready for the installed release. Verify both settings, the native system schema, and database privileges before enabling new jobs.
+
+Native AI is intentionally disabled in the [basic local Compose setup](/self-hosting/install). See [Configure native AI](/self-hosting/production-configuration#configure-native-ai).

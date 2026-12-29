@@ -4,7 +4,7 @@ description: "Discover source tables and fields, refresh schema metadata after a
 sidebarTitle: "Inspect and refresh schema"
 ---
 
-Refresh the schema after a table or column is added, renamed, or removed. You need access to the connected source. The refresh updates the list of tables and fields. To check when rows last changed, look up the source's load time or check the data itself.
+Refresh a source schema when its database adds, changes, renames, or removes tables or fields. You need access to the connected source. This updates discoverable schema metadata. To assess data freshness, check the source’s load time or inspect the data itself.
 
 ## Inspect available tables and fields
 
@@ -12,7 +12,7 @@ Refresh the schema after a table or column is added, renamed, or removed. You ne
 2. Use **Search tables** to find the table or view, then select it and open **Fields**. Check the column names and types.
 3. For a saved dataset, open **Data → Datasets** and choose **Edit Dataset** from its row menu. Check the source and dataset definition before changing it.
 
-In the retail example, confirm `ordered_on` has the intended date meaning and `net_sales_usd` is numeric. Where names are repeated across schemas, check the schema as well as the table name.
+Confirm that date and timestamp fields have the expected type and that fields used for numerical calculations are numeric. Where names repeat across schemas, check the schema as well as the table name.
 
 ## Refresh metadata
 

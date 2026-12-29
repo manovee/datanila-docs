@@ -3,27 +3,33 @@ title: Manage shared file tables
 description: Import a CSV into workspace DuckDB, organize tables in schemas, and update a shared file table safely.
 ---
 
-Upload a file to a workspace DuckDB source when several analysts need the same table. To upload or replace files, you need at least **Editor** access to the source, and a browser window at least 1,024 pixels wide. The source's permissions determine who can use a shared table. For a file you want to analyze yourself, upload it to [My Data](/guides/data/upload-csv).
+Import CSV or Excel files into a workspace DuckDB source when analysts need to query the same records or build reusable datasets and reports. The source’s access permissions apply to imported tables. For files intended for personal analysis, use [My Data](/guides/data/upload-csv).
+
+To upload or replace shared files, you need at least **Editor** access to the source and a browser window at least 1,024 pixels wide. The maximum upload size is 25 MiB per file. Confirm that the data is authorized for the intended workspace audience.
 
 ## Set up a workspace DuckDB source
 
 1. On desktop, open **Data → Sources → Add Source** and select **DuckDB**.
-2. Name the connection. In **Database Name / File**, enter a filename such as `northstar-warehouse.duckdb` so Datanila can put the database in the workspace's managed storage.
+2. Name the connection. In **Database Name / File**, enter a filename such as `reporting-data.duckdb` to create the database in the workspace’s managed storage.
 3. Select **Test Connection**, then **Save**. If you cannot create a connection, ask a workspace administrator to provide a source that you can manage.
 
 ## Upload and inspect a table
 
 1. In **Data Sources**, open the source actions menu and select **Manage Data**.
 2. Select a schema such as `main`. If you have management access and need a separate schema, use **Create Schema** in the page menu, then select it.
-3. Select **Upload File** and choose a CSV or XLSX. To follow the example, import [northstar-retail-orders.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv) and look for `northstar_retail_orders` with 2,468 rows.
-4. In the table's row menu, choose **Preview Data** and check the imported rows. Select **Enter full view** to see more columns if the preview is narrow. To reuse the table in charts and metrics, [create a dataset](/guides/data/create-dataset). Access to the source still applies when you use the dataset.
-
-<Frame caption="Use the 2,468-row Northstar table for the year-long review. The 12-row table is the quickstart sample. Confirm the row count before choosing a source for shared analysis.">
-  <img src="/images/northstar-retail/shared-file-tables.webp" alt="Northstar warehouse tables in main, including 2,468 full-year retail orders, 480 support tickets, and 12 quickstart orders" />
-</Frame>
+3. Select **Upload File** and choose a CSV or XLSX file. After the upload, confirm the table name and row count in the list.
+4. In the table's row menu, choose **Preview Data** and check the imported rows. Select **Enter full view** to see more columns if the preview is narrow. To reuse the table in charts and metrics, [create a dataset](/guides/data/create-dataset). The underlying source permissions continue to apply.
 
 ## Replace a shared file
 
 Compare the incoming file's columns and definitions with the current table before making the change. A renamed or removed column can affect saved datasets and the analyses that use them. Open the table actions and select **Replace File**. After uploading, check the row count and rerun a query with a known result. Keep the previous file until you've checked the analyses that depend on it.
 
 To document what data each row represents, use **Edit Description**. To retire a table, check its downstream datasets, charts, and dashboards before using **Delete Table**.
+
+## Example shared table
+
+For the retail walkthrough, import [northstar-retail-orders.csv](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv) into the schema you intend to query. The imported table should be named `northstar_retail_orders` and contain 2,468 rows.
+
+<Frame caption="Example shared source containing retail and support tables. Table names and row counts help confirm an import before creating a dataset.">
+  <img src="/images/northstar-retail/shared-file-tables.webp" alt="Northstar warehouse tables in main, including 2,468 full-year retail orders, 480 support tickets, and 12 quickstart orders" />
+</Frame>

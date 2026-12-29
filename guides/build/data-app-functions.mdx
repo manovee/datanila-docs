@@ -4,7 +4,7 @@ description: Add dataset reads, backend functions, AI use cases, saved agents, o
 sidebarTitle: Data app functions
 ---
 
-Use **Functions** to connect the data and capabilities an app needs. Connections belong to the app draft. Each app can have up to 20 connected functions. A reader can run the published connections using their own account and permissions.
+Connect functions to supply data, calculations, and approved operations to a data app. Function connections belong to the app draft, with a limit of 20 connections per app. You need permission to edit the app and access to its selected resources. Readers can run published connections using their own accounts and resource permissions.
 
 ## Choose a function
 
@@ -19,7 +19,7 @@ Open a data app you can edit, select **Functions**, then **Add** under **Connect
 | **Datanila agent** | Ask a saved agent a question using the data it can access. |
 | **MCP tool** | Execute an eligible reviewed, read-only tool using your account. |
 
-Select a source or an existing function version. Review the function's name, fields, and input mappings, then save the connection. For a dataset read, include the fields required by the app. For AI use cases, map the required inputs to the record or enter values manually where supported.
+Select a source or an existing function version. Review the function's name, fields, and input mappings, then save the connection. For a dataset read, include only the fields required by the app. For AI use cases, map the required inputs to the record or enter values manually where supported. Check that the fields and their types match the intended output.
 
 <Frame caption="The Add function panel groups available connection types, including dataset reads, backend functions, AI use cases, MCP tools, and Datanila agents.">
   <img src="/images/northstar-retail/app-functions.webp" alt="Custom app Code view beside the Add function panel with Data source, Dataset, Backend function, AI Use Case, MCP tool, and Datanila agent choices" />
@@ -29,7 +29,7 @@ Select a source or an existing function version. Review the function's name, fie
 
 Choose **Backend function → New function**. Name the function and select its dataset or datasets. Use the recipe to select output columns, measures, filters, and sort order, or use SQL for a supported read-only query. Define typed inputs for values that vary between runs.
 
-Choose **Save draft** and **Test**. Check the returned rows for your test inputs. After a successful preview, select **Publish version** and then **Connect version** for the version you tested. The connection uses that published function version until you explicitly choose a different one.
+Choose **Save draft** and **Test**. Verify the returned rows for representative inputs, including the filters and aggregation used by the query. After a successful preview, select **Publish version** and then **Connect version** for the version you tested. The connection uses that published function version until you explicitly choose a different one.
 
 ## Define an AI use case
 

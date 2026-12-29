@@ -1,40 +1,47 @@
 ---
 title: "Configure sign-in"
-description: "Configure account registration, email sign-in, and Google sign-in for your installation."
+description: "Set the registration policy, configure authentication email, and enable Google sign-in for your deployment."
 ---
 
-As the installation operator, configure how people get an account and sign in. Datanila supports passwords, email codes, magic links, and Google sign-in when configured. Start with the public origin and account registration policy, then test the methods your users will rely on.
+Installation operators configure the sign-in methods available to users. Datanila supports password authentication, email codes, magic links, and Google sign-in when configured.
+
+Have the public HTTPS origin, access to the auth service configuration, and authorized email or Google OAuth credentials ready before you enable the methods your users need.
 
 ## Choose a registration policy
 
-Set `AUTH_ALLOW_SIGN_UP` explicitly in production. Set it to `true` for self-registration. Set it to `false` to prevent users from creating authentication accounts with a password, Google, a magic link, or an email code.
+Set `AUTH_ALLOW_SIGN_UP` explicitly in production.
 
-Before disabling self-registration, decide how authorized people will get a Better Auth identity. [Adding a user](/administration/users) creates the Datanila application account and workspace membership. Arrange the sign-in identity separately.
+| Value | Policy |
+| --- | --- |
+| `true` | Allow self-registration. |
+| `false` | Prevent self-registration through password, Google, magic link, and email code sign-in. |
+
+Before disabling self-registration, establish how authorized users receive Better Auth identities. [Adding a user](/administration/users) creates the Datanila application account and workspace membership. Arrange the sign-in identity separately.
 
 ## Configure email delivery
 
-Choose a delivery service and set its values in the auth service environment.
+Set the corresponding environment variables on the auth service for the delivery provider you use.
 
-| Delivery service | Settings |
+| Delivery service | Configuration |
 | --- | --- |
-| SMTP | Set `SMTP_HOST`, `SMTP_PORT`, and `SMTP_FROM`. Set `SMTP_SECURE=true` if your server requires TLS from the start of the connection. If the server requires authentication, set `SMTP_USER` and `SMTP_PASSWORD`. |
-| Resend | Set `RESEND_API_KEY` and `SMTP_FROM`. Datanila uses Resend when the key is configured. |
+| SMTP | Set `SMTP_HOST`, `SMTP_PORT`, and `SMTP_FROM`. Set `SMTP_SECURE=true` for TLS from the start of the connection, if required by the provider. If authentication is required, set `SMTP_USER` and `SMTP_PASSWORD`. |
+| Resend | Set `RESEND_API_KEY` and `SMTP_FROM`. Datanila uses Resend when configured with the key. |
 
-Use a sender your delivery service authorizes. Send an email code, a magic link, and a password reset message to a test mailbox. Check that the messages arrive and the links open on your configured public origin.
+Use a sender authorized by your provider. To verify delivery, send an email code, a magic link, and a password reset message to a controlled test mailbox. Confirm delivery and that each link opens on the configured public origin.
 
-For local Compose development, check delivery in [Mailpit](/self-hosting/install#check-the-services). Sign-in codes and magic links expire after 10 minutes. If one has expired, request a new one.
+Sign-in codes and magic links expire after 10 minutes. If one expires, request a new one. For a local Compose development instance, use [Mailpit](/self-hosting/install#check-the-services) to inspect delivery.
 
 ## Enable Google sign-in
 
-1. Register the exact callback URL for your Datanila origin in the Google OAuth client. For example, use `https://analytics.example.com/auth/callback/google` if the origin is `https://analytics.example.com`.
-2. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the auth service, then apply the configuration.
-3. If users sign in through more than one allowed origin, register a separate callback URL for each origin and include the exact origins in `BETTER_AUTH_TRUSTED_ORIGINS`.
-4. Verify that **Continue with Google** appears and that a test account can complete sign-in on each intended origin.
+1. Register the exact callback URL for your Datanila origin in the Google OAuth client. For a deployment at `https://analytics.example.com`, use `https://analytics.example.com/auth/callback/google`.
+2. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the auth service, then apply the configuration.
+3. If users sign in through multiple allowed origins, register a separate callback URL for each origin. Add the exact origins to `BETTER_AUTH_TRUSTED_ORIGINS`.
+4. Verify that **Continue with Google** appears and confirm that a test account can sign in on each intended origin.
 
-If Google rejects the redirect, compare its scheme, hostname, port, and path with the registered callback. Keep the backend's JWT issuer and audience set to the canonical `BETTER_AUTH_URL`, even if users sign in from another trusted origin.
+If Google rejects the redirect, verify the scheme, hostname, port, and path against the registered callback. Keep the API's JWT issuer and audience set to the canonical `BETTER_AUTH_URL`, including for sign-in through another trusted origin.
 
 ## Link an existing account
 
-Use a verified sign-in identity with the same email address as the existing Datanila account. Verify ownership of the mailbox using Google, a magic link, or an email code. For a migrated account, use one of these methods for the first sign-in. The new authentication service has its own credentials, separate from the legacy password.
+Link an existing Datanila account using a verified sign-in identity with the same email address. Verify ownership of the mailbox using Google, a magic link, or an email code. Use one of these methods for the first sign-in of a migrated account. The authentication service maintains its own credentials, separate from the legacy password.
 
-See [production configuration](/self-hosting/production-configuration) for HTTPS, trusted origins, and secret settings.
+See [Production configuration](/self-hosting/production-configuration) for HTTPS, trusted origins, and secret management.

@@ -3,14 +3,25 @@ title: "Verify a Chat result"
 description: "Use the table behind a Chat answer to check dates, grouping, units, and expected totals before reusing it."
 ---
 
-Before you save or share a Chat result, check that it answers the question you asked. Keep the original question in view so you can compare its date range, measure, and filters with the chart, table, or written answer.
+Verify the evidence behind analytical Chat responses before using them in reports, decisions, or saved charts. Keep the original question, intended data scope, metric definition, and reporting period available so you can reconcile the returned result.
 
 ## Inspect the returned values
 
 1. Check the selected table or dataset and the date field. If the answer offers **View SQL**, use it to inspect the calculation and filters.
 2. Select **Change chart → Table** when available. Compare the values with the chart and written answer. If the result includes table data, use **Download CSV** to check its rows outside Datanila.
-3. Check what each row represents and whether the units and groups match your request. Read any source details included with the answer.
-4. Compare a few totals against a source report or an independent query. Look for excluded rows, incomplete periods, or empty results before drawing a conclusion.
+3. Check the result grain, units, grouping, and source details. Confirm that the returned groups cover the required population.
+4. Reconcile relevant totals against a trusted source report or independent query. Check for excluded records, incomplete reporting periods, duplicate rows, and empty groups before drawing a conclusion.
+
+## Follow up on an unexpected result
+
+| What you see | What to check |
+| --- | --- |
+| Zero rows | Confirm the date range, exact category spelling, and whether the selected scope has records that match. |
+| A total that looks too high | Check whether a join repeated orders or an aggregate was grouped at a finer grain than expected. |
+| A chart that hides a group | Check the table values, sort order, filters, and any result limit. |
+| A confident conclusion without supporting values | Ask for the table and the assumptions behind the conclusion. Verify the figures before saving or sharing the answer. |
+
+Once the result matches your intended question, you can use **Save to Charts** on a supported data card if you have permission to create a chart.
 
 ## Compare against the retail sample
 
@@ -24,14 +35,3 @@ Use the 12-order table from the [quickstart](/quickstart) and ask for order coun
 | Total | 12 | $1,460 |
 
 The $1,460 total covers both months and all regions. The sample calculates net sales as gross sales less refunds. If Chat gives a different value, ask for the date boundaries and a breakdown of order counts, gross sales, refunds, and net sales. Look for a filter that excludes an order status or a calculation that counts an order twice. If you have the same sample in a shared source, [run the calculation in SQL Lab](/guides/data/sql-lab) to check it independently.
-
-## Follow up on an unexpected result
-
-| What you see | What to check |
-| --- | --- |
-| Zero rows | Confirm the date range, exact category spelling, and whether the selected scope has records that match. |
-| A total that looks too high | Check whether a join repeated orders or an aggregate was grouped at a finer grain than expected. |
-| A chart that hides a group | Check the table values, sort order, filters, and any result limit. |
-| A confident conclusion without supporting values | Ask for the table and the assumptions behind the conclusion. Verify the figures before saving or sharing the answer. |
-
-Once the result matches your intended question, you can use **Save to Charts** on a supported data card if you have permission to create a chart.

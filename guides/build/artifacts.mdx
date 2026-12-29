@@ -4,39 +4,46 @@ description: "Create a file from your analysis, verify its saved contents, and f
 sidebarTitle: "Artifacts"
 ---
 
-Turn an analysis in Chat into a file or page you can reopen and download. Common formats include PowerPoint, Excel, Word, and Markdown. The options you see depend on the tools enabled for your workflow and your access to the conversation and its data.
+Create an artifact when the result of an analysis needs to be stored as a document, workbook, presentation, or other supported file. Common formats include PowerPoint, Excel, Word, and Markdown.
 
-## Try a monthly close workbook
+You need access to the source conversation and its data. The output formats and authoring options depend on the tools enabled for your workflow.
 
-In **Reports → Artifacts**, select **Create in chat**. Select the [retail orders sample](/quickstart) as the data scope and ask for the file you need:
+## Create and check an artifact
 
-```text
-Create an Excel workbook titled Retail monthly close. Use only the selected
-sample. Include a table with one row per month for September and October 2026,
-plus a total row. Include gross sales, refunds, and net sales in USD. Use
-numeric currency cells. Net sales equal gross sales minus refunds. Note in
-the workbook that the source is sample data.
-```
-
-If Chat asks for approval, check the proposed file and which data it will use. Open the saved artifact from the Chat card and check the preview. Net sales should be **$650** for September, **$810** for October, and **$1,460** in total. After downloading, confirm Excel treats the currency cells as numbers before you use them in formulas.
-
-<Frame caption="Before sending the close workbook to finance, reconcile the total row. $1,680 gross less $220 in refunds gives $1,460 net.">
-  <img src="/images/northstar-retail/retail-workbook-focused.webp" alt="Workbook preview showing gross sales, refunds, and net sales for September, October, and both months combined" />
-</Frame>
+1. Open **Reports → Artifacts** and select **Create in chat**.
+2. Select the intended data scope in Chat and describe the file you need. Specify its format, contents, reporting period, calculations, and units. For a workbook, state which values must be numeric and the required worksheets or tables.
+3. If Chat asks for approval, review the proposed file and data before approving.
+4. Open the saved artifact from the Chat card. Compare the values and coverage with the original analysis.
+5. Download the resulting file and open it in its intended application. Check the layout, charts, labels, and any data types that affect downstream calculations.
 
 ## Find and export a saved artifact
 
 1. In **Reports → Artifacts**, search by title or choose a format such as **Workbooks** or **Slides**.
-2. Open the artifact and select the version you want. Use **Sources** in the artifact menu to review the evidence for that version.
-3. Select **Export** and choose the saved filename. If the version has no file yet, you can generate one with edit access. When available, **Regenerate file** prepares a new download of the same saved version.
-
-Use the Datanila preview to check the contents. Open the download in its intended Office application to verify final formatting.
+2. Open the artifact and select the intended version. Use **Sources** in the artifact menu to review the evidence for that version.
+3. Select **Export** and choose the saved filename. If that version has no file yet, generate one if you have edit access. When available, **Regenerate file** prepares a new download of the same saved version.
 
 ## Find a shared or missing file
 
-Look under **Shared with you** for artifacts you can access through a conversation. To send an artifact's address, use **Copy link**. Verify that the recipient has access to both the source conversation and the underlying data.
+Look under **Shared with you** for artifacts you can access through a conversation. To send an artifact's address, use **Copy link**. Verify that recipients have access to the source conversation and underlying data.
 
-- **A saved file is unavailable.** Confirm you're in the right workspace and check your conversation and data access.
-- **File generation failed.** Try a request with fewer rows or a narrower scope, then open the saved version to check the result.
+- **A saved file is unavailable.** Confirm the active workspace, conversation access, and underlying data permissions.
+- **File generation failed.** Read the error and retry with a narrower data scope if the output exceeded a limit. Check the saved version after a successful generation.
 
 See [Artifact formats and versions](/guides/build/artifact-formats-and-versions) for the controls available on each output.
+
+## Try a monthly close workbook
+
+For a reproducible example, select the [12-order retail dataset](/quickstart) and enter a request such as:
+
+```text
+Create an Excel workbook titled Retail monthly close using the selected dataset.
+Include monthly rows for September and October 2026 and a total row, with gross
+sales, refunds, and net sales in USD. Calculate net sales as gross sales minus
+refunds, and use numeric currency cells. Describe the dataset coverage.
+```
+
+Compare the monthly net sales with $650 for September and $810 for October, with $1,460 in total. The downloaded Excel file should preserve currency values as numbers.
+
+<Frame caption="The workbook preview includes dated rows and a total that can be reconciled against gross sales and refunds.">
+  <img src="/images/northstar-retail/retail-workbook-focused.webp" alt="Workbook preview showing gross sales, refunds, and net sales for September, October, and both months combined" />
+</Frame>

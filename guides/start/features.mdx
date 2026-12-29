@@ -1,42 +1,51 @@
 ---
-title: What you can do in Datanila
+title: Datanila capabilities
 sidebarTitle: Feature guide
-description: Find the right Datanila workflow for connecting data, answering questions, creating analytics, or operating a workspace.
+description: Find the right Datanila workflow for connecting data, analyzing information, building analytics, and administering a workspace.
 ---
 
-Pick the task you want to do. If a guide mentions a control you can’t see, check which workspace is active, what your role allows, and which features your installation enables.
+Datanila helps teams use a common data foundation for analysis, operational reporting, and AI-assisted workflows. Choose the documentation for your role and the work you need to complete. Access to features depends on your workspace permissions and installation configuration.
 
 ## Connect data and ask questions
 
-| I want to… | Start here |
+| Capability | Documentation |
 | --- | --- |
-| Analyze my own file | [Upload it to My Data](/guides/data/upload-csv). |
-| Give my team a file to work with | [Import it as a shared table](/guides/data/workspace-file-tables). |
-| Query a live database or warehouse | [Connect a database](/guides/data/connect-database) or [connect a cloud warehouse](/guides/data/connect-warehouse). For other sources, check the [connector catalog](/guides/data/connector-catalog). |
-| Use the same rows and fields across analyses | [Create a dataset](/guides/data/create-dataset) and [describe its fields and calculations](/guides/data/dataset-metadata). Open [SQL Lab](/guides/data/sql-lab) to inspect or query the source. |
-| Ask a question about my data | [Choose the data Chat can use](/guides/chat/choose-data), [verify the result](/guides/chat/verify-results), and [find the conversation again](/guides/chat/history). |
-| Repeat an analysis | [Create an agent](/guides/agents/create-agent) for a recurring task, [use a skill](/guides/agents/use-skills) to repeat a method, or [save preferences and instructions](/guides/chat/memory-and-instructions). |
-| Ask a question about the page I’m on | Open [Agent Dock](/guides/agents/agent-dock) and check the context shown in the composer. |
+| Personal file analysis | [Upload files to My Data](/guides/data/upload-csv) for analysis scoped to your account. |
+| Shared file tables | [Import and manage workspace tables](/guides/data/workspace-file-tables) for collaboration and repeatable analysis. |
+| Database and warehouse connections | [Connect a database](/guides/data/connect-database) or [connect a warehouse](/guides/data/connect-warehouse). See the [connector catalog](/guides/data/connector-catalog) for supported options. |
+| Reusable data definitions | [Create a dataset](/guides/data/create-dataset) and [define its fields, calculations, and business context](/guides/data/dataset-metadata). |
+| SQL execution | [Query source data in SQL Lab](/guides/data/sql-lab) and save supported query definitions for reuse. |
 
-## Organize your work
+## Analyze with AI
 
-- [Use Insights](/guides/start/insights) for key metrics, the daily brief, and saved or recent work.
-- [Manage notes and tasks](/guides/start/notes-and-tasks) to record findings and follow up on the actions they reveal.
+| Capability | Documentation |
+| --- | --- |
+| Chat with business data | [Choose the data Chat can use](/guides/chat/choose-data), [verify the result](/guides/chat/verify-results), and [manage conversation history](/guides/chat/history). |
+| Task-specific agents | [Create an agent](/guides/agents/create-agent) with instructions, approved tools, skills, and scope. |
+| Reusable instructions and methods | [Use a skill](/guides/agents/use-skills) or [configure memory and instructions](/guides/chat/memory-and-instructions). |
+| Contextual analysis | [Use Agent Dock](/guides/agents/agent-dock) while working on a data app, report, or other supported record. |
+| Action review | [Review proposed changes and build plans](/guides/chat/approvals) before approving them. |
 
 ## Build and share results
 
-| I want to… | Start here |
+| Capability | Documentation |
 | --- | --- |
-| Save one reusable visualization or table | [Create a chart](/guides/build/charts) and [work with chart tables and views](/guides/build/chart-tables-and-views). |
-| Monitor several related results | [Build a Standard data app](/guides/build/build-dashboard), [organize its tabs](/guides/build/dashboard-tabs), and [inspect underlying rows](/guides/build/dashboard-drill-down). |
-| Build a tailored app with code and connected functions | [Build a Custom data app](/guides/build/custom-data-app). |
-| Explain a result and show the supporting data | [Generate a report](/guides/build/generate-report), then [edit, version, or export it](/guides/build/edit-version-reports), or [schedule a review](/guides/build/report-schedules). |
-| Give someone a spreadsheet, presentation, or other file | [Find and download an artifact](/guides/build/artifacts), or check [which formats and versions are available](/guides/build/artifact-formats-and-versions). |
-| Agree on how to calculate a KPI | [Create a metric](/guides/build/create-metric), [certify the definition](/guides/build/certify-metric), and [check its goal and how current the data is](/guides/build/metric-goals-freshness). |
+| Reusable visualizations | [Create a chart](/guides/build/charts) and [configure table and pivot views](/guides/build/chart-tables-and-views). |
+| Interactive dashboards | [Build a Standard data app](/guides/build/build-dashboard), [configure tabs](/guides/build/dashboard-tabs), and [inspect underlying records](/guides/build/dashboard-drill-down). |
+| Code-based applications | [Build a Custom data app](/guides/build/custom-data-app) and [connect functions](/guides/build/data-app-functions). |
+| Reports and scheduled reviews | [Generate a report](/guides/build/generate-report), [edit and manage versions](/guides/build/edit-version-reports), and [schedule recurring reviews](/guides/build/report-schedules). |
+| Generated files | [Find and download artifacts](/guides/build/artifacts) and [manage file formats and versions](/guides/build/artifact-formats-and-versions). |
+| Governed business metrics | [Create a metric](/guides/build/create-metric), [certify its definition](/guides/build/certify-metric), and [configure goals and freshness](/guides/build/metric-goals-freshness). |
+
+## Organize your work
+
+- [Insights](/guides/start/insights) provides access to key metrics, the daily brief, and saved or recent work.
+- [Notes and To-do](/guides/start/notes-and-tasks) help capture decisions and track follow-up actions.
+- [Workspace search](/guides/start/workspace-search) helps find accessible content and tools.
 
 ## Manage access and operate Datanila
 
-- [Roles and access](/administration/roles-and-access), [Groups](/administration/groups), and [Departments](/administration/departments) cover workspace permissions and metric review.
+- [Roles and access](/administration/roles-and-access), [Groups](/administration/groups), and [Departments](/administration/departments) cover workspace permissions and data governance.
 - [Models and providers](/administration/models-and-providers), [Connections](/administration/connections), and [Tools](/administration/tools) cover service configuration and automation permissions.
 - [Conversation monitoring](/administration/conversation-monitoring) and [Audit logs](/administration/audit-logs) help authorized reviewers investigate activity.
-- [Self-hosting](/self-hosting/install) covers installation and readiness. Use the [upgrade and recovery guide](/self-hosting/upgrade-and-recover) for an existing deployment.
+- [Self-hosting](/self-hosting/install) covers deployment prerequisites and installation. See [upgrade and recovery](/self-hosting/upgrade-and-recover) for an existing installation.

@@ -1,38 +1,40 @@
 ---
 title: "Manage groups and resource access"
 sidebarTitle: "Groups and resource access"
-description: "Add workspace members to a group and manage the data and dashboards they can access."
+description: "Manage workspace membership groups and assign reusable access grants to data sources, datasets, and data apps."
 ---
 
-Use a group when several people need access to the same resources in a workspace. For example, grant the Sales Review group **Viewer** access to a regional sales dashboard, then check that its members can read the data used by the charts.
+Use groups to manage resource access for teams with shared responsibilities. Assign grants to the group and manage its membership as the team changes.
+
+Opening **Settings → Groups** requires platform Admin access or management access to at least one workspace. Group owners and platform Admins can manage group members. The person who creates a group becomes its first **Owner**.
 
 ## Create a group and add members
 
-Group owners and platform admins can manage a group's members. The person who creates a group becomes its first **Owner**.
-
 1. Switch to the intended workspace and open **Settings → Groups**.
-2. Click **Create Group**, enter a **Group Name** and an optional **Description**, then click **Save Changes**.
-3. In **Members**, click **Add Member**. Find the people you want to add, set their group roles, and confirm. Each person must already belong to the workspace.
-4. Check the **Members** list for the people and roles you added.
+2. Select **Create Group**. Enter a **Group Name** and optional **Description**, then select **Save Changes**.
+3. Open **Members** and select **Add Member**. Find the users and choose their group roles. Each user must already belong to this workspace.
+4. Confirm the change and verify the members and their assigned roles.
 
-If you need to remove or demote the last group **Owner**, assign another owner first.
+Assign another owner before removing or demoting the last group **Owner**.
 
-<Frame caption="The Sales Review team is in place. The zero on Data apps shows that it still needs a grant before members rely on this group for access to the regional sales dashboard.">
-  <img src="/images/northstar-retail/workspace-group.webp" alt="Sales Review group for regional sales and refund analysis, with three members and zero dashboard grants" />
+<Frame caption="Example of a group with members assigned. The resource tabs show which grants still need to be configured.">
+  <img src="/images/northstar-retail/workspace-group.webp" alt="Sales Review group for regional sales and refund analysis, with three members and zero data app grants" />
 </Frame>
 
 ## Grant access to a resource
 
-To give a group access, you need permission to manage both the group and the resource's access.
+You need permission to manage both the group and the resource's access.
 
 1. Open the group and select **Data Sources**, **Datasets**, or **Data apps**.
-2. Click **Add Access**. Select the resource, choose the role the team needs, and confirm.
-3. Check the resource tab for the grant. Ask a member to open the resource in that workspace and confirm they can use it as intended.
+2. Select **Add Access**. Choose the resource and the role the group requires, then confirm.
+3. Verify the new grant on the resource tab. Ask a member to open the resource in the selected workspace and check that the required actions are available.
 
-If you cannot find the resource or save the grant, check that it belongs to the current workspace and that you can manage its access. For a dashboard, also check the member's [access to underlying data](/guides/build/share-dashboard).
+If the group uses a data app, also verify the members' [access to its underlying data](/guides/build/share-dashboard). If a resource is missing from the picker, confirm that it belongs to the active workspace and that you have permission to manage its access.
 
 ## Change or revoke a grant
 
-Edit the role on the resource row, or use the row's remove action to revoke the grant. Check the resource tab after making the change. If a member still has access, check their direct grants, other groups, and platform or workspace role.
+Change a role on the resource row or use its remove action to revoke the grant. Confirm the change on the resource tab.
 
-Remove someone from the group to remove access they receive through that group. To remove their membership in the workspace itself, go to [Users](/administration/users).
+When removing someone from a group, their access through direct grants and other groups can still apply. Verify the member's effective access before concluding that access to a resource has been revoked.
+
+To remove someone from the workspace entirely, use [Users](/administration/users).

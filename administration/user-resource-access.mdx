@@ -1,22 +1,22 @@
 ---
 title: "Grant access to one workspace member"
 sidebarTitle: "Individual resource access"
-description: "Assign or revoke an individual member's access to a data source, dataset, or dashboard."
+description: "Assign, change, or revoke a direct grant on a data source, dataset, or data app."
 ---
 
-If you are a platform **Admin**, you can give one workspace member access to a specific data source, dataset, or dashboard from **Users**. Use a [group grant](/administration/groups) when a team needs the same access.
+Use an individual resource grant when a workspace member needs independent access to a specific resource. You need the platform **Admin** role. If several users share the same access requirements, use a [group grant](/administration/groups).
 
 ## Add an individual grant
 
-1. Switch to the workspace that contains the resource. In **Settings → Users**, select the member's row.
+1. Switch to the workspace containing the resource. In **Settings → Users**, select the member's row.
 2. Open **Data Sources**, **Datasets**, or **Data apps**.
-3. Click **Add Access**, choose the resource and the role the member needs, then confirm.
-4. Check the resource row and its **Access Level**. Ask the member to open the resource and try the action they need.
+3. Select **Add Access**, choose the resource and the required role, then confirm.
+4. Verify the resource row and its **Access Level**. Ask the member to open the resource and confirm they can perform the required action.
 
-To change a grant, choose a different role in the row. To revoke it, use the row's remove action. Changes save immediately. Confirm that the table shows the new role or that the resource row has disappeared.
+Changes save immediately. To change a grant, select a different role in its row. To revoke it, select the row's remove action and verify that the grant disappears.
 
 ## Check effective access
 
-If someone still has access after you remove a direct grant, check their [platform and workspace roles](/administration/roles-and-access) and group grants. A direct grant applies to the selected workspace and resource, so other applicable grants and roles still apply.
+When a member retains access after revocation, check their [platform and workspace roles](/administration/roles-and-access), direct grants, and group memberships. Other applicable roles or grants can continue to provide access.
 
-For example, give a merchandising lead **Viewer** access to a sales dashboard, then have them open it. If the dashboard opens but a chart shows restricted data, check their access to the chart's source. See [Share a dashboard](/guides/build/share-dashboard).
+If a member can open a data app but its charts show restricted data, verify their grants on the source and dataset behind those charts. See [Share a dashboard](/guides/build/share-dashboard).

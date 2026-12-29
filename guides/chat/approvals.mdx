@@ -4,11 +4,11 @@ description: "Choose approval preferences, inspect a proposed change, and confir
 sidebarTitle: "Review Chat actions"
 ---
 
-When Chat asks for approval, check what it will change or build before letting it proceed. You can review changes to a record or approve a plan for a new dashboard or report. Your workspace and resource permissions determine which actions you can take.
+Chat can request approval before modifying a record or building a data app or report. Review proposed actions and build plans before authorizing them, especially when they affect shared workspace content. Your workspace policies and resource permissions determine which actions are available.
 
 ## Choose a permission preference
 
-In the composer, select **+** to open **Add to chat**, then choose **Permissions**. Choose how often Chat should ask you to review changes.
+In the composer, select **+** to open **Add to chat**, then choose **Permissions**. Choose the approval preference appropriate for the conversation.
 
 | Preference | What it does |
 | --- | --- |
@@ -21,7 +21,7 @@ In the composer, select **+** to open **Add to chat**, then choose **Permissions
 1. Read the action name and confirm the record it will change.
 2. Check the proposed values and edit any fields the card lets you correct. For example, confirm that a new dataset description says whether a row represents an order or an order line.
 3. Select **Apply change** if everything matches your request. Otherwise, cancel and describe what needs correcting.
-4. When Chat returns the result, open the record to see what saved. If the result is unclear, check the record before submitting the change again.
+4. When Chat returns the result, open the record to see what saved. If the result is unclear, confirm the current record state before submitting the change again.
 
 ## Find pending tool requests
 
@@ -29,8 +29,8 @@ Open **Agents → Approvals** to review eligible pending MCP tool requests. Insp
 
 ## Review a build plan
 
-To agree on the structure before Chat builds anything, turn on **Plan mode** in **Add to chat** and then send the request. Answer any clarifying questions to get to the plan.
+Turn on **Plan mode** in **Add to chat** to review the proposed structure before authorizing a build. Send your requirements and answer any clarifying questions.
 
-For example, suppose a general manager wants an overview of the 12 Northstar sample orders. Check that the plan uses the quickstart table for September and October 2026. Look for cards for order count, net sales, and refunds, plus a regional net sales chart. Check that net sales means gross sales less refunds and that any proposed filters apply where you expect.
+For a data app, review the proposed datasets, metrics, layout, grouping, and filters. Confirm definitions for calculated measures and the date range. Make sure the suggested visualizations cover the business questions.
 
-For a report, check the dataset, reporting period, and whether the plan includes every requested section and analysis. If something is missing, edit the plan when the card allows it or ask Chat to revise it. Select **Approve & Build** when the plan is correct. When the build finishes, [verify the result](/guides/chat/verify-results) against the data and the approved plan.
+For a report, review the dataset, reporting period, and proposed sections and analyses. If something is missing, edit the plan when the card allows it or ask Chat to revise it. Select **Approve & Build** when the plan is correct. When the build finishes, [verify the result](/guides/chat/verify-results) against the data and the approved plan.

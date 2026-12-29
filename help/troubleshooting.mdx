@@ -1,31 +1,31 @@
 ---
 title: Troubleshoot a workspace workflow
-description: Find the next check when sign-in, data uploads, Chat, dashboards, or reports behave unexpectedly.
+description: Diagnose issues with workspace access, data, Chat, data apps, and reports.
 ---
 
-Start with the symptom you see. Each row gives you a check you can do now and a guide with the rest of the steps.
+Use the checks below to identify the affected workspace, resource, or workflow and resolve common issues.
 
 ## Sign-in and access
 
-| What you see | Check this first |
+| Symptom | What to check |
 | --- | --- |
-| A sign-in method is missing | Choose an option shown on the sign-in page. Ask your administrator which methods the instance supports. [Sign-in options](/administration/sign-in) |
-| You can sign in but can’t find a workspace or item | Check the active workspace. Ask its administrator to check your membership and your access to the item. [Roles and access](/administration/roles-and-access) |
-| You can’t continue or approve an action in Chat | Look for an approval prompt or a question from the assistant. Check whether your role and access to the item let you make the change. [Review action approvals](/guides/chat/approvals) |
+| A sign-in method is missing | Verify which authentication methods your installation supports. Select an available sign-in method or contact the administrator. [Sign-in options](/administration/sign-in) |
+| You can sign in but cannot find a workspace or resource | Verify the active workspace, then ask its administrator to confirm your membership and resource access. [Roles and access](/administration/roles-and-access) |
+| You cannot continue or approve a Chat action | Look for outstanding approval requests or questions from the assistant. Confirm the role and resource permissions needed for the action. [Review action approvals](/guides/chat/approvals) |
 
 ## Data and results
 
-| What you see | Check this first |
+| Symptom | What to check |
 | --- | --- |
-| An upload shows the wrong columns | Open **Preview Data** from the file row and compare the column headers, types, and a few values with the original file. [Upload a CSV](/guides/data/upload-csv) |
-| A total from Chat looks wrong | Start with one table and a specific date range. Inspect the calculation, filters, and result rows. [Verify a Chat answer](/guides/chat/verify-results) |
-| A dashboard filter updates only some widgets | Check which widgets use the filter and which fields it maps to. [Use dashboard filters](/guides/build/dashboard-filters) |
+| An uploaded table has unexpected columns | Open **Preview Data** from the file's row menu. Verify column names, types, and representative values against the original file. [Upload a CSV](/guides/data/upload-csv) |
+| A Chat result appears incorrect | Recheck source selection, date range, calculations, filters, and result rows. Narrow the request to a single known table or dataset to isolate discrepancies. [Verify a Chat result](/guides/chat/verify-results) |
+| A data app filter updates only some widgets | Verify which widgets use the filter and how its fields map to those widgets. [Configure dashboard filters](/guides/build/dashboard-filters) |
 | A Custom data app shows a function error | Check the connected function version, account permissions, and preview. [App functions](/guides/build/data-app-functions) |
-| A report review did not generate a new version | Check whether its schedule is due and needs approval. [Report schedules](/guides/build/report-schedules) |
-| A report is ready but an analysis is missing | Compare the saved sections against the approved plan. If recovery is available, review the replacement before sharing it. [Verify a report](/guides/build/verify-report) |
+| A scheduled report review did not generate a version | Check whether the schedule is due and whether the review requires approval. [Report schedules](/guides/build/report-schedules) |
+| A report is ready but an analysis is missing | Compare the saved sections with the approved plan. Review any available recovered result before sharing it. [Verify a report](/guides/build/verify-report) |
 
 ## Service problems
 
-For a self-hosted instance, check the service status and restart history, then inspect logs for the affected service. [Troubleshoot self-hosting](/self-hosting/troubleshooting)
+For a self-hosted installation, check service health, restart history, and logs for the affected service. See [Self-hosted troubleshooting](/self-hosting/troubleshooting) for operator diagnostics.
 
-If you need help from your administrator, include the page, the steps that led to the problem, what you expected, what happened, and when. Share only the data needed to diagnose it.
+If you need help from an administrator, provide the affected workspace and page, the action you attempted, the expected and observed result, and the time of the issue. Share only the information needed to diagnose the problem.

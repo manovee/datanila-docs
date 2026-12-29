@@ -1,26 +1,28 @@
 ---
 title: "Assign department owners and sponsors"
 sidebarTitle: "Departments"
-description: "Set up departments and choose the workspace members who can review their metrics."
+description: "Define metric review responsibilities by department and assign authorized reviewers."
 ---
 
-Use a department to decide who can certify its metrics. A platform **Admin** sets up the department. Its owners and sponsors can review and certify proposed versions when they have access to the underlying data.
+Create departments to assign responsibility for metric review and certification. A platform **Admin** manages the departments in the selected workspace. Department owners and sponsors can review and certify proposed metric versions when they have access to the underlying data.
 
 ## Set up a department
 
-1. Switch to the workspace where the metric belongs. Open **Settings → Departments**.
-2. Click **New department** and enter a **Name**, such as `Retail Operations`.
-3. Under **Owners** and **Sponsors**, choose active workspace members who can check the metric's definition and underlying data.
-4. Click **Save**. Check that the owner and sponsor assignments appear on the department's row.
+1. Open the workspace where the metrics belong, then select **Settings → Departments**.
+2. Select **New department** and enter a descriptive **Name**.
+3. Under **Owners** and **Sponsors**, choose active workspace members responsible for reviewing the metric definitions and the data used to calculate them.
+4. Select **Save**. Verify the owner and sponsor assignments on the department's row.
 
-To edit a department, select its name. If Datanila reports a conflicting edit, reopen the department and check the current assignments before trying again.
-
-<Frame caption="Before assigning the monthly net sales metric to Retail Operations, check that the people expected to review it appear in Owners or Sponsors.">
+<Frame caption="Example of a department with owner and sponsor assignments for metric review.">
   <img src="/images/northstar-retail/workspace-departments.webp" alt="Retail Operations row showing priya.raman as owner and marta.silva as sponsor" />
 </Frame>
 
+To update the department, select its name. If Datanila reports a conflicting edit, reopen the department and review its current assignments before you retry.
+
 ## Put a metric under review
 
-Ask the metric editor to select the department in the metric definition and submit the latest draft. The assigned owner or sponsor can then inspect the proposal, certify it, or request changes. Before the review, check that they can access the source data and any data the metric uses for its goal.
+Have the metric editor select the relevant department in the metric definition and submit the latest draft. An assigned owner or sponsor with the required data access can review the proposal, certify it, or request changes.
 
-If the review action is missing, first check that the latest proposal is in review and uses the intended department. Then confirm the reviewer's workspace membership, department assignment, and data access. See [Certify a metric](/guides/build/certify-metric).
+Before the review, confirm that the reviewer can access the data used by the metric and its goal. If the review action is unavailable, verify that the latest proposal is in review, the correct department is assigned, and the reviewer has active workspace membership and the appropriate data access.
+
+See [Certify a metric](/guides/build/certify-metric) for the review workflow.

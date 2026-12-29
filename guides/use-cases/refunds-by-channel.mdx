@@ -4,13 +4,19 @@ sidebarTitle: Refunds by channel
 description: Compare refund dollars with sales volume to decide which channel finance and operations should investigate first.
 ---
 
-At the annual close, finance wants to know where to investigate refunds. A higher dollar total could simply mean that a channel handled more sales. Use SQL Lab to compare both the amount refunded and the share of gross sales refunded.
+Use refund rates and totals to identify the sales channels that warrant closer investigation during a financial close or operational review. Compare the amount refunded with the refund rate, using the share of gross sales refunded to account for differences in channel volume.
+
+## Prepare the comparison
+
+Use a validated sales source with channel, gross sales, refund amount, and order status. Confirm how the source handles partial refunds and returned orders, and whether refund dates and order dates use the same reporting period. Apply your organization's chosen currency and period consistently across both comparisons.
+
+You need content editing access and at least **Editor** access to the source to run queries in [SQL Lab](/guides/data/sql-lab). The example below uses an illustrative retail dataset. Use your own validated table and field names when applying the queries to production data.
 
 ## Run the channel comparison
 
 1. Download the [Northstar Retail orders](https://raw.githubusercontent.com/manovee/datanila-docs/e685da1c263d6648d22f23b4fce597a0a120384d/examples/northstar-retail-orders.csv). Use the full file with **2,468 orders**. Each row is one fictional order and all amounts are in USD.
-2. [Load the file into a shared DuckDB source](/guides/data/workspace-file-tables). You need at least **Editor** access to the source to upload the file. If you lack this access, ask the source manager to upload it. To run the query, you need content editing access and at least **Editor** access to the source. In **Data → SQL Lab**, choose the same database and the schema where you uploaded the file.
-3. Run the query below. If you uploaded to another schema or renamed the table, change the name after `FROM`. Keep delivered orders in scope. Some received partial refunds.
+2. [Load the file into a shared DuckDB source](/guides/data/workspace-file-tables). Uploading requires at least **Editor** access to the source. If you lack this access, ask the source manager to upload it. In **Data → SQL Lab**, choose the same database and the schema where you uploaded the file.
+3. Run the query below. If you uploaded to another schema or renamed the table, change the name after `FROM`. Include all order statuses in the first comparison so it captures refunds associated with delivered and returned orders.
 
 ```sql
 SELECT
@@ -53,4 +59,4 @@ ORDER BY channel, status
 
 For Web, **$1,686** in refunds went to delivered orders and **$22,786** to returned orders. Store had **$1,287** and **$6,222**, respectively. Ask the Web operations team for return reasons on those returned orders. The file records amounts and order status, so determining the cause requires additional evidence.
 
-To repeat the first comparison at the next close, open its run in **Query history**, restore the query, and [save it as a dataset](/guides/data/sql-lab#reuse-or-export-the-result).
+When adapting this query to your own source, add the reporting-period conditions using the approved date field. Check that the refund totals reconcile to the source before deciding which channel to investigate. To repeat the comparison at the next close, open its run in **Query history**, restore the query, and [save it as a dataset](/guides/data/sql-lab#reuse-or-export-the-result).
